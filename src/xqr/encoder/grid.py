@@ -21,9 +21,11 @@ from xqr.constants import (
     HEADER_BITS,
     HEADER_COL0,
     HEADER_ROW0,
+    HYBRID_TONES,
     KIND_BINARY,
     KIND_COLOR,
     KIND_GRAYSCALE,
+    KIND_HYBRID,
     KIND_IDS,
     KIND_SHAPE,
     QUIET_ZONE,
@@ -134,6 +136,9 @@ def _render_symbol(
                 if kind == KIND_SHAPE:
                     # Cell stays white; draw the black geometric symbol.
                     draw_shape(image, state, x0, y0, scale)
+                elif kind == KIND_HYBRID:
+                    # Hybrid: shape index = state // 2, foreground tone = state % 2.
+                    draw_shape(image, state // 2, x0, y0, scale, color=HYBRID_TONES[state % 2])
                 else:
                     image[y0 : y0 + scale, x0 : x0 + scale] = palette[state]
             else:
@@ -164,7 +169,9 @@ def encode_payload(
         raise ValueError("states must be >= 2")
     if kind == KIND_SHAPE and not (2 <= states <= 4):
         raise ValueError("shape kind supports 2..4 states")
-    if kind not in (KIND_BINARY, KIND_GRAYSCALE, KIND_COLOR, KIND_SHAPE):
+    if kind == KIND_HYBRID and states not in (4, 6, 8):
+        raise ValueError("hybrid kind supports 4, 6, or 8 states (2..4 shapes x 2 tones)")
+    if kind not in (KIND_BINARY, KIND_GRAYSCALE, KIND_COLOR, KIND_SHAPE, KIND_HYBRID):
         raise ValueError(f"unknown kind: {kind}")
     if len(payload) > 0xFFFF:
         raise CapacityError("payload length exceeds 65,535-byte header field")

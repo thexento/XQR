@@ -35,6 +35,7 @@ def draw_shape(
     size: int,
     *,
     antialias: bool = True,
+    color: tuple[int, int, int] = (0, 0, 0),
 ) -> None:
     """Draw shape `state` into an RGB/BGR/gray image cell at (x0, y0) with side `size`."""
     if state == 0:  # square
@@ -42,17 +43,17 @@ def draw_shape(
         margin = (size - side) / 2.0
         p1 = (int(round(x0 + margin)), int(round(y0 + margin)))
         p2 = (int(round(x0 + size - margin)), int(round(y0 + size - margin)))
-        cv2.rectangle(image, p1, p2, (0, 0, 0), thickness=-1, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
+        cv2.rectangle(image, p1, p2, color, thickness=-1, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
     elif state == 1:  # circle
         center = (int(round(x0 + size / 2.0)), int(round(y0 + size / 2.0)))
         radius = max(1, int(round(_CIRCLE_RADIUS * size)))
-        cv2.circle(image, center, radius, (0, 0, 0), thickness=-1, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
+        cv2.circle(image, center, radius, color, thickness=-1, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
     elif state == 2:  # triangle
         pts = _polygon_points(_TRIANGLE_POINTS, size, x0, y0)
-        cv2.fillPoly(image, [pts], (0, 0, 0), lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
+        cv2.fillPoly(image, [pts], color, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
     elif state == 3:  # diamond
         pts = _polygon_points(_DIAMOND_POINTS, size, x0, y0)
-        cv2.fillPoly(image, [pts], (0, 0, 0), lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
+        cv2.fillPoly(image, [pts], color, lineType=cv2.LINE_AA if antialias else cv2.LINE_8)
     else:
         raise ValueError(f"unknown shape state {state}")
 

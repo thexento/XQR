@@ -28,6 +28,9 @@ from xqr.encoder import CapacityError, encode_payload
         ("shape", 2, 8, "print"),
         ("shape", 3, 12, "print"),
         ("shape", 4, 12, "print"),
+        ("hybrid", 4, 12, "print"),
+        ("hybrid", 6, 12, "print"),
+        ("hybrid", 8, 12, "print"),
     ],
 )
 def test_clean_roundtrip_all_kinds(kind, states, scale, color_family):

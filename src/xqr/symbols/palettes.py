@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from xqr.constants import KIND_BINARY, KIND_COLOR, KIND_GRAYSCALE, KIND_SHAPE
+from xqr.constants import KIND_BINARY, KIND_COLOR, KIND_GRAYSCALE, KIND_HYBRID, KIND_SHAPE
 
 
 def grayscale_palette(states: int) -> list[tuple[int, int, int]]:
@@ -97,7 +97,7 @@ def color_palette(states: int, family: str = "print") -> list[tuple[int, int, in
 
 
 def palette_for(kind: str, states: int, color_family: str = "print") -> list[tuple[int, int, int]]:
-    if kind in (KIND_BINARY, KIND_GRAYSCALE, KIND_SHAPE):
+    if kind in (KIND_BINARY, KIND_GRAYSCALE, KIND_SHAPE, KIND_HYBRID):
         return grayscale_palette(states)
     if kind == KIND_COLOR:
         return color_palette(states, color_family)

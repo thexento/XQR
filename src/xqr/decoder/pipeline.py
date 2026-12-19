@@ -22,6 +22,7 @@ from xqr.constants import (
     KIND_BINARY,
     KIND_COLOR,
     KIND_GRAYSCALE,
+    KIND_HYBRID,
     KIND_SHAPE,
 )
 from xqr.decoder.classify import (
@@ -54,11 +55,17 @@ class DecodeResult:
     decode_time_ms: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
+        header_dict = None
+        if self.header is not None:
+            header_dict = {
+                k: (v.hex() if isinstance(v, (bytes, bytearray)) else v)
+                for k, v in self.header.__dict__.items()
+            }
         return {
             "success": self.success,
             "error": self.error,
             "payload_len": len(self.payload) if self.payload is not None else None,
-            "header": self.header.__dict__ if self.header is not None else None,
+            "header": header_dict,
             "header_source": self.header_source,
             "header_method": self.header_method,
             "detection_method": self.detection_method,
@@ -110,6 +117,61 @@ def _shape_calibration(
     np.fill_diagonal(dist, np.inf)
     spacing = float(np.median(np.min(dist, axis=1)))
     return stacked.reshape(-1, stacked.shape[-1]), centroids, scale, max(spacing, 1e-6)
+
+
+def _cell_foreground_ratio(patches: np.ndarray) -> np.ndarray:
+    """Estimate locally illumination-normalized foreground darkness per cell.
+
+    Computes ``p15 / max(p90, 20)`` on grayscale patches: ~0.0 for black shapes
+    on white, ~0.50 for mid-gray shapes on white.
+    """
+    arr = np.asarray(patches, dtype=np.float32)
+    gray = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2] if arr.ndim == 4 else arr
+    n, h, w = gray.shape
+    flat = gray.reshape(n, h * w)
+    k_lo = max(0, int(0.15 * (h * w - 1)))
+    k_hi = min(h * w - 1, int(0.90 * (h * w - 1)))
+    part = np.partition(flat, (k_lo, k_hi), axis=1)
+    p_lo = part[:, k_lo]
+    p_hi = np.maximum(part[:, k_hi], 20.0)
+    return (p_lo / p_hi).astype(np.float64)
+
+
+def _hybrid_calibration(
+    rg: RectifiedGrid,
+    layout,
+) -> tuple[np.ndarray, np.ndarray, float, float, float, float]:
+    """Fit decoupled shape centroids + foreground tone threshold for hybrid mode.
+
+    Pools both foreground tones for each shape (2*8 = 16 samples/shape) and all
+    shapes for each tone (n_shapes*8 samples/tone).
+    """
+    n_shapes = layout.states // 2
+    shape_groups: list[list[np.ndarray]] = [[] for _ in range(n_shapes)]
+    tone_groups: list[list[np.ndarray]] = [[], []]
+    for state in range(layout.states):
+        coords = layout.calibration_coords[state]
+        patches = np.stack([rg.cells[r, c] for r, c in coords], axis=0)
+        feats = extract_shape_features_batch(patches)[:, _SHAPE_FEATURE_SELECT]
+        tones = _cell_foreground_ratio(patches)
+        shape_groups[state // 2].append(feats)
+        tone_groups[state % 2].append(tones)
+
+    shape_stacked = np.asarray([np.concatenate(g, axis=0) for g in shape_groups], dtype=np.float64)
+    centroids_raw = np.median(shape_stacked, axis=1)
+    within_stds = np.median(np.std(shape_stacked, axis=1), axis=0)
+    scale = np.maximum(within_stds, 0.02)
+    centroids = centroids_raw / scale
+    diff = centroids[:, None, :] - centroids[None, :, :]
+    dist = np.sqrt(np.sum(diff * diff, axis=2))
+    np.fill_diagonal(dist, np.inf)
+    shape_spacing = float(np.median(np.min(dist, axis=1)))
+
+    tone0 = float(np.median(np.concatenate(tone_groups[0])))
+    tone1 = float(np.median(np.concatenate(tone_groups[1])))
+    tone_mid = 0.5 * (tone0 + tone1)
+    tone_spacing = max(abs(tone1 - tone0), 1e-6)
+    return centroids, scale, max(shape_spacing, 1e-6), tone0, tone1, tone_mid
 
 
 def _decode_rs_blocks(
@@ -299,8 +361,8 @@ def decode_image(
             decode_time_ms=(time.perf_counter() - start) * 1000.0,
         )
 
-    # 3. Shape images get a second, higher-resolution rectification.
-    if header.kind == KIND_SHAPE:
+    # 3. Shape and hybrid images get a second, higher-resolution rectification.
+    if header.kind in (KIND_SHAPE, KIND_HYBRID):
         t = time.perf_counter()
         rg = rectify_and_sample(rgb, corners.corners, module_px=shape_module_px)
         timing["rectify_shape_ms"] = (time.perf_counter() - t) * 1000.0
@@ -333,6 +395,34 @@ def decode_image(
             data_conf = confs
             stats["shape_calibration_min_state_spacing"] = shape_spacing
             stats["shape_within_scale"] = shape_scale.tolist()
+            stats["mean_confidence"] = float(np.mean(data_conf))
+            stats["low_confidence_fraction"] = float(np.mean(data_conf < erasure_threshold))
+            timing["classify_ms"] = (time.perf_counter() - t) * 1000.0
+        elif header.kind == KIND_HYBRID:
+            if header.states not in (4, 6, 8):
+                raise ValueError("hybrid decoding supports 4, 6, or 8 states")
+            shape_centroids, shape_scale, shape_spacing, tone0, tone1, tone_mid = _hybrid_calibration(
+                rg, layout
+            )
+            data_coords = layout.data_coords
+            rr = np.array([r for r, _ in data_coords], dtype=np.int32)
+            cc = np.array([c for _, c in data_coords], dtype=np.int32)
+            data_patches = rg.cells[rr, cc]
+            feats = extract_shape_features_batch(data_patches)[:, _SHAPE_FEATURE_SELECT]
+            scaled = feats / shape_scale
+            shape_idx, shape_margins, shape_confs = classify_shape_features(
+                shape_centroids, shape_spacing, lambda x: x, scaled
+            )
+            tones = _cell_foreground_ratio(data_patches)
+            tone_idx = (tones >= tone_mid).astype(np.int16) if tone1 >= tone0 else (tones < tone_mid).astype(np.int16)
+            tone_spacing = max(abs(tone1 - tone0), 1e-6)
+            tone_confs = (np.abs(tones - tone_mid) / (0.5 * tone_spacing)).astype(np.float32)
+            data_states = (shape_idx * 2 + tone_idx).astype(np.int16)
+            data_margin = shape_margins
+            data_conf = np.minimum(shape_confs, tone_confs)
+            stats["shape_calibration_min_state_spacing"] = shape_spacing
+            stats["hybrid_tone_centroids"] = [tone0, tone1]
+            stats["hybrid_tone_threshold"] = tone_mid
             stats["mean_confidence"] = float(np.mean(data_conf))
             stats["low_confidence_fraction"] = float(np.mean(data_conf < erasure_threshold))
             timing["classify_ms"] = (time.perf_counter() - t) * 1000.0
@@ -418,9 +508,9 @@ def decode_image(
         stats["data_bytes"] = geometry.data_bytes
         stats["parity_bytes"] = geometry.parity_bytes
         stats["n_blocks"] = geometry.n_blocks
-        # For shapes, nearest-centroid margins in scaled feature space are not
+        # For shapes/hybrid, nearest-centroid margins in scaled feature space are not
         # calibrated as erasure probabilities unless explicitly requested.
-        effective_erasure = 0.0 if header.kind == KIND_SHAPE else erasure_threshold
+        effective_erasure = 0.0 if header.kind in (KIND_SHAPE, KIND_HYBRID) else erasure_threshold
         decoded_data, rs_stats = _decode_rs_blocks(
             stream, stream_conf, geometry, effective_erasure, allow_erasures=effective_erasure > 0.0
         )

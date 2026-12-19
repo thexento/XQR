@@ -32,13 +32,21 @@ KIND_BINARY = "binary"
 KIND_GRAYSCALE = "grayscale"
 KIND_COLOR = "color"
 KIND_SHAPE = "shape"
+KIND_HYBRID = "hybrid"
 KIND_NAMES = {
     0: KIND_BINARY,
     1: KIND_GRAYSCALE,
     2: KIND_COLOR,
     3: KIND_SHAPE,
+    4: KIND_HYBRID,
 }
 KIND_IDS = {v: k for k, v in KIND_NAMES.items()}
+
+# Hybrid mode: shape geometry (0..3) x 2 foreground tones (black / mid-gray).
+HYBRID_TONES: tuple[tuple[int, int, int], tuple[int, int, int]] = (
+    (0, 0, 0),
+    (128, 128, 128),
+)
 
 # Compression identifiers stored in the header.
 COMPRESSION_NONE = 0

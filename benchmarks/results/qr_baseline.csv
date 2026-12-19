@@ -1,0 +1,29 @@
+label,format,capacity_bytes,condition,success,decode_ms
+Digitally tested,QR_V40_L,2953,clean,True,142.42
+Simulated,QR_V40_L,2953,jpeg_q75,True,142.64
+Simulated,QR_V40_L,2953,blur_0.7,True,150.82
+Simulated,QR_V40_L,2953,noise_8,True,152.47
+Simulated,QR_V40_L,2953,camera_mild,False,148.86
+Simulated,QR_V40_L,2953,camera_moderate,False,146.55
+Simulated,QR_V40_L,2953,camera_severe,True,151.46
+Digitally tested,QR_V40_M,2331,clean,True,141.22
+Simulated,QR_V40_M,2331,jpeg_q75,True,179.6
+Simulated,QR_V40_M,2331,blur_0.7,True,149.48
+Simulated,QR_V40_M,2331,noise_8,True,195.79
+Simulated,QR_V40_M,2331,camera_mild,False,156.5
+Simulated,QR_V40_M,2331,camera_moderate,False,163.87
+Simulated,QR_V40_M,2331,camera_severe,True,153.83
+Digitally tested,QR_V40_Q,1663,clean,True,144.61
+Simulated,QR_V40_Q,1663,jpeg_q75,True,130.51
+Simulated,QR_V40_Q,1663,blur_0.7,True,143.96
+Simulated,QR_V40_Q,1663,noise_8,True,160.13
+Simulated,QR_V40_Q,1663,camera_mild,False,136.86
+Simulated,QR_V40_Q,1663,camera_moderate,False,142.22
+Simulated,QR_V40_Q,1663,camera_severe,True,149.64
+Digitally tested,QR_V40_H,1273,clean,True,147.26
+Simulated,QR_V40_H,1273,jpeg_q75,True,117.87
+Simulated,QR_V40_H,1273,blur_0.7,True,151.89
+Simulated,QR_V40_H,1273,noise_8,True,139.57
+Simulated,QR_V40_H,1273,camera_mild,False,146.81
+Simulated,QR_V40_H,1273,camera_moderate,False,147.8
+Simulated,QR_V40_H,1273,camera_severe,True,149.12

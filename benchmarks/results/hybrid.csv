@@ -1,0 +1,31 @@
+label,kind,states,color_family,color_space,ecc_pct,scale,payload_bytes,condition,param_name,param_value,success,ser,symbol_errors,rs_failed_blocks,rs_corrected_bytes,rs_erasures,detect_method,decode_ms,error
+Digitally tested,hybrid,4,print,lab,15,8,2048,clean_scale,scale,8,True,0.0,0,0,0,0,finder-contours,824.64,
+Digitally tested,hybrid,4,print,lab,15,12,2048,clean_scale,scale,12,True,0.0,0,0,0,0,finder-contours,836.99,
+Simulated,hybrid,4,print,lab,15,12,2048,gaussian_blur,sigma,0.5,True,0.0,0,0,0,0,finder-contours,834.23,
+Simulated,hybrid,4,print,lab,15,12,2048,gaussian_blur,sigma,1.0,True,0.000498,15,0,14,0,finder-contours,889.15,
+Simulated,hybrid,4,print,lab,15,12,2048,gaussian_noise,sigma,4.0,True,0.0,0,0,0,0,finder-contours,924.32,
+Simulated,hybrid,4,print,lab,15,12,2048,gaussian_noise,sigma,8.0,True,0.0,0,0,0,0,finder-contours,938.6,
+Simulated,hybrid,4,print,lab,15,12,2048,jpeg_420,quality,85,True,0.0,0,0,0,0,finder-contours,890.1,
+Simulated,hybrid,4,print,lab,15,12,2048,jpeg_420,quality,65,True,0.0,0,0,0,0,finder-contours,871.87,
+Simulated,hybrid,4,print,lab,15,12,2048,camera_mild,severity,1,True,0.000465,14,0,14,0,finder-contours,918.19,
+Simulated,hybrid,4,print,lab,15,12,2048,camera_moderate,severity,2,True,0.000929,28,0,26,0,finder-contours,927.74,
+Digitally tested,hybrid,6,print,lab,15,8,2048,clean_scale,scale,8,True,0.000232,7,0,12,0,finder-contours,766.53,
+Digitally tested,hybrid,6,print,lab,15,12,2048,clean_scale,scale,12,True,0.0,0,0,0,0,finder-contours,785.59,
+Simulated,hybrid,6,print,lab,15,12,2048,gaussian_blur,sigma,0.5,False,0.002225,67,6,24,0,finder-contours,829.71,6 RS block(s) could not be corrected
+Simulated,hybrid,6,print,lab,15,12,2048,gaussian_blur,sigma,1.0,True,0.001229,37,0,74,0,finder-contours,819.62,
+Simulated,hybrid,6,print,lab,15,12,2048,gaussian_noise,sigma,4.0,True,6.6e-05,2,0,3,0,finder-contours,883.37,
+Simulated,hybrid,6,print,lab,15,12,2048,gaussian_noise,sigma,8.0,True,0.000199,6,0,11,0,finder-contours,918.55,
+Simulated,hybrid,6,print,lab,15,12,2048,jpeg_420,quality,85,True,0.0,0,0,0,0,finder-contours,827.19,
+Simulated,hybrid,6,print,lab,15,12,2048,jpeg_420,quality,65,True,0.000133,4,0,9,0,finder-contours,864.41,
+Simulated,hybrid,6,print,lab,15,12,2048,camera_mild,severity,1,False,0.002391,72,4,82,0,finder-contours,874.29,4 RS block(s) could not be corrected
+Simulated,hybrid,6,print,lab,15,12,2048,camera_moderate,severity,2,False,0.005977,180,3,244,0,finder-contours,892.14,3 RS block(s) could not be corrected
+Digitally tested,hybrid,8,print,lab,15,8,2048,clean_scale,scale,8,False,0.006113,184,7,84,0,finder-contours,860.81,7 RS block(s) could not be corrected
+Digitally tested,hybrid,8,print,lab,15,12,2048,clean_scale,scale,12,True,0.0,0,0,0,0,finder-contours,879.17,
+Simulated,hybrid,8,print,lab,15,12,2048,gaussian_blur,sigma,0.5,False,0.001728,52,3,6,0,finder-contours,900.21,3 RS block(s) could not be corrected
+Simulated,hybrid,8,print,lab,15,12,2048,gaussian_blur,sigma,1.0,False,0.002658,80,2,49,0,finder-contours,897.59,2 RS block(s) could not be corrected
+Simulated,hybrid,8,print,lab,15,12,2048,gaussian_noise,sigma,4.0,True,0.0,0,0,0,0,finder-contours,985.97,
+Simulated,hybrid,8,print,lab,15,12,2048,gaussian_noise,sigma,8.0,True,3.3e-05,1,0,1,0,finder-contours,1015.2,
+Simulated,hybrid,8,print,lab,15,12,2048,jpeg_420,quality,85,True,0.000233,7,0,7,0,finder-contours,962.77,
+Simulated,hybrid,8,print,lab,15,12,2048,jpeg_420,quality,65,True,0.000764,23,0,23,0,finder-contours,929.27,
+Simulated,hybrid,8,print,lab,15,12,2048,camera_mild,severity,1,True,0.003455,104,0,99,0,finder-contours,1009.75,
+Simulated,hybrid,8,print,lab,15,12,2048,camera_moderate,severity,2,False,0.003289,99,2,69,0,finder-contours,970.65,2 RS block(s) could not be corrected

@@ -1,0 +1,138 @@
+[
+  {
+    "file": "xqr_binary_n2.png",
+    "kind": "binary",
+    "states": 2,
+    "ecc_pct": 15,
+    "color_family": null,
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 5.2,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 3203
+  },
+  {
+    "file": "xqr_grayscale_n4.png",
+    "kind": "grayscale",
+    "states": 4,
+    "ecc_pct": 15,
+    "color_family": null,
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 5.4,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 6402
+  },
+  {
+    "file": "xqr_grayscale_n8.png",
+    "kind": "grayscale",
+    "states": 8,
+    "ecc_pct": 15,
+    "color_family": null,
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 5.6,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 9594
+  },
+  {
+    "file": "xqr_color_n6_print.png",
+    "kind": "color",
+    "states": 6,
+    "ecc_pct": 15,
+    "color_family": "print",
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 7.4,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 8264
+  },
+  {
+    "file": "xqr_color_n8_print.png",
+    "kind": "color",
+    "states": 8,
+    "ecc_pct": 15,
+    "color_family": "print",
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 6.2,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 9594
+  },
+  {
+    "file": "xqr_color_n8_maxsep.png",
+    "kind": "color",
+    "states": 8,
+    "ecc_pct": 15,
+    "color_family": "maxsep",
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 5.8,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 9594
+  },
+  {
+    "file": "xqr_shape_n4.png",
+    "kind": "shape",
+    "states": 4,
+    "ecc_pct": 15,
+    "color_family": null,
+    "scale": 12,
+    "image_px": [
+      2220,
+      2220
+    ],
+    "png_kb": 102.3,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 6402
+  },
+  {
+    "file": "xqr_hybrid_n8.png",
+    "kind": "hybrid",
+    "states": 8,
+    "ecc_pct": 15,
+    "color_family": null,
+    "scale": 12,
+    "image_px": [
+      2220,
+      2220
+    ],
+    "png_kb": 103.1,
+    "payload_bytes": 440,
+    "compressed_bytes": 100,
+    "compression": "brotli",
+    "raw_data_capacity_bytes": 9594
+  }
+]

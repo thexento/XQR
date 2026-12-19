@@ -100,6 +100,7 @@ and charts.
 research/        capacity, grayscale, colour, shape/hybrid, camera, feasibility, QR baseline, references
 docs/            ARCHITECTURE, ENCODING_SPECIFICATION, DECODING_SPECIFICATION, VERSION_HISTORY
 src/xqr/         encoder, decoder, RS ECC, compression, palettes, shapes, calibration, simulation, CLI
+experiments/     standalone per-axis experiment runners (binary, grayscale, color, shape, hybrid, compression, 8 KiB)
 scripts/         generate_datasets.py, run_benchmarks.py, generate_examples.py, qr_capacity_table.py
 benchmarks/      representative datasets, CSV/JSON results, summary report, PNG charts
 tests/           unit, round-trip, integration, and simulated image-degradation tests

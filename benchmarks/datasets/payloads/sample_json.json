@@ -1,0 +1,495 @@
+{
+  "schema": "xqr.telemetry.v1",
+  "records": [
+    {
+      "id": "sensor-0000",
+      "ts": 1700000000,
+      "temp_c": 21.5,
+      "rh_pct": 45,
+      "status": "warn",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0001",
+      "ts": 1700000060,
+      "temp_c": 21.85,
+      "rh_pct": 46,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0002",
+      "ts": 1700000120,
+      "temp_c": 22.2,
+      "rh_pct": 47,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0003",
+      "ts": 1700000180,
+      "temp_c": 22.55,
+      "rh_pct": 48,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0004",
+      "ts": 1700000240,
+      "temp_c": 22.9,
+      "rh_pct": 49,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0005",
+      "ts": 1700000300,
+      "temp_c": 23.25,
+      "rh_pct": 50,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0006",
+      "ts": 1700000360,
+      "temp_c": 23.6,
+      "rh_pct": 51,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0007",
+      "ts": 1700000420,
+      "temp_c": 21.5,
+      "rh_pct": 52,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0008",
+      "ts": 1700000480,
+      "temp_c": 21.85,
+      "rh_pct": 53,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0009",
+      "ts": 1700000540,
+      "temp_c": 22.2,
+      "rh_pct": 54,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0010",
+      "ts": 1700000600,
+      "temp_c": 22.55,
+      "rh_pct": 55,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0011",
+      "ts": 1700000660,
+      "temp_c": 22.9,
+      "rh_pct": 56,
+      "status": "warn",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0012",
+      "ts": 1700000720,
+      "temp_c": 23.25,
+      "rh_pct": 57,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0013",
+      "ts": 1700000780,
+      "temp_c": 23.6,
+      "rh_pct": 58,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0014",
+      "ts": 1700000840,
+      "temp_c": 21.5,
+      "rh_pct": 59,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0015",
+      "ts": 1700000900,
+      "temp_c": 21.85,
+      "rh_pct": 45,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0016",
+      "ts": 1700000960,
+      "temp_c": 22.2,
+      "rh_pct": 46,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0017",
+      "ts": 1700001020,
+      "temp_c": 22.55,
+      "rh_pct": 47,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0018",
+      "ts": 1700001080,
+      "temp_c": 22.9,
+      "rh_pct": 48,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0019",
+      "ts": 1700001140,
+      "temp_c": 23.25,
+      "rh_pct": 49,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0020",
+      "ts": 1700001200,
+      "temp_c": 23.6,
+      "rh_pct": 50,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0021",
+      "ts": 1700001260,
+      "temp_c": 21.5,
+      "rh_pct": 51,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0022",
+      "ts": 1700001320,
+      "temp_c": 21.85,
+      "rh_pct": 52,
+      "status": "warn",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0023",
+      "ts": 1700001380,
+      "temp_c": 22.2,
+      "rh_pct": 53,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0024",
+      "ts": 1700001440,
+      "temp_c": 22.55,
+      "rh_pct": 54,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0025",
+      "ts": 1700001500,
+      "temp_c": 22.9,
+      "rh_pct": 55,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0026",
+      "ts": 1700001560,
+      "temp_c": 23.25,
+      "rh_pct": 56,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0027",
+      "ts": 1700001620,
+      "temp_c": 23.6,
+      "rh_pct": 57,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0028",
+      "ts": 1700001680,
+      "temp_c": 21.5,
+      "rh_pct": 58,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0029",
+      "ts": 1700001740,
+      "temp_c": 21.85,
+      "rh_pct": 59,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0030",
+      "ts": 1700001800,
+      "temp_c": 22.2,
+      "rh_pct": 45,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0031",
+      "ts": 1700001860,
+      "temp_c": 22.55,
+      "rh_pct": 46,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0032",
+      "ts": 1700001920,
+      "temp_c": 22.9,
+      "rh_pct": 47,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0033",
+      "ts": 1700001980,
+      "temp_c": 23.25,
+      "rh_pct": 48,
+      "status": "warn",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0034",
+      "ts": 1700002040,
+      "temp_c": 23.6,
+      "rh_pct": 49,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0035",
+      "ts": 1700002100,
+      "temp_c": 21.5,
+      "rh_pct": 50,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0036",
+      "ts": 1700002160,
+      "temp_c": 21.85,
+      "rh_pct": 51,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0037",
+      "ts": 1700002220,
+      "temp_c": 22.2,
+      "rh_pct": 52,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0038",
+      "ts": 1700002280,
+      "temp_c": 22.55,
+      "rh_pct": 53,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0039",
+      "ts": 1700002340,
+      "temp_c": 22.9,
+      "rh_pct": 54,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },
+    {
+      "id": "sensor-0040",
+      "ts": 1700002400,
+      "temp_c": 23.25,
+      "rh_pct": 55,
+      "status": "ok",
+      "tags": [
+        "lab",
+        "xqr",
+        "bench"
+      ]
+    },

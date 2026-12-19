@@ -10,11 +10,19 @@
       740,
       740
     ],
-    "png_kb": 5.2,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 3203
+    "png_kb": 17.1,
+    "payload_bytes": 3203,
+    "compressed_bytes": 3203,
+    "compression": "none",
+    "raw_data_capacity_bytes": 3203,
+    "occupancy_pct": 100.0,
+    "state_counts": [
+      15039,
+      15108
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_grayscale_n4.png",
@@ -27,11 +35,21 @@
       740,
       740
     ],
-    "png_kb": 5.4,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 6402
+    "png_kb": 26.7,
+    "payload_bytes": 6402,
+    "compressed_bytes": 6402,
+    "compression": "none",
+    "raw_data_capacity_bytes": 6402,
+    "occupancy_pct": 100.0,
+    "state_counts": [
+      7470,
+      7629,
+      7537,
+      7495
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_grayscale_n8.png",
@@ -44,11 +62,25 @@
       740,
       740
     ],
-    "png_kb": 5.6,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 9594
+    "png_kb": 32.2,
+    "payload_bytes": 8192,
+    "compressed_bytes": 8192,
+    "compression": "none",
+    "raw_data_capacity_bytes": 9594,
+    "occupancy_pct": 85.39,
+    "state_counts": [
+      7586,
+      3193,
+      3152,
+      3245,
+      3237,
+      3255,
+      3231,
+      3200
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_color_n6_print.png",
@@ -61,28 +93,54 @@
       740,
       740
     ],
-    "png_kb": 7.4,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 8264
+    "png_kb": 55.9,
+    "payload_bytes": 8192,
+    "compressed_bytes": 8192,
+    "compression": "none",
+    "raw_data_capacity_bytes": 8264,
+    "occupancy_pct": 99.13,
+    "state_counts": [
+      5193,
+      4920,
+      4964,
+      4977,
+      5078,
+      4983
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_color_n8_print.png",
     "kind": "color",
     "states": 8,
-    "ecc_pct": 15,
+    "ecc_pct": 25,
     "color_family": "print",
     "scale": 4,
     "image_px": [
       740,
       740
     ],
-    "png_kb": 6.2,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 9594
+    "png_kb": 64.2,
+    "payload_bytes": 8192,
+    "compressed_bytes": 8192,
+    "compression": "none",
+    "raw_data_capacity_bytes": 8465,
+    "occupancy_pct": 96.77,
+    "state_counts": [
+      4532,
+      3716,
+      3548,
+      3778,
+      3646,
+      3564,
+      3625,
+      3690
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_color_n8_maxsep.png",
@@ -95,11 +153,25 @@
       740,
       740
     ],
-    "png_kb": 5.8,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 9594
+    "png_kb": 43.9,
+    "payload_bytes": 8192,
+    "compressed_bytes": 8192,
+    "compression": "none",
+    "raw_data_capacity_bytes": 9594,
+    "occupancy_pct": 85.39,
+    "state_counts": [
+      7557,
+      3243,
+      3255,
+      3142,
+      3284,
+      3140,
+      3238,
+      3240
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_shape_n4.png",
@@ -112,11 +184,21 @@
       2220,
       2220
     ],
-    "png_kb": 102.3,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 6402
+    "png_kb": 425.6,
+    "payload_bytes": 6402,
+    "compressed_bytes": 6402,
+    "compression": "none",
+    "raw_data_capacity_bytes": 6402,
+    "occupancy_pct": 100.0,
+    "state_counts": [
+      7603,
+      7564,
+      7510,
+      7454
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
   },
   {
     "file": "xqr_hybrid_n8.png",
@@ -129,10 +211,44 @@
       2220,
       2220
     ],
-    "png_kb": 103.1,
-    "payload_bytes": 440,
-    "compressed_bytes": 100,
-    "compression": "brotli",
-    "raw_data_capacity_bytes": 9594
+    "png_kb": 620.4,
+    "payload_bytes": 8192,
+    "compressed_bytes": 8192,
+    "compression": "none",
+    "raw_data_capacity_bytes": 9594,
+    "occupancy_pct": 85.39,
+    "state_counts": [
+      7481,
+      3269,
+      3302,
+      3284,
+      3244,
+      3224,
+      3154,
+      3141
+    ],
+    "verified_decode": true,
+    "symbol_errors": 0,
+    "label": "Digitally tested"
+  },
+  {
+    "file": "qr_v40_l_baseline.png",
+    "kind": "qr_v40_baseline",
+    "states": 2,
+    "ecc_pct": 7,
+    "color_family": null,
+    "scale": 4,
+    "image_px": [
+      740,
+      740
+    ],
+    "png_kb": 6.0,
+    "payload_bytes": 2953,
+    "compressed_bytes": 2953,
+    "compression": "none",
+    "raw_data_capacity_bytes": 2953,
+    "occupancy_pct": 100.0,
+    "verified_decode": true,
+    "label": "Digitally tested"
   }
 ]

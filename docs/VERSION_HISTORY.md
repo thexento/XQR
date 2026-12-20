@@ -19,7 +19,7 @@ Format version: **`1`** (`FORMAT_VERSION = 1`).
 - Fixed `0.5 px` finder-centre moment bias in `decoder/detect.py` that shifted rectified cells off-centre for shape decoding.
 - Added alignment-pattern homography refinement in `decoder/detect.py` to fix ~40 px bottom-right corner error under perspective warp.
 - Replaced slow per-cell `cv2.findContours` loop (~6–10 s) with vectorized numpy moment/occupancy/ray feature extraction (~0.3–0.4 s) and removed raw centroid-offset features for translation invariance.
-- Fixed RS erasure miscorrection bug (`completed.md` §5.3): switched `_decode_rs_blocks` to ascending erasure schedule (`0` erasures first), capped erasures at `P_i - 2`, disabled default erasures for shape/hybrid, and added CRC-guarded pure-error retry.
+- Fixed RS erasure miscorrection bug: switched `_decode_rs_blocks` to ascending erasure schedule (`0` erasures first), capped erasures at `P_i - 2`, disabled default erasures for shape/hybrid, and added CRC-guarded pure-error retry.
 - Removed unused `close_rectified()` helper from `decoder/header.py`.
 - Fixed `DecodeResult.to_dict()` JSON serialization of `header.raw` bytes (now hex string) and `kind_id` population when `check_header=False`.
 - Updated `FORMAT_VERSION = 1` kind table to register `4 = hybrid` while keeping ids `0..3` unchanged and backwards-compatible.

@@ -10,3 +10,5 @@ benchmarks/datasets/generated/
 benchmarks/results/tmp/
 examples/tmp/
 *.log
+completed.md
+plan.md

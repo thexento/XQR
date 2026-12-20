@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "XQR: Feasibility Study of High-Density Multi-State 177x177 2D Symbols"
+message: "If you reference this software, dataset, or research report, please cite it using the metadata below."
+type: software
+authors:
+  - alias: "thexento"
+    name: "XQR Contributors"
+repository-code: "https://github.com/thexento/XQR"
+url: "https://github.com/thexento/XQR"
+license: MIT
+version: 0.9.0
+date-released: "2026-12-19"
+keywords:
+  - qr-code
+  - 2d-barcode
+  - high-density
+  - reed-solomon
+  - cielab
+  - feasibility-study
+  - image-processing
+abstract: >-
+  Experimental research repository investigating whether a single 177x177 QR-sized
+  multi-state symbol (grayscale, colour, geometric shape, or hybrid shape x tone)
+  can reliably carry approximately 8 KiB (8,192 bytes) of recoverable binary payload.
+  Includes exact block-coding capacity analysis, GF(256) Reed-Solomon coding with
+  hardened erasure safety, quadratic illumination normalization, CIELAB palette
+  classification, vectorized shape features, seeded simulated camera degradation
+  benchmarks with confidence intervals, and an honest feasibility assessment.

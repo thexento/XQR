@@ -63,7 +63,7 @@ def test_illumination_gradient_and_color_cast_recovery():
 
 
 def test_rs_erasure_does_not_miscorrect_when_low_confidence_is_miscalibrated():
-    """Regression test for the miscalibrated-erasure over-erasure bug (completed.md §5.3).
+    """Regression test for the miscalibrated-erasure over-erasure bug.
 
     When confidence values are spuriously low on clean bytes and slightly higher
     on a few real byte errors, the old descending schedule erased ``p_size``

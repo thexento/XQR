@@ -16,7 +16,7 @@ from xqr.symbols.mapping import (
     unpack_bytes,
 )
 
-# Exact headline table verified in completed.md §4.4.
+# Exact headline capacity table for the 177x177 XQR layout.
 EXPECTED_TABLE = {
     2: (30147, (1, 1), 3768),
     3: (30139, (12, 19), 5963),

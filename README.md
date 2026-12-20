@@ -80,11 +80,16 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
 **Conditionally YES in simulation — NOT YET PROVEN on real smartphones.**
 
 - **Raw incompressible 8,192 B** (`Theoretical` / `Digitally tested` / `Simulated`):
-  `N ≤ 4` cannot fit 8 KiB even with 0% ECC. The strongest simulated configuration is
-  **`color N=8 @ 25% ECC`** (`8,465 B` capacity, `96.8%` full), which passed **6/6**
-  trials including severe simulated camera degradation; `color N=6 @ 15%` and
-  `grayscale N=6 @ 15%` also passed 6/6. `hybrid` (`shape × 2-tone`) required `scale=12`
-  and failed moderate/severe simulated camera sweeps (4/6).
+  `N ≤ 4` cannot fit 8 KiB even with 0% ECC. In multi-seed testing (`n = 20` seeds/condition,
+  Wilson 95% CIs; [`MULTISEED_REPORT.md`](benchmarks/results/MULTISEED_REPORT.md)),
+  **`color N=6 (print) @ 15% ECC`** (`8,264 B`, `99.1%` full) achieved **20/20 (100%, CI [83.9%, 100%])**
+  across all 7 simulated conditions (including Bayer demosaicing, approximate CMYK gamut,
+  motion blur, and `camera_severe`); **`color N=8 (maxsep) @ 25%`** passed **19/20 (95%)** on
+  `camera_severe`, **`color N=8 (print) @ 25%`** passed **14/20 (70%)**, and **`grayscale N=6 @ 15%`**
+  passed **11/20 (55%)** (all four passed 20/20 on mild, moderate, Bayer, CMYK, and motion blur).
+  In the `scale × ECC` sweep (`n = 10`/cell), `scale = 3 px` failed 0/10 everywhere while
+  **`scale ≥ 6 px`** reached 10/10 for every tested config.
+  `hybrid` (`shape × 2-tone`) required `scale=12` and failed moderate/severe simulated camera sweeps (4/6, 1-seed).
 - **Compressible 8,192 B** (`Digitally tested`): `brotli` compresses `sample_json.json`
   to `476 B` (5.8%), so even **binary `N=2 @ 15% ECC`** carries it easily. This is a
   compression benefit, **not** raw capacity.

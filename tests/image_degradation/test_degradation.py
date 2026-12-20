@@ -9,11 +9,14 @@ import pytest
 from xqr.decoder import decode_image
 from xqr.encoder import encode_payload
 from xqr.simulation import (
+    apply_bayer_demosaic,
+    apply_cmyk_gamut,
     apply_color_cast,
     apply_gaussian_blur,
     apply_gaussian_noise,
     apply_illumination_gradient,
     apply_jpeg,
+    apply_motion_blur,
     apply_perspective,
     apply_resample,
     apply_salt_pepper,
@@ -74,3 +77,21 @@ def test_shape_simulated_mild_noise():
     res = decode_image(degraded, truth=sym)
     assert res.success, res.error
     assert res.payload == payload
+
+
+def test_bayer_cmyk_and_motion_blur_transforms():
+    import numpy as np
+
+    red = np.zeros((16, 16, 3), dtype=np.uint8)
+    red[..., 0] = 255
+    dem = apply_bayer_demosaic(red, pattern="RGGB")
+    assert dem.shape == red.shape
+    assert dem[8, 8, 0] == 255 and dem[8, 8, 2] == 0
+
+    cmyk = apply_cmyk_gamut(red)
+    assert cmyk.shape == red.shape
+    assert cmyk[8, 8, 0] < 255 and cmyk[8, 8, 1] > 0  # gamut attenuation
+
+    mb = apply_motion_blur(red, length=3, angle_deg=0.0)
+    assert mb.shape == red.shape
+

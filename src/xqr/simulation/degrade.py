@@ -148,6 +148,64 @@ def apply_perspective(image: np.ndarray, strength: float, *, seed: int = 0) -> n
     return cv2.warpPerspective(canvas, mat, (canvas.shape[1], canvas.shape[0]), borderValue=(245, 245, 245))
 
 
+def apply_bayer_demosaic(image: np.ndarray, *, pattern: str = "RGGB") -> np.ndarray:
+    """Simulate single-sensor Bayer CFA mosaicing followed by OpenCV demosaicing.
+
+    Produces realistic chroma zippering / edge softening absent from pure RGB blurs.
+    Always label results ``Simulated``.
+    """
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError("apply_bayer_demosaic expects an RGB image")
+    h, w = image.shape[:2]
+    # Ensure even dimensions for clean 2x2 Bayer cell tiling.
+    hh = h - (h % 2)
+    ww = w - (w % 2)
+    rgb = image[:hh, :ww]
+    bayer = np.empty((hh, ww), dtype=np.uint8)
+    if pattern.upper() == "RGGB":
+        bayer[0::2, 0::2] = rgb[0::2, 0::2, 0]  # R
+        bayer[0::2, 1::2] = rgb[0::2, 1::2, 1]  # G
+        bayer[1::2, 0::2] = rgb[1::2, 0::2, 1]  # G
+        bayer[1::2, 1::2] = rgb[1::2, 1::2, 2]  # B
+        # OpenCV naming flips R/B conventions: RGGB sensor -> COLOR_BayerBG2RGB.
+        demosaiced = cv2.cvtColor(bayer, cv2.COLOR_BayerBG2RGB)
+    elif pattern.upper() == "BGGR":
+        bayer[0::2, 0::2] = rgb[0::2, 0::2, 2]  # B
+        bayer[0::2, 1::2] = rgb[0::2, 1::2, 1]  # G
+        bayer[1::2, 0::2] = rgb[1::2, 0::2, 1]  # G
+        bayer[1::2, 1::2] = rgb[1::2, 1::2, 0]  # R
+        demosaiced = cv2.cvtColor(bayer, cv2.COLOR_BayerRG2RGB)
+    else:
+        raise ValueError(f"unsupported Bayer pattern: {pattern!r}")
+    if hh == h and ww == w:
+        return demosaiced
+    out = image.copy()
+    out[:hh, :ww] = demosaiced
+    return out
+
+
+def apply_cmyk_gamut(image: np.ndarray, *, ink_limit: float = 0.88, desaturate: float = 0.12) -> np.ndarray:
+    """Approximate CMYK print-gamut compression via Pillow RGB->CMYK->RGB round-trip.
+
+    NOTE: Uses Pillow's generic uncalibrated conversion (NOT a device ICC profile)
+    plus mild gamut attenuation to mimic typical matte inkjet/laser gamut loss.
+    Always label results ``Simulated``.
+    """
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError("apply_cmyk_gamut expects an RGB image")
+    cmyk = Image.fromarray(image, mode="RGB").convert("CMYK")
+    arr = np.array(cmyk, dtype=np.float32) / 255.0
+    # Soft per-ink cap mimicking total/max ink density compression on matte stock.
+    arr = np.clip(arr * float(ink_limit), 0.0, 1.0)
+    rgb = np.array(
+        Image.fromarray((arr * 255.0).astype(np.uint8), mode="CMYK").convert("RGB"),
+        dtype=np.uint8,
+    )
+    if desaturate > 0.0:
+        rgb = apply_desaturation(rgb, desaturate)
+    return rgb
+
+
 def apply_simulated_camera(image: np.ndarray, severity: str = "mild", *, seed: int = 0) -> np.ndarray:
     """Composite simulated camera pipeline (labelled 'Simulated')."""
     presets = {

@@ -1,7 +1,9 @@
 """Simulated camera degradation transforms (always labelled 'Simulated')."""
 
 from xqr.simulation.degrade import (
+    apply_bayer_demosaic,
     apply_brightness_contrast,
+    apply_cmyk_gamut,
     apply_color_cast,
     apply_desaturation,
     apply_gaussian_blur,
@@ -16,7 +18,9 @@ from xqr.simulation.degrade import (
 )
 
 __all__ = [
+    "apply_bayer_demosaic",
     "apply_brightness_contrast",
+    "apply_cmyk_gamut",
     "apply_color_cast",
     "apply_desaturation",
     "apply_gaussian_blur",

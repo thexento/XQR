@@ -1,7 +1,7 @@
 # Camera Compatibility Analysis
 
-> **IMPORTANT HONESTY DISCLOSURE**
-> This repository was developed in a **headless Linux environment**. Although two `/dev/video*` device nodes exist, there is no physical print/display/smartphone test rig. **NO `Physically tested` or `Smartphone tested` results exist.** Every degradation result in this repository is strictly **`Simulated`** via software transforms (`src/xqr/simulation/degrade.py`).
+> **UPDATE (2026-12-20) — HONESTY DISCLOSURE**
+> Software simulations below are strictly **`Simulated`**. In addition, real **`Smartphone tested` (`capture_medium = screen`)** captures have now been collected via USB+ADB (`scripts/run_smartphone_bench.py`) on two Xiaomi Android 15 devices photographing a laptop LCD screen. **NO `Physically tested` (printed paper) results exist yet.** See [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md) and Section 5 below.
 
 ## 1. Simulated Camera Pipeline Model [`Simulated`]
 
@@ -50,9 +50,26 @@ A 177 × 177 symbol plus 4-module quiet zone spans **185 modules** per side:
 
 A 12 MP smartphone camera (4000 × 3000 px) framing a symbol to fill 60% of the short axis captures `~1,800 px` across the symbol — giving **~9.7 px/module** under ideal framing, which is comfortable for binary/grayscale/colour in theory, but marginal for shapes/hybrid once defocus, Bayer demosaicing, and motion blur are included.
 
-## 4. Protocol Needed for Real Validation (Future Work)
+## 4. Protocol Needed for Printed-Paper Validation (Future Work)
 
-Before claiming smartphone compatibility, test on physical hardware:
-1. Print XQR `color N=6/8` (`print` and `maxsep`), `grayscale N=4/6`, and `QR V40` side-by-side at 5 cm, 7.5 cm, and 10 cm on matte paper (laser + inkjet) and display on OLED/LCD screens.
+Before claiming printed-paper compatibility, test on physical media:
+1. Print XQR `color N=6/8` (`print` and `maxsep`), `grayscale N=4/6`, and `QR V40` side-by-side at 5 cm, 7.5 cm, and 10 cm on matte paper (laser + inkjet).
 2. Capture with ≥ 3 real smartphones (iOS/Android, budget + flagship) across daylight, warm indoor LED, fluorescent, oblique angles (0°/15°/30°), and handheld distances.
-3. Measure decode rate, symbol error rate, calibration drift, and header recovery, then label those results `Physically tested` / `Smartphone tested`.
+3. Measure decode rate, symbol error rate, calibration drift, and header recovery, then label those results `Physically tested`.
+
+## 5. Real Smartphone Screen-Capture Findings [`Smartphone tested`, `capture_medium = screen`]
+
+Full data: [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md), [`smartphone_two_device_8k.png`](../benchmarks/graphs/smartphone_two_device_8k.png).
+
+- **Devices**: Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`, `1/50 s`) and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`), both Android 15 (SDK 35).
+- **Discovery of unmodelled real-world distortions (`v0.9.0 → v0.9.1`)**:
+  - Real phone photos revealed ~0.3-module **barrel distortion**, **LCD/Bayer neighbour bleed** (causing 10–20× higher errors in the centre than near finders), and **12–18 ΔE calibration-strip drift** relative to data modules.
+  - Implementing a blind **9-point quadratic residual warp + tight 3×3 centre sampling + 3-iteration core-margin colour EM** (`v0.9.1`) raised Phone #1 `N=8` raw 8 KiB recovery from `2/20 (10%)` to `18/20 (90%)` in both LAB and RGB (`print e25/e27` and `maxsep e27` all `5/5` in RGB).
+- **Pooled raw 8,192 B results (`v0.9.1`, `n = 10`/config across 2 phones)**:
+  - `color_n8_maxsep_e27_8k`: **10/10 (100%)** LAB & RGB (SER `0.0184` / `0.0151`)
+  - `color_n8_print_e27_8k`: **10/10 (100%)** RGB, `9/10` LAB (SER `0.0105` / `0.0143`)
+  - `color_n8_print_e25_8k`: **10/10 (100%)** RGB, `9/10` LAB (SER `0.0110` / `0.0152`)
+  - `color_n8_maxsep_e25_8k`: **10/10 (100%)** LAB, `8/10` RGB
+  - `color_n6_print_e15_8k` / `color_n7_print_e20_8k`: `5/10` (`5/5` on Phone #2, `0/5` on Phone #1)
+- **QR V40-L baseline (Phone #1 quick run)**: `zbarimg` recovered `1/3 (33.3%)` while XQR `binary N=2 @ 15%` (`3,203 B`) recovered `3/3 (100%)` and `color N=8 @ 25%` (`8,192 B`, `v0.9.1`) recovered `3/3 (100%)`.
+- **Total XQR finder + header detection rate**: `77/77 (100.0%)` across all real captures.

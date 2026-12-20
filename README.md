@@ -19,13 +19,12 @@ compatible with ordinary QR scanners. Every result is labelled as one of:
 | `Theoretical` | Derived from exact layout geometry and mathematics |
 | `Digitally tested` | Lossless software encode → decode round-trip |
 | `Simulated` | Generated digitally and degraded by a software model |
-| `Physically tested` | Printed and captured with a real camera *(none performed)* |
-| `Smartphone tested` | Captured with a smartphone camera *(none performed)* |
+| `Physically tested` | Printed on paper and captured with a real camera *(none performed yet)* |
+| `Smartphone tested` | Captured with real smartphone cameras — laptop screen target (`capture_medium = screen`) |
 
-> **No physical or smartphone tests have been performed.** This environment is headless;
-> all camera-pipeline results are strictly `Simulated`. Do not treat XQR as proven for
-> real smartphone scanning until the hardware validation protocol in
-> [`research/CAMERA_COMPATIBILITY.md`](research/CAMERA_COMPATIBILITY.md) is completed.
+> **Scope note:** Real `Smartphone tested` results (`v0.9.1`, **2 Xiaomi Android 15 devices, 80 total captures**
+> photographing a laptop LCD screen) are now included. **Printed-paper (`Physically tested`) tests and non-Xiaomi/iOS
+> camera tests have not been performed yet.** See [`benchmarks/results/SMARTPHONE_REPORT.md`](benchmarks/results/SMARTPHONE_REPORT.md).
 
 ## Quick start
 
@@ -77,23 +76,27 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
 
 ## Feasibility Verdict
 
-**Conditionally YES in simulation — NOT YET PROVEN on real smartphones.**
+**YES on real smartphone screen captures (`v0.9.1`, 2 Android 15 devices) — NOT YET PROVEN on printed paper.**
 
-- **Raw incompressible 8,192 B** (`Theoretical` / `Digitally tested` / `Simulated`):
-  `N ≤ 4` cannot fit 8 KiB even with 0% ECC. In multi-seed testing (`n = 20` seeds/condition,
-  Wilson 95% CIs; [`MULTISEED_REPORT.md`](benchmarks/results/MULTISEED_REPORT.md)),
-  **`color N=6 (print) @ 15% ECC`** (`8,264 B`, `99.1%` full) achieved **20/20 (100%, CI [83.9%, 100%])**
-  across all 7 simulated conditions (including Bayer demosaicing, approximate CMYK gamut,
-  motion blur, and `camera_severe`); **`color N=8 (maxsep) @ 25%`** passed **19/20 (95%)** on
-  `camera_severe`, **`color N=8 (print) @ 25%`** passed **14/20 (70%)**, and **`grayscale N=6 @ 15%`**
-  passed **11/20 (55%)** (all four passed 20/20 on mild, moderate, Bayer, CMYK, and motion blur).
-  In the `scale × ECC` sweep (`n = 10`/cell), `scale = 3 px` failed 0/10 everywhere while
-  **`scale ≥ 6 px`** reached 10/10 for every tested config.
-  `hybrid` (`shape × 2-tone`) required `scale=12` and failed moderate/severe simulated camera sweeps (4/6, 1-seed).
+- **Real smartphone screen captures (`Smartphone tested`, `capture_medium = screen`, `v0.9.1` blind decoder)**:
+  Across **60 raw incompressible 8,192 B captures** on Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`)
+  and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`) ([`SMARTPHONE_REPORT.md`](benchmarks/results/SMARTPHONE_REPORT.md)):
+  - **`color N=8 @ 27% ECC` (`maxsep`, `8,240 B` cap)**: **`10/10` (`100%`, Wilson 95% CI `[72.2%, 100.0%]`)** in both LAB and RGB.
+  - **`color N=8 @ 25%` & `@ 27% ECC` (`print`)**: **`10/10` (`100%`)** in RGB (`9/10` in LAB) with lower mean SER (`0.0105–0.0110` RGB).
+  - **Phone #2**: **`30/30` (`100%`)** across all 6 configs including `N=6 @ 15%` (RGB SER `0.00073–0.00292`).
+  - **Phone #1**: `18/30` (`60%`) — `v0.9.1` blind 9-point polywarp + tight sampling + core-margin EM boosted `N=8` from `2/20` (`v0.9.0`) to `18/20` (`90%`).
+  - **Finder + header detection**: `77/77` (`100%`) across all real XQR photos.
+  - **Grayscale (`N=4, 6`) failed on screen** (`0/3` each, SER `5.6%–15.8%`) due to display gamma and optical bleed.
+- **Simulated benchmarks (`Simulated`, `n = 20` seeds/cell)**:
+  [`MULTISEED_REPORT.md`](benchmarks/results/MULTISEED_REPORT.md) — `color N=6 (print) @ 15%` hit **20/20**
+  across all 7 simulated conditions (`color N=8 maxsep @ 25%`: **19/20** severe; `scale ≥ 6 px`: **10/10**
+  everywhere under moderate camera). Note that real phone variance proved `15–20%` ECC too thin on Phone #1.
 - **Compressible 8,192 B** (`Digitally tested`): `brotli` compresses `sample_json.json`
-  to `476 B` (5.8%), so even **binary `N=2 @ 15% ECC`** carries it easily. This is a
-  compression benefit, **not** raw capacity.
-- **Physical/smartphone readiness**: **Unproven** (zero physical tests performed).
+  to `476 B` (5.8%), so even **binary `N=2 @ 15% ECC`** carries it easily (compression benefit, **not** raw capacity).
+- **Printed paper (`Physically tested`)**: **Unproven** (zero ink/paper tests performed).
+
+Run your own automated USB+ADB phone test with [`scripts/run_smartphone_bench.py`](scripts/run_smartphone_bench.py)
+(guide: [`benchmarks/SMARTPHONE_TEST_GUIDE.md`](benchmarks/SMARTPHONE_TEST_GUIDE.md)).
 
 See [`research/FEASIBILITY_REPORT.md`](research/FEASIBILITY_REPORT.md) for the full
 breakdown and [`benchmarks/results/REPORT.md`](benchmarks/results/REPORT.md) for raw data

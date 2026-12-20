@@ -44,7 +44,14 @@ From [stress_8kb.csv](../benchmarks/results/stress_8kb.csv) (default `print` pal
 
 This is the single strongest configuration tested in simulation for incompressible 8 KiB data: **colour `N=8` with `25%` ECC**.
 
-## 4. Real-World Caveats (Not Tested Physically)
+## 4. Real-World Findings & Caveats
 
+### 4.1 Real Smartphone Screen Captures [`Smartphone tested`, `capture_medium = screen`]
+Across **60 raw 8,192 B captures** on Xiaomi `2404ARN45A` and Xiaomi `23053RN02A` (`v0.9.1`, [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md)):
+- **Normalized RGB beat CIELAB on real screen captures**: On Phone #2, RGB lowered mean SER by **2.5×–4×** on every single config (`print`: `0.00073–0.00165` vs `0.00213–0.00407` in LAB). On Phone #1, RGB also lowered mean SER on all 6 configs (`0.0172–0.0273` vs `0.0246–0.0274`).
+- **`print` had lower SER than `maxsep`** on both phones (e.g., pooled `N=8 @ 27%` RGB: `0.01045` vs `0.01507`), even though `maxsep` had higher theoretical CIELAB `ΔE` (`74.27` vs `47.91`). On the Xiaomi sensors, `maxsep`'s pure blue `(0,0,255)` and cyan `(0,128,255)` sat closer after camera colour matrices and white balance.
+- **ECC margin matters more than peak `N=6` simulation pass rate**: `N=6 @ 15%` passed `5/5` on Phone #2 (`SER 0.0008` RGB) but `0/5` on Phone #1 (`SER 0.0172` RGB), whereas `N=8 @ 27%` achieved **`10/10` (`100%`)** in RGB for both palettes.
+
+### 4.2 Unvalidated Printed-Paper Caveats (`Physically tested` = None)
 - Surface normalization from black/white modules removes multiplicative tint and linear offset, but **cannot** invert cross-channel spectral crosstalk, metamerism, CMYK ink gamut compression, or mixed-illuminant white balance (e.g. warm tungsten + cool window light).
-- JPEG 4:2:0 subsampling (`2×2` chroma blocks) had limited impact at `scale=6` because each module spanned `6×6` px (`3×3` chroma samples). At phone-capture distances where modules shrink to `2–3` px, chroma bleeding between adjacent colours will be dramatically worse.
+- JPEG 4:2:0 subsampling (`2×2` chroma blocks) had limited impact at `scale=6` in simulation and `~10–15` px/module on full-frame phone screen captures. At farther capture distances where modules shrink to `2–3` px, chroma bleeding between adjacent colours will be dramatically worse.

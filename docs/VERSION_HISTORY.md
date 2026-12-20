@@ -1,5 +1,19 @@
 # Version History
 
+## 0.9.1 — Real Smartphone Geometry & Calibration Hardening (2026-12-20, branch `research/xqr-feasibility`)
+
+Format version unchanged (`FORMAT_VERSION = 1`). All improvements are 100% blind (zero ground truth used).
+
+### Changed
+- **9-point quadratic residual warp + tight 3×3 centre sampling** (`decoder/rectify.py`, `sample_with_polywarp`): fits a 6-parameter quadratic displacement field `(dx, dy)` from the 3 finder centres + up to 6 alignment patterns inside the rectified canvas to remove mild lens barrel distortion and LCD/Bayer neighbour bleed.
+- **Unsupervised core-margin centroid refinement** (`decoder/pipeline.py`, colour `N ≥ 3`): 3-iteration high-margin median EM initialized from the calibration strip, correcting drift between the 8-sample upper-left calibration strip and the ~30k data modules.
+- **Fast async smartphone harness** (`scripts/run_smartphone_bench.py`): `ls -1t | head` polling, background decode thread pool, dual LAB+RGB logging, auto-unique per-device filenames, plus `scripts/rescore_smartphone.py` for honest ablation comparisons.
+
+### Verified Impact (`Smartphone tested`, Xiaomi `2404ARN45A`, screen capture, raw 8,192 B `N=8`)
+- `v0.9.0` (LAB): `4 / 25` (`16.0%`)
+- `v0.9.1` (LAB): **`22 / 25` (`88.0%`)** — `color_n8_maxsep` hit **`10 / 10 (100%)`** in the 8k run
+- `v0.9.1` (RGB): **`23 / 25` (`92.0%`)** — `color_n8_print` hit **`13 / 13 (100%)`** across both runs (`quick` + `8k`)
+
 ## 0.9.0 — Research Prototype (2026-12-19, branch `research/xqr-feasibility`)
 
 Format version: **`1`** (`FORMAT_VERSION = 1`).

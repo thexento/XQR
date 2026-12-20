@@ -32,7 +32,7 @@ from xqr.decoder.classify import (
 )
 from xqr.decoder.detect import locate_grid
 from xqr.decoder.header import read_header_from_rgb
-from xqr.decoder.rectify import RectifiedGrid, rectify_and_sample
+from xqr.decoder.rectify import RectifiedGrid, rectify_and_sample, sample_with_polywarp
 from xqr.encoder.framing import HeaderError, HeaderInfo, crc16_ccitt
 from xqr.error_correction.reedsolomon import ReedSolomonError, rs_decode
 from xqr.layout import build_layout
@@ -427,14 +427,20 @@ def decode_image(
             stats["low_confidence_fraction"] = float(np.mean(data_conf < erasure_threshold))
             timing["classify_ms"] = (time.perf_counter() - t) * 1000.0
         else:
+            # Smooth quadratic residual warp + tight centre sampling reduces
+            # lens barrel distortion and LCD/Bayer neighbour bleed.
+            poly_rgb, poly_markers = sample_with_polywarp(
+                rg.canvas, rg.margin_px, rg.module_px, rg.grid_size, sample_radius_px=1
+            )
+            stats["polywarp_markers"] = poly_markers
             surface = fit_surface_model(
-                rg.module_rgb,
+                poly_rgb,
                 layout,
                 hd.header_bits,
                 rg.quiet_zone_rgb,
                 rg.quiet_zone_coords,
             )
-            norm = apply_normalization(rg.module_rgb, layout, surface)
+            norm = apply_normalization(poly_rgb, layout, surface)
             classifier = fit_state_classifier(norm.normalized, layout, header.kind, color_space=color_space)
             state_grid, margin_grid, conf_grid, features_grid = classify_non_shape_grid(
                 norm.normalized, classifier
@@ -442,9 +448,41 @@ def decode_image(
             data_coords = layout.data_coords
             rr = np.array([r for r, _ in data_coords], dtype=np.int32)
             cc = np.array([c for _, c in data_coords], dtype=np.int32)
-            data_states = state_grid[rr, cc]
-            data_margin = margin_grid[rr, cc]
-            data_conf = conf_grid[rr, cc]
+
+            # Unsupervised core-margin centroid refinement (colour only): fixes
+            # drift between the 8-sample upper-left calibration strip and the
+            # 30k data modules without ever touching ground truth.
+            if header.kind == KIND_COLOR and header.states >= 3:
+                data_feats = features_grid[rr, cc].astype(np.float64)
+                cents = classifier.centroids.copy()
+                margin_floor = 8.0 if color_space == "lab" else 0.08
+                for _ in range(3):
+                    diff = data_feats[:, None, :] - cents[None, :, :]
+                    dist = np.sqrt(np.sum(diff * diff, axis=2))
+                    order = np.argsort(dist, axis=1)
+                    d1 = dist[np.arange(len(data_feats)), order[:, 0]]
+                    d2 = dist[np.arange(len(data_feats)), order[:, 1]]
+                    lbl = order[:, 0]
+                    good = (d2 - d1) > margin_floor
+                    updated = False
+                    for s in range(header.states):
+                        m = good & (lbl == s)
+                        if int(m.sum()) >= 100:
+                            cents[s] = np.median(data_feats[m], axis=0)
+                            updated = True
+                    if not updated:
+                        break
+                classifier.centroids = cents
+                diff = cents[:, None, :] - cents[None, :, :]
+                cdist = np.sqrt(np.sum(diff * diff, axis=2))
+                np.fill_diagonal(cdist, np.inf)
+                classifier.state_spacing = max(float(np.median(np.min(cdist, axis=1))), 1e-9)
+                data_states, data_margin, data_conf = classifier.classify(data_feats)
+                stats["centroid_em_refined"] = True
+            else:
+                data_states = state_grid[rr, cc]
+                data_margin = margin_grid[rr, cc]
+                data_conf = conf_grid[rr, cc]
             stats["surface"] = {
                 "n_white": surface.n_white,
                 "n_black": surface.n_black,

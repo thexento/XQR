@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "binary_n2_e15",
+    "n": 3,
+    "orig_ok": 3,
+    "orig_ser": 0.005772,
+    "v091_ok_lab": 3,
+    "v091_ser_lab": 0.003339,
+    "ci95": [
+      0.4385,
+      1.0
+    ]
+  },
+  {
+    "case_id": "gray_n4_e15",
+    "n": 3,
+    "orig_ok": 0,
+    "orig_ser": 0.084498,
+    "v091_ok_lab": 0,
+    "v091_ser_lab": 0.056232,
+    "ci95": [
+      0.0,
+      0.5615
+    ]
+  },
+  {
+    "case_id": "gray_n6_e15_8k",
+    "n": 3,
+    "orig_ok": 0,
+    "orig_ser": 0.188201,
+    "v091_ok_lab": 0,
+    "v091_ser_lab": 0.157762,
+    "ci95": [
+      0.0,
+      0.5615
+    ]
+  },
+  {
+    "case_id": "color_n6_print_e15_8k",
+    "n": 3,
+    "orig_ok": 0,
+    "orig_ser": 0.026841,
+    "v091_ok_lab": 0,
+    "v091_ser_lab": 0.026919,
+    "ci95": [
+      0.0,
+      0.5615
+    ]
+  },
+  {
+    "case_id": "color_n8_print_e25_8k",
+    "n": 3,
+    "orig_ok": 2,
+    "orig_ser": 0.039602,
+    "v091_ok_lab": 3,
+    "v091_ser_lab": 0.02484,
+    "ci95": [
+      0.4385,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n8_maxsep_e25_8k",
+    "n": 2,
+    "orig_ok": 0,
+    "orig_ser": 0.049653,
+    "v091_ok_lab": 1,
+    "v091_ser_lab": 0.032825,
+    "ci95": [
+      0.0945,
+      0.9055
+    ]
+  }
+]

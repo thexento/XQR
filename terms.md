@@ -1,12 +1,12 @@
 # XQR Benchmark & Report Glossary (`terms.md`)
 
-A plain-English guide to every metric, abbreviation, and CSV column used across XQR's reports (e.g., [SMARTPHONE_REPORT.md](benchmarks/results/SMARTPHONE_REPORT.md), [MULTISEED_REPORT.md](benchmarks/results/MULTISEED_REPORT.md), [FEASIBILITY_REPORT.md](research/FEASIBILITY_REPORT.md)) and raw data files under `benchmarks/results/`.
+A  guide to every metric, abbreviation, and CSV column used across XQR's reports (e.g., [SMARTPHONE_REPORT.md](benchmarks/results/SMARTPHONE_REPORT.md), [MULTISEED_REPORT.md](benchmarks/results/MULTISEED_REPORT.md), [FEASIBILITY_REPORT.md](research/FEASIBILITY_REPORT.md)) and raw data files under `benchmarks/results/`.
 
 ---
 
 ## 1. Report & Metric Terms
 
-| Term | Plain-English Meaning |
+| Term | Meaning |
 |---|---|
 | **`Pooled`** | Combined results from multiple devices into one larger sample. With 5 shots per phone across 2 phones, `Pooled` = `5 + 5 = 10` shots per configuration. |
 | **`LAB` (CIELAB)** | A perceptual color space (`L*` = lightness, `a*` = green↔red, `b*` = blue↔yellow). The decoder measures color distance in `LAB` to decide which palette state each square belongs to. |

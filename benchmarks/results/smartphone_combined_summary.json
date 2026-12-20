@@ -1,0 +1,287 @@
+{
+  "label": "Smartphone tested",
+  "capture_medium": "screen",
+  "generated_utc": "2026-12-20T06:25:01.462414+00:00",
+  "devices": [
+    {
+      "model": "Xiaomi 2404ARN45A",
+      "android": "15 (SDK 35)",
+      "resolution": "4000x3000",
+      "iso_range": "204-310",
+      "exposure_s": "0.020007 (~1/50 s)",
+      "shots_8k": 30,
+      "shots_quick": 21
+    },
+    {
+      "model": "Xiaomi 23053RN02A",
+      "android": "15 (SDK 35)",
+      "resolution": "4080x3072",
+      "iso_range": "125-198",
+      "exposure_s": "0.020001 (~1/50 s)",
+      "shots_8k": 30,
+      "shots_quick": 0
+    }
+  ],
+  "decoder_version": "0.9.1",
+  "n_8k_shots_pooled": 60,
+  "summary_8k": [
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n6_print_e15_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 0,
+      "p1_v090_lab_ser": 0.040578,
+      "p1_v091_lab_pass": 0,
+      "p1_v091_lab_ser": 0.025256,
+      "p1_v091_rgb_pass": 0,
+      "p1_v091_rgb_ser": 0.017207,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.002132,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.00079,
+      "pooled_n": 10,
+      "pooled_lab_pass": 5,
+      "pooled_lab_rate": 0.5,
+      "pooled_lab_ci95": [
+        0.2366,
+        0.7634
+      ],
+      "pooled_lab_ser": 0.013694,
+      "pooled_rgb_pass": 5,
+      "pooled_rgb_rate": 0.5,
+      "pooled_rgb_ci95": [
+        0.2366,
+        0.7634
+      ],
+      "pooled_rgb_ser": 0.008999
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n7_print_e20_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 0,
+      "p1_v090_lab_ser": 0.042289,
+      "p1_v091_lab_pass": 0,
+      "p1_v091_lab_ser": 0.026897,
+      "p1_v091_rgb_pass": 0,
+      "p1_v091_rgb_ser": 0.021696,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.002963,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.000731,
+      "pooled_n": 10,
+      "pooled_lab_pass": 5,
+      "pooled_lab_rate": 0.5,
+      "pooled_lab_ci95": [
+        0.2366,
+        0.7634
+      ],
+      "pooled_lab_ser": 0.01493,
+      "pooled_rgb_pass": 5,
+      "pooled_rgb_rate": 0.5,
+      "pooled_rgb_ci95": [
+        0.2366,
+        0.7634
+      ],
+      "pooled_rgb_ser": 0.011213
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_print_e25_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 0,
+      "p1_v090_lab_ser": 0.048254,
+      "p1_v091_lab_pass": 4,
+      "p1_v091_lab_ser": 0.027184,
+      "p1_v091_rgb_pass": 5,
+      "p1_v091_rgb_ser": 0.020672,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.003269,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.001375,
+      "pooled_n": 10,
+      "pooled_lab_pass": 9,
+      "pooled_lab_rate": 0.9,
+      "pooled_lab_ci95": [
+        0.5958,
+        0.9821
+      ],
+      "pooled_lab_ser": 0.015226,
+      "pooled_rgb_pass": 10,
+      "pooled_rgb_rate": 1.0,
+      "pooled_rgb_ci95": [
+        0.7225,
+        1.0
+      ],
+      "pooled_rgb_ser": 0.011024
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_print_e27_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 2,
+      "p1_v090_lab_ser": 0.045569,
+      "p1_v091_lab_pass": 4,
+      "p1_v091_lab_ser": 0.024586,
+      "p1_v091_rgb_pass": 5,
+      "p1_v091_rgb_ser": 0.019236,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.004067,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.001655,
+      "pooled_n": 10,
+      "pooled_lab_pass": 9,
+      "pooled_lab_rate": 0.9,
+      "pooled_lab_ci95": [
+        0.5958,
+        0.9821
+      ],
+      "pooled_lab_ser": 0.014326,
+      "pooled_rgb_pass": 10,
+      "pooled_rgb_rate": 1.0,
+      "pooled_rgb_ci95": [
+        0.7225,
+        1.0
+      ],
+      "pooled_rgb_ser": 0.010445
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_maxsep_e25_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 0,
+      "p1_v090_lab_ser": 0.060799,
+      "p1_v091_lab_pass": 5,
+      "p1_v091_lab_ser": 0.025562,
+      "p1_v091_rgb_pass": 3,
+      "p1_v091_rgb_ser": 0.024931,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.008465,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.002917,
+      "pooled_n": 10,
+      "pooled_lab_pass": 10,
+      "pooled_lab_rate": 1.0,
+      "pooled_lab_ci95": [
+        0.7225,
+        1.0
+      ],
+      "pooled_lab_ser": 0.017014,
+      "pooled_rgb_pass": 8,
+      "pooled_rgb_rate": 0.8,
+      "pooled_rgb_ci95": [
+        0.4902,
+        0.9433
+      ],
+      "pooled_rgb_ser": 0.013924
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_maxsep_e27_8k",
+      "payload_bytes": 8192,
+      "p1_v090_lab_pass": 0,
+      "p1_v090_lab_ser": 0.068368,
+      "p1_v091_lab_pass": 5,
+      "p1_v091_lab_ser": 0.02737,
+      "p1_v091_rgb_pass": 5,
+      "p1_v091_rgb_ser": 0.027263,
+      "p2_v091_lab_pass": 5,
+      "p2_v091_lab_ser": 0.009349,
+      "p2_v091_rgb_pass": 5,
+      "p2_v091_rgb_ser": 0.002877,
+      "pooled_n": 10,
+      "pooled_lab_pass": 10,
+      "pooled_lab_rate": 1.0,
+      "pooled_lab_ci95": [
+        0.7225,
+        1.0
+      ],
+      "pooled_lab_ser": 0.018359,
+      "pooled_rgb_pass": 10,
+      "pooled_rgb_rate": 1.0,
+      "pooled_rgb_ci95": [
+        0.7225,
+        1.0
+      ],
+      "pooled_rgb_ser": 0.01507
+    }
+  ],
+  "summary_quick_phone1": [
+    {
+      "case_id": "qr_v40_l",
+      "payload_bytes": 2953,
+      "n": 3,
+      "pass_v090": 1,
+      "pass_v091_lab": null,
+      "ser_v091_lab": null,
+      "pass_v091_rgb": null,
+      "ser_v091_rgb": null
+    },
+    {
+      "case_id": "binary_n2_e15",
+      "payload_bytes": 3203,
+      "n": 3,
+      "pass_v090": 3,
+      "pass_v091_lab": 3,
+      "ser_v091_lab": 0.003339,
+      "pass_v091_rgb": null,
+      "ser_v091_rgb": null
+    },
+    {
+      "case_id": "gray_n4_e15",
+      "payload_bytes": 6402,
+      "n": 3,
+      "pass_v090": 0,
+      "pass_v091_lab": 0,
+      "ser_v091_lab": 0.056232,
+      "pass_v091_rgb": null,
+      "ser_v091_rgb": null
+    },
+    {
+      "case_id": "gray_n6_e15_8k",
+      "payload_bytes": 8192,
+      "n": 3,
+      "pass_v090": 0,
+      "pass_v091_lab": 0,
+      "ser_v091_lab": 0.157762,
+      "pass_v091_rgb": null,
+      "ser_v091_rgb": null
+    },
+    {
+      "case_id": "color_n6_print_e15_8k",
+      "payload_bytes": 8192,
+      "n": 3,
+      "pass_v090": 0,
+      "pass_v091_lab": 0,
+      "ser_v091_lab": 0.026919,
+      "pass_v091_rgb": 0,
+      "ser_v091_rgb": 0.023975
+    },
+    {
+      "case_id": "color_n8_print_e25_8k",
+      "payload_bytes": 8192,
+      "n": 3,
+      "pass_v090": 2,
+      "pass_v091_lab": 3,
+      "ser_v091_lab": 0.02484,
+      "pass_v091_rgb": 3,
+      "ser_v091_rgb": 0.022814
+    },
+    {
+      "case_id": "color_n8_maxsep_e25_8k",
+      "payload_bytes": 8192,
+      "n": 2,
+      "pass_v090": 0,
+      "pass_v091_lab": 1,
+      "ser_v091_lab": 0.032825,
+      "pass_v091_rgb": 2,
+      "ser_v091_rgb": 0.021512
+    }
+  ]
+}

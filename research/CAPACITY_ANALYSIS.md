@@ -17,7 +17,7 @@
 
 ## 2. Exact Block Symbol Packing [`Theoretical`]
 
-Rather than claiming unattainable fractional bits per symbol, XQR packs `b = floor(log2(N^k))` whole bits into `k` base-`N` modules (`k ∈ [1, 32]`), maximising whole payload bytes `T = floor(floor(M/k) * b / 8)`. Source: [capacity.csv](../benchmarks/results/capacity.csv).
+Rather than claiming unattainable fractional bits per symbol, XQR packs `b = floor(log2(N^k))` whole bits into `k` base-`N` modules (`k ∈ [1, 32]`), maximising whole payload bytes `T = floor(floor(M/k) * b / 8)`. Source: [capacity.csv](../benchmarks/results/raw/simulation/capacity.csv).
 
 | `N` | `M(N)` | `(k, b)` | `b/k` (bits/sym) | `log2(N)` | Raw bytes `T` | Data @15% ECC | Parity @15% | RS blocks | Fits 8 KiB raw? |
 |---:|---:|---|---:|---:|---:|---:|---:|---:|:---:|
@@ -58,7 +58,7 @@ Note: QR Version 40 reserves substantially more overhead for 40 alignment patter
 
 ## 4. Compression Impact (Experiment A) [`Digitally tested`]
 
-Measured on the 9 deterministic payload files in `benchmarks/datasets/payloads/` ([compression.csv](../benchmarks/results/compression.csv), [compression_ratios.png](../benchmarks/graphs/compression_ratios.png)):
+Measured on the 9 deterministic payload files in `benchmarks/datasets/payloads/` ([compression.csv](../benchmarks/results/raw/simulation/compression.csv), [compression_ratios.png](../benchmarks/graphs/compression_ratios.png)):
 
 | Dataset | Original | Best codec | Compressed | Ratio | Fits N=2 / N=4 / N=6 / N=8 (@15% ECC) |
 |---|---:|---|---:|---:|:---:|

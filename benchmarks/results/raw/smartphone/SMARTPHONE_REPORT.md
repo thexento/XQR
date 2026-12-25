@@ -7,7 +7,7 @@
 > - **Phone #2**: Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`) — `30` raw 8 KiB shots
 > **Physical print tests**: **None performed** (`Physically tested` = 0). Scope is real smartphone optics photographing a screen.
 
-Charts: [`smartphone_two_device_8k.png`](../graphs/smartphone_two_device_8k.png) · [`smartphone_v090_vs_v091.png`](../graphs/smartphone_v090_vs_v091.png).
+Charts: [`smartphone_two_device_8k.png`](../../../graphs/smartphone_two_device_8k.png) · [`smartphone_v090_vs_v091.png`](../../../graphs/smartphone_v090_vs_v091.png).
 
 ## 1. Raw Incompressible 8 KiB (8,192 B) Sweep — `v0.9.1` (`n = 5`/phone, `n = 10` pooled)
 

@@ -102,7 +102,7 @@ def main() -> None:
             }
         )
 
-    csv_out = ROOT / "benchmarks" / "results" / f"{args.out_prefix}_trials.csv"
+    csv_out = ROOT / "benchmarks" / "results" / "raw" / "smartphone" / f"{args.out_prefix}_trials.csv"
     with csv_out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()))
         w.writeheader()
@@ -145,8 +145,8 @@ def main() -> None:
             f"**{n_ok}/{n}** ({100*n_ok/n:.0f}%) | [{100*lo:.1f}%, {100*hi:.1f}%] | **{n_ser:.4f}** | {rgb_str} | {rgb_ser_str} |"
         )
         summary.append({"case_id": cid, "n": n, "orig_ok": o_ok, "orig_ser": round(o_ser, 6), "v091_ok_lab": n_ok, "v091_ser_lab": round(n_ser, 6), "ci95": [round(lo, 4), round(hi, 4)]})
-    (ROOT / "benchmarks" / "results" / f"{args.out_prefix}_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (ROOT / "benchmarks" / "results" / f"{args.out_prefix}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (ROOT / "benchmarks" / "results" / "raw" / "smartphone" / f"{args.out_prefix}_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "benchmarks" / "results" / "raw" / "smartphone" / f"{args.out_prefix}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

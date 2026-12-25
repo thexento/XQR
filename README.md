@@ -24,7 +24,7 @@ compatible with ordinary QR scanners. Every result is labelled as one of:
 
 > **Scope note:** Real `Smartphone tested` results (`v0.9.1`, **2 Xiaomi Android 15 devices, 80 total captures**
 > photographing a laptop LCD screen) are now included. **Printed-paper (`Physically tested`) tests and non-Xiaomi/iOS
-> camera tests have not been performed yet.** See [`benchmarks/results/SMARTPHONE_REPORT.md`](benchmarks/results/SMARTPHONE_REPORT.md).
+> camera tests have not been performed yet.** See [`benchmarks/results/README.md`](benchmarks/results/README.md).
 
 ## Quick start
 
@@ -80,7 +80,7 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
 
 - **Real smartphone screen captures (`Smartphone tested`, `capture_medium = screen`, `v0.9.1` blind decoder)**:
   Across **60 raw incompressible 8,192 B captures** on Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`)
-  and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`) ([`SMARTPHONE_REPORT.md`](benchmarks/results/SMARTPHONE_REPORT.md)):
+  and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`) ([`benchmarks/results/README.md`](benchmarks/results/README.md)):
   - **`color N=8 @ 27% ECC` (`maxsep`, `8,240 B` cap)**: **`10/10` (`100%`, Wilson 95% CI `[72.2%, 100.0%]`)** in both LAB and RGB.
   - **`color N=8 @ 25%` & `@ 27% ECC` (`print`)**: **`10/10` (`100%`)** in RGB (`9/10` in LAB) with lower mean SER (`0.0105–0.0110` RGB).
   - **Phone #2**: **`30/30` (`100%`)** across all 6 configs including `N=6 @ 15%` (RGB SER `0.00073–0.00292`).
@@ -88,7 +88,7 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
   - **Finder + header detection**: `77/77` (`100%`) across all real XQR photos.
   - **Grayscale (`N=4, 6`) failed on screen** (`0/3` each, SER `5.6%–15.8%`) due to display gamma and optical bleed.
 - **Simulated benchmarks (`Simulated`, `n = 20` seeds/cell)**:
-  [`MULTISEED_REPORT.md`](benchmarks/results/MULTISEED_REPORT.md) — `color N=6 (print) @ 15%` hit **20/20**
+  [`MULTISEED_REPORT.md`](benchmarks/results/raw/simulation/MULTISEED_REPORT.md) — `color N=6 (print) @ 15%` hit **20/20**
   across all 7 simulated conditions (`color N=8 maxsep @ 25%`: **19/20** severe; `scale ≥ 6 px`: **10/10**
   everywhere under moderate camera). Note that real phone variance proved `15–20%` ECC too thin on Phone #1.
 - **Compressible 8,192 B** (`Digitally tested`): `brotli` compresses `sample_json.json`
@@ -99,8 +99,8 @@ Run your own automated USB+ADB phone test with [`scripts/run_smartphone_bench.py
 (guide: [`benchmarks/SMARTPHONE_TEST_GUIDE.md`](benchmarks/SMARTPHONE_TEST_GUIDE.md)).
 
 See [`research/FEASIBILITY_REPORT.md`](research/FEASIBILITY_REPORT.md) for the full
-breakdown and [`benchmarks/results/REPORT.md`](benchmarks/results/REPORT.md) for raw data
-and charts.
+breakdown and [`benchmarks/results/README.md`](benchmarks/results/README.md) for consolidated data
+and charts (raw files in `benchmarks/results/raw/`).
 
 ## Repository map
 

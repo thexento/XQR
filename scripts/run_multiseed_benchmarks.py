@@ -38,7 +38,7 @@ from xqr.simulation import (
     apply_simulated_camera,
 )
 
-RESULTS_DIR = ROOT / "benchmarks" / "results"
+RESULTS_DIR = ROOT / "benchmarks" / "results" / "raw" / "simulation"
 GRAPHS_DIR = ROOT / "benchmarks" / "graphs"
 
 

@@ -9,7 +9,7 @@
 **YES for real smartphone screen captures (two Android 15 devices, `v0.9.1` blind decoder) — NOT YET PROVEN for printed paper.**
 
 1. **Real smartphone screen capture (`Smartphone tested`, `capture_medium = screen`)**:
-   - Across **60 raw incompressible 8,192 B captures** on two distinct smartphones (Xiaomi `2404ARN45A` & Xiaomi `23053RN02A`, Android 15, laptop LCD target; [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md)), **`v0.9.1`** achieved **100% finder detection and header decode (`77/77` total XQR photos including the quick suite)**.
+   - Across **60 raw incompressible 8,192 B captures** on two distinct smartphones (Xiaomi `2404ARN45A` & Xiaomi `23053RN02A`, Android 15, laptop LCD target; [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)), **`v0.9.1`** achieved **100% finder detection and header decode (`77/77` total XQR photos including the quick suite)**.
    - **`color N=8 @ 27% ECC` (`maxsep`, `8,240 B` cap)**: **`10/10` (`100.0%`, Wilson 95% CI `[72.2%, 100.0%]`)** in both LAB and RGB.
    - **`color N=8 @ 25% ECC` and `@ 27% ECC` (`print`)**: **`10/10` (`100.0%`, CI `[72.2%, 100.0%]`)** in RGB (`9/10` in LAB).
    - **Phone #2 (`23053RN02A`, `4080×3072`, ISO `125–198`)**: **`30/30` (`100.0%`)** across every config including `N=6 @ 15% ECC` (mean RGB SER `0.00073–0.00292`).
@@ -26,7 +26,7 @@
 
 ## Evidence Summary by Modality
 
-> **Single-seed vs. Multi-seed note**: In the initial 1-seed stress test (`stress_8kb.csv`), `gray_n6 @15%`, `color_n6 print @15%`, and `color_n8 print @25%` each passed 6/6. Follow-up multi-seed testing (`n = 20` seeds/condition, [`MULTISEED_REPORT.md`](../benchmarks/results/MULTISEED_REPORT.md)) exposed substantial variance under `camera_severe`:
+> **Single-seed vs. Multi-seed note**: In the initial 1-seed stress test (`stress_8kb.csv`), `gray_n6 @15%`, `color_n6 print @15%`, and `color_n8 print @25%` each passed 6/6. Follow-up multi-seed testing (`n = 20` seeds/condition, [`MULTISEED_REPORT.md`](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md)) exposed substantial variance under `camera_severe`:
 > - **`color N=6 (print) @ 15% ECC`**: **20/20 (100.0%, Wilson 95% CI [83.9%, 100.0%])** on all 7 conditions including `camera_severe`, `bayer_jpeg_q75`, `cmyk_cam_mild`, and `motion_blur_5`.
 > - **`color N=8 (maxsep) @ 25% ECC`**: **19/20 (95.0%, CI [76.4%, 99.1%])** on `camera_severe`, **20/20** on all other 6 conditions.
 > - **`color N=8 (print) @ 25% ECC`**: **14/20 (70.0%, CI [48.1%, 85.5%])** on `camera_severe`, **20/20** on all other 6 conditions.
@@ -62,7 +62,7 @@
 
 ## Supporting Artifacts
 
-- Real smartphone report & charts: [SMARTPHONE_REPORT.md](../benchmarks/results/SMARTPHONE_REPORT.md), [smartphone_two_device_8k.png](../benchmarks/graphs/smartphone_two_device_8k.png), [smartphone_v090_vs_v091.png](../benchmarks/graphs/smartphone_v090_vs_v091.png)
-- Simulation results: [benchmarks/results/summary.json](../benchmarks/results/summary.json), [MULTISEED_REPORT.md](../benchmarks/results/MULTISEED_REPORT.md), [REPORT.md](../benchmarks/results/REPORT.md)
+- Real smartphone report & charts: [SMARTPHONE_REPORT.md](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [smartphone_two_device_8k.png](../benchmarks/graphs/smartphone_two_device_8k.png), [smartphone_v090_vs_v091.png](../benchmarks/graphs/smartphone_v090_vs_v091.png)
+- Simulation results: [benchmarks/results/raw/simulation/summary.json](../benchmarks/results/raw/simulation/summary.json), [MULTISEED_REPORT.md](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md), [REPORT.md](../benchmarks/results/raw/simulation/REPORT.md)
 - Charts: [capacity_vs_states.png](../benchmarks/graphs/capacity_vs_states.png), [xqr_vs_qr_capacity.png](../benchmarks/graphs/xqr_vs_qr_capacity.png), [stress_8kb_comparison.png](../benchmarks/graphs/stress_8kb_comparison.png)
 - Detailed reports: [CAPACITY_ANALYSIS.md](CAPACITY_ANALYSIS.md), [GRAYSCALE_RESEARCH.md](GRAYSCALE_RESEARCH.md), [COLOR_RESEARCH.md](COLOR_RESEARCH.md), [SHAPE_RESEARCH.md](SHAPE_RESEARCH.md), [CAMERA_COMPATIBILITY.md](CAMERA_COMPATIBILITY.md), [TRADITIONAL_QR.md](TRADITIONAL_QR.md)

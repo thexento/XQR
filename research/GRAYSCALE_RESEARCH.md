@@ -11,7 +11,7 @@
 
 ## 2. Simulated Degradation Results [`Digitally tested` / `Simulated`]
 
-Test setup: 2,048 B incompressible random payload (clamped to capacity if smaller), `ECC 15%`, `scale=6` (1,110×1,110 px symbol), 19 conditions per `N` ([grayscale.csv](../benchmarks/results/grayscale.csv), [grayscale_degradation.png](../benchmarks/graphs/grayscale_degradation.png)).
+Test setup: 2,048 B incompressible random payload (clamped to capacity if smaller), `ECC 15%`, `scale=6` (1,110×1,110 px symbol), 19 conditions per `N` ([grayscale.csv](../benchmarks/results/raw/simulation/grayscale.csv), [grayscale_degradation.png](../benchmarks/graphs/grayscale_degradation.png)).
 
 | `N` | Passed / Total | Failed conditions | Notes |
 |---:|---:|---|---|
@@ -25,7 +25,7 @@ Test setup: 2,048 B incompressible random payload (clamped to capacity if smalle
 
 ## 3. 8 KiB Incompressible Grayscale Stress Test [`Digitally tested` / `Simulated`]
 
-From [stress_8kb.csv](../benchmarks/results/stress_8kb.csv) (actual 8,192 B random payload, `compression="none"`, `scale=6`):
+From [stress_8kb.csv](../benchmarks/results/raw/simulation/stress_8kb.csv) (actual 8,192 B random payload, `compression="none"`, `scale=6`):
 
 - **`N=6 @ 15% ECC`** (`8,264 B` capacity, `99.13%` full): **6 / 6** passed (`clean`, `jpeg_420 q=75`, `gaussian_noise σ=8`, `camera_mild`, `camera_moderate`, `camera_severe`).
 - **`N=8 @ 15% ECC`** (`9,594 B` capacity, `85.39%` full): **5 / 6** passed; failed `camera_severe` (`SER = 0.0588`, 42 RS blocks failed).

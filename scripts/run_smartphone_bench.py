@@ -54,7 +54,7 @@ from xqr.decoder import decode_image
 from xqr.encoder import EncodedSymbol, encode_payload
 
 DEFAULT_CAPTURES_DIR = ROOT / "benchmarks" / "datasets" / "generated" / "smartphone_captures"
-RESULTS_DIR = ROOT / "benchmarks" / "results"
+RESULTS_DIR = ROOT / "benchmarks" / "results" / "raw" / "smartphone"
 CAMERA_DIR = "/sdcard/DCIM/Camera"
 
 SHUTTER_KEYS = {

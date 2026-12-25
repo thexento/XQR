@@ -6,7 +6,7 @@
 ## 1. Multi-Seed Degradation Matrix (`n = 20` seeds/cell, Wilson 95% CI)
 
 Source: [`multiseed_summary.csv`](multiseed_summary.csv), raw trials: [`multiseed_trials.csv`](multiseed_trials.csv).
-Charts: [`multiseed_pass_rates_ci.png`](../graphs/multiseed_pass_rates_ci.png), [`multiseed_ser_curves.png`](../graphs/multiseed_ser_curves.png).
+Charts: [`multiseed_pass_rates_ci.png`](../../../graphs/multiseed_pass_rates_ci.png), [`multiseed_ser_curves.png`](../../../graphs/multiseed_ser_curves.png).
 
 | Config | Payload | Condition | Pass (`k/n`) | Pass rate | Wilson 95% CI | Mean SER ± SD | Mean decode (ms) |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -49,7 +49,7 @@ Charts: [`multiseed_pass_rates_ci.png`](../graphs/multiseed_pass_rates_ci.png), 
 ## 2. Uniform `scale × ECC` Sweep (`n = 10` seeds/cell, 6,000 B incompressible, `camera_moderate`)
 
 Source: [`scale_ecc_summary.csv`](scale_ecc_summary.csv), raw trials: [`scale_ecc_trials.csv`](scale_ecc_trials.csv).
-Chart: [`scale_ecc_heatmap.png`](../graphs/scale_ecc_heatmap.png).
+Chart: [`scale_ecc_heatmap.png`](../../../graphs/scale_ecc_heatmap.png).
 
 | Config | ECC | Scale | Pass (`k/n`) | Pass rate | Wilson 95% CI | Mean SER ± SD |
 |---|---:|---:|---:|---:|---:|---:|

@@ -55,7 +55,7 @@ from xqr.simulation import (
 from xqr.symbols.palettes import palette_info
 
 PAYLOAD_DIR = ROOT / "benchmarks" / "datasets" / "payloads"
-RESULTS_DIR = ROOT / "benchmarks" / "results"
+RESULTS_DIR = ROOT / "benchmarks" / "results" / "raw" / "simulation"
 GRAPHS_DIR = ROOT / "benchmarks" / "graphs"
 
 

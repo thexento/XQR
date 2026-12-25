@@ -13,7 +13,7 @@ During stabilisation we identified and fixed three bottlenecks:
 
 ## 2. Shape Scale Sweep (Minimum Module Resolution) [`Digitally tested`]
 
-Payload: 1,500 B random, `ECC 15%`, `compression="none"` ([shape.csv](../benchmarks/results/shape.csv), [shape_hybrid_scale_degradation.png](../benchmarks/graphs/shape_hybrid_scale_degradation.png)):
+Payload: 1,500 B random, `ECC 15%`, `compression="none"` ([shape.csv](../benchmarks/results/raw/simulation/shape.csv), [shape_hybrid_scale_degradation.png](../benchmarks/graphs/shape_hybrid_scale_degradation.png)):
 
 | `N` | `scale=4` (740 px) | `scale=6` (1,110 px) | `scale=8` (1,480 px) | `scale=10` (1,850 px) | `scale=12` (2,220 px) | `scale=16` (2,960 px) |
 |---:|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ To test whether combining geometry and intensity reaches 8 KiB, we implemented `
 - `states ∈ {4, 6, 8}` = `{2, 3, 4}` shapes × `2` foreground tones (`(0,0,0)` black and `(128,128,128)` mid-grey on white).
 - Decoder decouples calibration: pools both tones per shape for robust centroids, and estimates tone threshold via local foreground ratio `p15 / max(p90, 20)`.
 
-Results ([hybrid.csv](../benchmarks/results/hybrid.csv), 2,048 B random, `ECC 15%`):
+Results ([hybrid.csv](../benchmarks/results/raw/simulation/hybrid.csv), 2,048 B random, `ECC 15%`):
 
 | Condition | `hybrid N=4` | `hybrid N=6` | `hybrid N=8` |
 |---|---|---|---|

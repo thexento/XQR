@@ -4,7 +4,7 @@
 
 ## 1. Palette Families & CIELAB Separation [`Theoretical`]
 
-Two hardcoded sRGB palette families were evaluated ([color_palettes.json](../benchmarks/results/color_palettes.json)):
+Two hardcoded sRGB palette families were evaluated ([color_palettes.json](../benchmarks/results/raw/simulation/color_palettes.json)):
 - **`print`** (default): conservative hues chosen to stay closer to ink/toner gamuts.
 - **`maxsep`**: extreme saturated sRGB primaries/secondaries maximizing digital CIELAB `ΔE` distance.
 
@@ -22,7 +22,7 @@ Note: At `N=8`, `maxsep` retains `min ΔE = 74.27` vs. `47.91` for `print` — a
 
 ## 2. Simulated Degradation Results (`print` vs `maxsep`, `lab` vs `rgb`) [`Simulated`]
 
-Test setup: 2,048 B incompressible payload, `ECC 15%`, `scale=6`, sweeps over JPEG 4:2:0 (`q=90, 75, 55, 35`), white-balance colour cast (`0.3, 0.6, 0.9`), desaturation (`0.25, 0.50, 0.75`), plus Gaussian blur and composite camera presets for `lab` ([color.csv](../benchmarks/results/color.csv), [color_palettes_degradation.png](../benchmarks/graphs/color_palettes_degradation.png)).
+Test setup: 2,048 B incompressible payload, `ECC 15%`, `scale=6`, sweeps over JPEG 4:2:0 (`q=90, 75, 55, 35`), white-balance colour cast (`0.3, 0.6, 0.9`), desaturation (`0.25, 0.50, 0.75`), plus Gaussian blur and composite camera presets for `lab` ([color.csv](../benchmarks/results/raw/simulation/color.csv), [color_palettes_degradation.png](../benchmarks/graphs/color_palettes_degradation.png)).
 
 | Family | `N` | Classifier | Passed / Total | Failed conditions |
 |---|---:|---|---:|---|
@@ -36,7 +36,7 @@ Test setup: 2,048 B incompressible payload, `ECC 15%`, `scale=6`, sweeps over JP
 
 ## 3. 8 KiB Incompressible Colour Stress Test [`Digitally tested` / `Simulated`]
 
-From [stress_8kb.csv](../benchmarks/results/stress_8kb.csv) (default `print` palette, 8,192 B random payload, `compression="none"`, `scale=6`):
+From [stress_8kb.csv](../benchmarks/results/raw/simulation/stress_8kb.csv) (default `print` palette, 8,192 B random payload, `compression="none"`, `scale=6`):
 
 - **`color N=6 @ 15% ECC`** (`99.13%` full): **6 / 6** passed (including `camera_severe`).
 - **`color N=8 @ 15% ECC`** (`85.39%` full): **5 / 6** passed; failed `camera_severe` (`SER = 0.0148`, 1 RS block failed).
@@ -47,7 +47,7 @@ This is the single strongest configuration tested in simulation for incompressib
 ## 4. Real-World Findings & Caveats
 
 ### 4.1 Real Smartphone Screen Captures [`Smartphone tested`, `capture_medium = screen`]
-Across **60 raw 8,192 B captures** on Xiaomi `2404ARN45A` and Xiaomi `23053RN02A` (`v0.9.1`, [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md)):
+Across **60 raw 8,192 B captures** on Xiaomi `2404ARN45A` and Xiaomi `23053RN02A` (`v0.9.1`, [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)):
 - **Normalized RGB beat CIELAB on real screen captures**: On Phone #2, RGB lowered mean SER by **2.5×–4×** on every single config (`print`: `0.00073–0.00165` vs `0.00213–0.00407` in LAB). On Phone #1, RGB also lowered mean SER on all 6 configs (`0.0172–0.0273` vs `0.0246–0.0274`).
 - **`print` had lower SER than `maxsep`** on both phones (e.g., pooled `N=8 @ 27%` RGB: `0.01045` vs `0.01507`), even though `maxsep` had higher theoretical CIELAB `ΔE` (`74.27` vs `47.91`). On the Xiaomi sensors, `maxsep`'s pure blue `(0,0,255)` and cyan `(0,128,255)` sat closer after camera colour matrices and white balance.
 - **ECC margin matters more than peak `N=6` simulation pass rate**: `N=6 @ 15%` passed `5/5` on Phone #2 (`SER 0.0008` RGB) but `0/5` on Phone #1 (`SER 0.0172` RGB), whereas `N=8 @ 27%` achieved **`10/10` (`100%`)** in RGB for both palettes.

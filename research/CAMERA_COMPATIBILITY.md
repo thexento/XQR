@@ -1,7 +1,7 @@
 # Camera Compatibility Analysis
 
 > **UPDATE (2026-12-20) — HONESTY DISCLOSURE**
-> Software simulations below are strictly **`Simulated`**. In addition, real **`Smartphone tested` (`capture_medium = screen`)** captures have now been collected via USB+ADB (`scripts/run_smartphone_bench.py`) on two Xiaomi Android 15 devices photographing a laptop LCD screen. **NO `Physically tested` (printed paper) results exist yet.** See [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md) and Section 5 below.
+> Software simulations below are strictly **`Simulated`**. In addition, real **`Smartphone tested` (`capture_medium = screen`)** captures have now been collected via USB+ADB (`scripts/run_smartphone_bench.py`) on two Xiaomi Android 15 devices photographing a laptop LCD screen. **NO `Physically tested` (printed paper) results exist yet.** See [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md) and Section 5 below.
 
 ## 1. Simulated Camera Pipeline Model [`Simulated`]
 
@@ -24,7 +24,7 @@ Real smartphone optical and ISP pipelines introduce phenomena absent from our sy
 
 ## 2. Traditional QR Version 40 Baseline (`zbarimg`) [`Digitally tested` / `Simulated`]
 
-Using `segno` (`boost_error=False`) at `scale=6` (1,110×1,110 px) decoded by `zbarimg 0.23.93` ([qr_baseline.csv](../benchmarks/results/qr_baseline.csv)):
+Using `segno` (`boost_error=False`) at `scale=6` (1,110×1,110 px) decoded by `zbarimg 0.23.93` ([qr_baseline.csv](../benchmarks/results/raw/simulation/qr_baseline.csv)):
 
 | Condition | Label | V40-L (2,953 B) | V40-M (2,331 B) | V40-Q (1,663 B) | V40-H (1,273 B) |
 |---|---|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Before claiming printed-paper compatibility, test on physical media:
 
 ## 5. Real Smartphone Screen-Capture Findings [`Smartphone tested`, `capture_medium = screen`]
 
-Full data: [`SMARTPHONE_REPORT.md`](../benchmarks/results/SMARTPHONE_REPORT.md), [`smartphone_two_device_8k.png`](../benchmarks/graphs/smartphone_two_device_8k.png).
+Full data: [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [`smartphone_two_device_8k.png`](../benchmarks/graphs/smartphone_two_device_8k.png).
 
 - **Devices**: Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`, `1/50 s`) and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`), both Android 15 (SDK 35).
 - **Discovery of unmodelled real-world distortions (`v0.9.0 → v0.9.1`)**:

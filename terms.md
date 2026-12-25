@@ -1,6 +1,6 @@
 # XQR Benchmark & Report Glossary (`terms.md`)
 
-A  guide to every metric, abbreviation, and CSV column used across XQR's reports (e.g., [SMARTPHONE_REPORT.md](benchmarks/results/SMARTPHONE_REPORT.md), [MULTISEED_REPORT.md](benchmarks/results/MULTISEED_REPORT.md), [FEASIBILITY_REPORT.md](research/FEASIBILITY_REPORT.md)) and raw data files under `benchmarks/results/`.
+A  guide to every metric, abbreviation, and CSV column used across XQR's reports (e.g., [SMARTPHONE_REPORT.md](benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [MULTISEED_REPORT.md](benchmarks/results/raw/simulation/MULTISEED_REPORT.md), [FEASIBILITY_REPORT.md](research/FEASIBILITY_REPORT.md)) and raw data files under `benchmarks/results/`.
 
 ---
 

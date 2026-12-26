@@ -9,7 +9,7 @@ capacities (verified with `segno`, `boost_error=False`) are: **L = 2,953 B**,
 modules (`grayscale`, `color`, `shape`, or `hybrid` shape × tone) can reach **~8 KiB
 (8,192 B)** in a single scan without sacrificing error correction.
 
-> **Paper:** Read the full 10-page compiled research paper: [`xqr_paper.pdf`](xqr_paper.pdf).
+> **Paper:** Read the full compiled research paper: [`xqr_paper.pdf`](xqr_paper.pdf).
 
 ## Status & Honesty Labels
 
@@ -87,9 +87,17 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
   - **`color_n8_print_e27_8k` (`8,192 B` raw)**: **`21/23 (91.3%)`** LAB (`5/5`, `5/5`, `2/2`, `3/4`, `6/7`).
   - **Combined `N=8 print` @ 25–27% ECC**: **`46/50 (92.0%)`** across all 5 phones!
   - **`maxsep` vs `print` cross-brand finding**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs; **`print` + CIELAB** stayed robust across every brand.
-  - **Blind decoder evolution (Xiaomi #1, same 30 raw 8 KiB shots)**: `v0.9.0` (`2/20` on `N=8`) → `v0.9.1` (`18/20`) → **`v0.9.2` (`20/20 = 100%` LAB & RGB)**.
+  - **5-device blind decoder ablation (`v0.9.0` → `v0.9.1` → `v0.9.2`, all 199 real XQR photos, CIELAB)**:
+    **`18/199 (9.0%)` → `61/199 (30.7%)` → `110/199 (55.3%)`** overall; target `color_n8_print` 8 KiB @ 25–27% ECC:
+    **`14/50 (28.0%)` → `23/50 (46.0%)` → `46/50 (92.0%)`** (Samsung phones: **`0/22` → `0/22` → `19/22 = 86.4%`**).
+    Chart: [`benchmarks/graphs/ablation_5devices.png`](benchmarks/graphs/ablation_5devices.png).
   - **Finder detection**: **`198/199 (99.5%)`** XQR (vs baseline `qr_v40_l` via `zbarimg`: `5/18 = 27.8%`; XQR `binary_n2_e15`: **`14/17 = 82.4%`**).
   - **Grayscale (`N=4, 6`) failed on screen** (`2/16` and `0/16`) due to display gamma and optical bleed.
+- **JAB Code 2.0.0 baseline (`Digitally tested` / `Simulated`, ISO/IEC 23634)**:
+  Single-symbol JAB Code (`145×145`) caps at **`4,772 B`** (`ECC=1`) / **`4,245 B`** (`ECC=3`) and cannot hold 8 KiB
+  in one symbol. Under identical degradations (`scale=6`, `n=20`/cell), XQR `v0.9.2` `N=8` (8 KiB) scored **`20/20`**
+  across 6 conditions and **`18/20 (90%)`** on `camera_severe` vs `0/20` for 1-sym (4 KB) and 2-sym docked (8 KiB) JAB Code.
+  Chart: [`benchmarks/graphs/jabcode_vs_xqr.png`](benchmarks/graphs/jabcode_vs_xqr.png).
 - **Simulated benchmarks (`Simulated`, `n = 20` seeds/cell)**:
   [`MULTISEED_REPORT.md`](benchmarks/results/raw/simulation/MULTISEED_REPORT.md) — `color N=6 (print) @ 15%` hit **20/20**
   across all 7 simulated conditions (`color N=8 maxsep @ 25%`: **19/20** severe; `scale ≥ 6 px`: **10/10**

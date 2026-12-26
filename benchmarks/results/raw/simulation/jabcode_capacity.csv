@@ -1,0 +1,11 @@
+label,ecc_level,ldpc_code_rate,parity_pct_approx,max_1sym_random_bytes,side_modules,total_modules,bytes_per_module,fits_8kib_1sym
+Digitally tested,1,0.63,37.0,4772,145,21025,0.227,False
+Digitally tested,2,0.57,43.0,4362,145,21025,0.2075,False
+Digitally tested,3,0.55,45.0,4245,145,21025,0.2019,False
+Digitally tested,4,0.5,50.0,3816,145,21025,0.1815,False
+Digitally tested,5,0.43,57.0,3271,145,21025,0.1556,False
+Digitally tested,6,0.34,66.0,2543,145,21025,0.121,False
+Digitally tested,7,0.25,75.0,1906,145,21025,0.0907,False
+Digitally tested,8,0.2,80.0,1524,145,21025,0.0725,False
+Digitally tested,9,0.17,83.0,1269,145,21025,0.0604,False
+Digitally tested,10,0.14,86.0,1088,145,21025,0.0517,False

@@ -32,7 +32,7 @@ from xqr.decoder.classify import (
 )
 from xqr.decoder.detect import locate_grid
 from xqr.decoder.header import read_header_from_rgb
-from xqr.decoder.rectify import RectifiedGrid, rectify_and_sample, sample_with_polywarp
+from xqr.decoder.rectify import RectifiedGrid, rectify_and_sample, sample_with_edge_snap
 from xqr.encoder.framing import HeaderError, HeaderInfo, crc16_ccitt
 from xqr.error_correction.reedsolomon import ReedSolomonError, rs_decode
 from xqr.layout import build_layout
@@ -427,12 +427,13 @@ def decode_image(
             stats["low_confidence_fraction"] = float(np.mean(data_conf < erasure_threshold))
             timing["classify_ms"] = (time.perf_counter() - t) * 1000.0
         else:
-            # Smooth quadratic residual warp + tight centre sampling reduces
-            # lens barrel distortion and LCD/Bayer neighbour bleed.
-            poly_rgb, poly_markers = sample_with_polywarp(
+            # Blind Sobel edge-energy local lattice snapping + 9-point anchor phase lock
+            # removes arbitrary lens barrel/pincushion distortion, screen bowing, and
+            # LCD/Bayer neighbour bleed (falls back cleanly to polywarp when flat).
+            poly_rgb, poly_markers = sample_with_edge_snap(
                 rg.canvas, rg.margin_px, rg.module_px, rg.grid_size, sample_radius_px=1
             )
-            stats["polywarp_markers"] = poly_markers
+            stats["edge_snap_markers"] = poly_markers
             surface = fit_surface_model(
                 poly_rgb,
                 layout,

@@ -1,5 +1,20 @@
 # Version History
 
+## 0.9.2 — Cross-Brand Sobel Edge-Energy Local Lattice Snapping (2026-12-26, branch `research/xqr-feasibility`)
+
+Format version unchanged (`FORMAT_VERSION = 1`). All improvements are 100% blind (zero ground truth used).
+
+### Changed
+- **Sobel edge-energy local lattice snapping** (`decoder/rectify.py`, `sample_with_edge_snap`): evaluates separable gradient-energy minima across an `11×11` tile lattice with parabolic sub-pixel refinement, anchored per tile to the 9-point finder+alignment quadratic prior to prevent integer-module wrap slip. Removes arbitrary lens barrel/pincushion distortion, screen bowing, and perspective residual across diverse smartphone optics and ISPs.
+- **Batch photo decoder** (`scripts/decode_capture_runs.py`): decodes standalone friend-contributed capture folders containing `metadata.txt` + `payload_hex` + original JPEGs.
+- **Unified 5-device reporting** (`scripts/plot_smartphone_results.py`, `scripts/build_combined_results.py`): aggregates **217 real photos across 5 phones (3 brands, Android 11/15/16/17)**.
+
+### Verified Impact (`Smartphone tested`, screen capture, `v0.9.2` blind decoder)
+- **Xiaomi `2404ARN45A` (`N=8` 8 KiB, 20 shots)**: `v0.9.0` `2/20 (10%)` → `v0.9.1` `18/20 (90%)` → **`v0.9.2` `20/20 (100%)` in both LAB and RGB**.
+- **Xiaomi `23053RN02A` (`print` `N=6/7/8`, 20 shots)**: **`20/20 (100%)` with `SER = 0.0000` (zero errors)**.
+- **5-device pooled `color_n8_print_e25_8k` + `e27_8k` (`8,192 B` raw)**: **`46/50 (92.0%)` in LAB** (`25/27` + `21/23`).
+- **XQR finder detection**: **`198/199 (99.5%)`** across all 5 devices (vs baseline `qr_v40_l` via `zbarimg`: `5/18 = 27.8%`).
+
 ## 0.9.1 — Real Smartphone Geometry & Calibration Hardening (2026-12-20, branch `research/xqr-feasibility`)
 
 Format version unchanged (`FORMAT_VERSION = 1`). All improvements are 100% blind (zero ground truth used).

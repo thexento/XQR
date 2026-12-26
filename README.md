@@ -1,5 +1,8 @@
 # XQR — Extended QR
 
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656053.svg)](https://doi.org/10.5281/zenodo.25656053)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655829.svg)](https://doi.org/10.5281/zenodo.25655829)
+
 XQR is an experimental, research-driven investigation into how much binary data can be
 stored in a single, fixed-size **177 × 177** QR-sized symbol and reliably recovered.
 
@@ -9,7 +12,7 @@ capacities (verified with `segno`, `boost_error=False`) are: **L = 2,953 B**,
 modules (`grayscale`, `color`, `shape`, or `hybrid` shape × tone) can reach **~8 KiB
 (8,192 B)** in a single scan without sacrificing error correction.
 
-> **Paper:** Read the full compiled research paper: [`xqr_paper.pdf`](xqr_paper.pdf).
+> **Paper:** Read the full compiled research paper: [`xqr_paper.pdf`](xqr_paper.pdf) (Zenodo preprint DOI: [`10.5281/zenodo.25656053`](https://doi.org/10.5281/zenodo.25656053)).
 
 ## Status & Honesty Labels
 
@@ -106,8 +109,7 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
   to `476 B` (5.8%), so even **binary `N=2 @ 15% ECC`** carries it easily (compression benefit, **not** raw capacity).
 - **Printed paper (`Physically tested`)**: **Unproven** (zero ink/paper tests performed).
 
-Run your own automated USB+ADB phone test with [`scripts/run_smartphone_bench.py`](scripts/run_smartphone_bench.py)
-(guide: [`benchmarks/SMARTPHONE_TEST_GUIDE.md`](benchmarks/SMARTPHONE_TEST_GUIDE.md)).
+Run your own automated USB+ADB phone test with [`scripts/run_smartphone_bench.py`](scripts/run_smartphone_bench.py).
 
 See [`research/FEASIBILITY_REPORT.md`](research/FEASIBILITY_REPORT.md) for the full
 breakdown and [`benchmarks/results/README.md`](benchmarks/results/README.md) for consolidated data

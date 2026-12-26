@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "XQR: Feasibility Study of High-Density Multi-State 177x177 2D Symbols"
-message: "If you reference this software, dataset, or research report, please cite it using the metadata below."
+title: "XQR: Feasibility, Algorithm Design, and Multi-Device Evaluation of Single-Scan 8 KiB Binary Payloads in a 177x177 Multi-State 2D Symbol Under Smartphone Screen-to-Camera Capture"
+message: "If you reference this software, dataset, or research paper, please cite both the preprint and repository DOIs below."
 type: software
 authors:
   - family-names: "Pokhrel"
@@ -9,8 +9,9 @@ authors:
     alias: "thexento"
 repository-code: "https://github.com/thexento/XQR"
 url: "https://github.com/thexento/XQR"
+doi: "10.5281/zenodo.25655829"
 license: MIT
-version: 0.9.2
+version: 0.9.3
 date-released: "2026-12-26"
 keywords:
   - qr-code
@@ -18,13 +19,30 @@ keywords:
   - high-density
   - reed-solomon
   - cielab
+  - jab-code
+  - screen-to-camera
+  - smartphone-vision
   - feasibility-study
-  - image-processing
 abstract: >-
   Experimental research repository investigating whether a single 177x177 QR-sized
   multi-state symbol (grayscale, colour, geometric shape, or hybrid shape x tone)
-  can reliably carry approximately 8 KiB (8,192 bytes) of recoverable binary payload.
-  Includes exact block-coding capacity analysis, GF(256) Reed-Solomon coding with
-  hardened erasure safety, quadratic illumination normalization, CIELAB palette
-  classification, vectorized shape features, seeded simulated camera degradation
-  benchmarks with confidence intervals, and an honest feasibility assessment.
+  can reliably carry approximately 8 KiB (8,192 bytes) of incompressible binary
+  payload in a single smartphone screen-to-camera scan. Includes exact block-coding
+  capacity analysis, GF(256) Reed-Solomon coding with hardened erasure safety,
+  9-point quadratic residual warping, core-margin colour EM, blind Sobel edge-energy
+  local lattice snapping (v0.9.2), a head-to-head Simulated benchmark against
+  Fraunhofer SIT's official JAB Code 2.0.0 reference (ISO/IEC 23634), and a
+  5-device (217 real photos) Android smartphone evaluation and blind ablation.
+preferred-citation:
+  type: article
+  title: "XQR: Feasibility, Algorithm Design, and Multi-Device Evaluation of Single-Scan 8 KiB Binary Payloads in a 177x177 Multi-State 2D Symbol Under Smartphone Screen-to-Camera Capture"
+  authors:
+    - family-names: "Pokhrel"
+      given-names: "Ananta"
+      email: "pokhrelananta495@gmail.com"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25656053"
+  url: "https://doi.org/10.5281/zenodo.25656053"
+  publisher:
+    name: "Zenodo"

@@ -9,6 +9,8 @@ capacities (verified with `segno`, `boost_error=False`) are: **L = 2,953 B**,
 modules (`grayscale`, `color`, `shape`, or `hybrid` shape × tone) can reach **~8 KiB
 (8,192 B)** in a single scan without sacrificing error correction.
 
+> **Paper:** Read the full 10-page compiled research paper: [`xqr_paper.pdf`](xqr_paper.pdf).
+
 ## Status & Honesty Labels
 
 This repository is a research prototype, **not** a production standard and **not**

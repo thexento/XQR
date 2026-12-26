@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "color_n6_print_e15_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.002132,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 1.3e-05,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n7_print_e20_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.002963,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 4.7e-05,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n8_print_e25_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.003269,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 2.6e-05,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n8_print_e27_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.004067,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 2e-05,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n8_maxsep_e25_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.008465,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 0.000346,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  },
+  {
+    "case_id": "color_n8_maxsep_e27_8k",
+    "n": 5,
+    "orig_ok": 5,
+    "orig_ser": 0.009349,
+    "v091_ok_lab": 5,
+    "v091_ser_lab": 0.000372,
+    "ci95": [
+      0.5655,
+      1.0
+    ]
+  }
+]

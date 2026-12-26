@@ -1,0 +1,31 @@
+label,capture_medium,device_model,case_id,kind,states,ecc_pct,payload_bytes,photo_file,orig_success,orig_ser,v091_success_lab,v091_ser_lab,v091_success_rgb,v091_ser_rgb,v091_decode_ms,v091_error
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n6_print_e15_8k,color,6,15,8192,001_color_n6_print_e15_8k_r1.jpg,False,0.077968,False,0.013017,False,0.009032,671.6,24 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n7_print_e20_8k,color,7,20,8192,002_color_n7_print_e20_8k_r1.jpg,False,0.078786,True,0.00568,True,0.005281,571.9,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e25_8k,color,8,25,8192,003_color_n8_print_e25_8k_r1.jpg,False,0.038407,True,0.015648,True,0.01299,685.7,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e27_8k,color,8,27,8192,004_color_n8_print_e27_8k_r1.jpg,False,0.045649,True,0.01309,True,0.010731,711.2,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e25_8k,color,8,25,8192,005_color_n8_maxsep_e25_8k_r1.jpg,False,0.052128,True,0.015017,True,0.017609,664.4,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e27_8k,color,8,27,8192,006_color_n8_maxsep_e27_8k_r1.jpg,False,0.062261,True,0.01226,True,0.016246,709.3,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n6_print_e15_8k,color,6,15,8192,007_color_n6_print_e15_8k_r2.jpg,False,0.028989,False,0.007173,False,0.006608,633.2,CRC mismatch: 1bde != 5f23
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n7_print_e20_8k,color,7,20,8192,008_color_n7_print_e20_8k_r2.jpg,False,0.034045,True,0.004351,True,0.005945,561.1,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e25_8k,color,8,25,8192,009_color_n8_print_e25_8k_r2.jpg,False,0.043324,True,0.016712,True,0.012791,671.1,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e27_8k,color,8,27,8192,010_color_n8_print_e27_8k_r2.jpg,True,0.032227,True,0.007176,True,0.008173,672.9,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e25_8k,color,8,25,8192,011_color_n8_maxsep_e25_8k_r2.jpg,False,0.043589,True,0.007475,True,0.009336,678.3,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e27_8k,color,8,27,8192,012_color_n8_maxsep_e27_8k_r2.jpg,False,0.068042,True,0.01113,True,0.015947,685.6,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n6_print_e15_8k,color,6,15,8192,013_color_n6_print_e15_8k_r3.jpg,False,0.030483,False,0.013216,False,0.009065,586.7,17 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n7_print_e20_8k,color,7,20,8192,014_color_n7_print_e20_8k_r3.jpg,False,0.030325,False,0.009333,False,0.007507,635.2,26 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e25_8k,color,8,25,8192,015_color_n8_print_e25_8k_r3.jpg,False,0.051862,True,0.018007,True,0.012525,629.2,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e27_8k,color,8,27,8192,016_color_n8_print_e27_8k_r3.jpg,True,0.030798,True,0.008406,True,0.00794,608.8,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e25_8k,color,8,25,8192,017_color_n8_maxsep_e25_8k_r3.jpg,False,0.067178,True,0.011662,True,0.016678,623.8,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e27_8k,color,8,27,8192,018_color_n8_maxsep_e27_8k_r3.jpg,False,0.066314,True,0.009768,True,0.015017,630.6,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n6_print_e15_8k,color,6,15,8192,019_color_n6_print_e15_8k_r4.jpg,False,0.032675,False,0.011257,False,0.0088,502.5,9 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n7_print_e20_8k,color,7,20,8192,020_color_n7_print_e20_8k_r4.jpg,False,0.032218,False,0.010662,False,0.008702,660.0,35 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e25_8k,color,8,25,8192,021_color_n8_print_e25_8k_r4.jpg,False,0.053523,True,0.011562,True,0.010233,613.9,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e27_8k,color,8,27,8192,022_color_n8_print_e27_8k_r4.jpg,False,0.048274,True,0.014884,True,0.011628,616.4,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e25_8k,color,8,25,8192,023_color_n8_maxsep_e25_8k_r4.jpg,False,0.071531,True,0.009502,True,0.015914,630.6,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e27_8k,color,8,27,8192,024_color_n8_maxsep_e27_8k_r4.jpg,False,0.071132,True,0.01113,True,0.015781,634.6,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n6_print_e15_8k,color,6,15,8192,025_color_n6_print_e15_8k_r5.jpg,False,0.032774,False,0.009796,False,0.008401,513.0,6 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n7_print_e20_8k,color,7,20,8192,026_color_n7_print_e20_8k_r5.jpg,False,0.036071,False,0.009433,False,0.007805,617.9,17 RS block(s) could not be corrected
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e25_8k,color,8,25,8192,027_color_n8_print_e25_8k_r5.jpg,False,0.054155,True,0.015981,True,0.012691,620.2,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_print_e27_8k,color,8,27,8192,028_color_n8_print_e27_8k_r5.jpg,False,0.070899,True,0.024652,True,0.017675,682.8,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e25_8k,color,8,25,8192,029_color_n8_maxsep_e25_8k_r5.jpg,False,0.06957,True,0.00814,True,0.016313,664.9,
+Smartphone tested,screen,Xiaomi 2404ARN45A,color_n8_maxsep_e27_8k,color,8,27,8192,030_color_n8_maxsep_e27_8k_r5.jpg,False,0.074089,True,0.010665,True,0.017376,637.9,

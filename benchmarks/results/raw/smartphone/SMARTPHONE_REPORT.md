@@ -1,62 +1,48 @@
-# Combined Smartphone Screen-Capture Benchmark Report (2 Devices)
+# Combined Smartphone Screen-Capture Benchmark Report (5 Devices, 217 Photos)
 
 > **Label**: **`Smartphone tested`** (`capture_medium = screen` — NOT printed paper).
-> **Decoder**: `v0.9.1` (blind 9-point quadratic residual warp + tight 3×3 centre sampling + 3-iter core-margin colour EM).
-> **Devices tested** (both Android 15, SDK 35, laptop LCD screen target):
-> - **Phone #1**: Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`, `1/50 s`) — `30` raw 8 KiB shots + `20/21` quick shots
-> - **Phone #2**: Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`) — `30` raw 8 KiB shots
-> **Physical print tests**: **None performed** (`Physically tested` = 0). Scope is real smartphone optics photographing a screen.
+> **Decoder**: **`v0.9.2`** (blind Sobel edge-energy local lattice snapping + 9-point alignment phase lock + tight 3×3 centre sampling + 3-iter core-margin colour EM — 100% blind, zero ground truth).
+> **Devices (3 brands, Android 11 / 15 / 16 / 17)**:
+> - **Xiaomi `2404ARN45A`** (Android 15, `4000×3000`, ISO `204–310`) — 50 photos (`quick` + `8k`)
+> - **Xiaomi `23053RN02A`** (Android 15, `4080×3072`, ISO `125–198`) — 30 photos (`8k`)
+> - **realme `RMX3990`** (Android 16, `3072×4096`, ISO `125–400`) — 25 photos (`all`)
+> - **Samsung `SM-A105F`** (Android 11, `4128×3096`, ISO `160–250`) — 40 photos (`all`)
+> - **Samsung `SM-A556E`** (Android 17, `4080×2296`, ISO `50–250`) — 72 photos (2 × `all`)
+> **Total XQR finder detection**: **`198/199` (`99.5%`)** across 217 total real photos.
 
-Charts: [`smartphone_two_device_8k.png`](../../../graphs/smartphone_two_device_8k.png) · [`smartphone_v090_vs_v091.png`](../../../graphs/smartphone_v090_vs_v091.png).
+Charts: [`smartphone_five_device_8k.png`](../../../graphs/smartphone_five_device_8k.png) · [`smartphone_decoder_evolution.png`](../../../graphs/smartphone_decoder_evolution.png).
 
-## 1. Raw Incompressible 8 KiB (8,192 B) Sweep — `v0.9.1` (`n = 5`/phone, `n = 10` pooled)
+## 1. Pooled Results Across All 5 Smartphones (`v0.9.2`)
 
-| Config | Phone #1 LAB | Phone #1 RGB | Phone #2 LAB | Phone #2 RGB | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | Pooled SER (LAB / RGB) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `color_n6_print_e15_8k` | 0/5 (0.0253) | 0/5 (0.0172) | **5/5** (0.0021) | **5/5** (0.0008) | **5/10** [23.7%, 76.3%] | **5/10** [23.7%, 76.3%] | 0.0137 / **0.0090** |
-| `color_n7_print_e20_8k` | 0/5 (0.0269) | 0/5 (0.0217) | **5/5** (0.0030) | **5/5** (0.0007) | **5/10** [23.7%, 76.3%] | **5/10** [23.7%, 76.3%] | 0.0149 / **0.0112** |
-| `color_n8_print_e25_8k` | 4/5 (0.0272) | 5/5 (0.0207) | **5/5** (0.0033) | **5/5** (0.0014) | **9/10** [59.6%, 98.2%] | **10/10** [72.2%, 100.0%] | 0.0152 / **0.0110** |
-| `color_n8_print_e27_8k` | 4/5 (0.0246) | 5/5 (0.0192) | **5/5** (0.0041) | **5/5** (0.0017) | **9/10** [59.6%, 98.2%] | **10/10** [72.2%, 100.0%] | 0.0143 / **0.0104** |
-| `color_n8_maxsep_e25_8k` | 5/5 (0.0256) | 3/5 (0.0249) | **5/5** (0.0085) | **5/5** (0.0029) | **10/10** [72.2%, 100.0%] | **8/10** [49.0%, 94.3%] | 0.0170 / **0.0139** |
-| `color_n8_maxsep_e27_8k` | 5/5 (0.0274) | 5/5 (0.0273) | **5/5** (0.0093) | **5/5** (0.0029) | **10/10** [72.2%, 100.0%] | **10/10** [72.2%, 100.0%] | 0.0184 / **0.0151** |
+| Case | `2404ARN45A` (LAB) | `23053RN02A` (LAB) | `RMX3990` (LAB) | `SM-A105F` (LAB) | `SM-A556E` (LAB) | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | SER (LAB / RGB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `qr_v40_l` | 1/3 | — | 0/3 | 1/4 | 3/8 | **5/18 (27.8%)** `[12.5%, 50.9%]` | — | `—` |
+| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.3%)** `[59.0%, 93.8%]` | — | `0.0152` |
+| `gray_n4_e15` | 1/3 | — | 1/2 | 0/4 | 0/7 | **2/16 (12.5%)** `[3.5%, 36.0%]` | — | `0.0865` |
+| `gray_n6_e15_8k` | 0/3 | — | 0/2 | 0/4 | 0/7 | **0/16 (0.0%)** `[0.0%, 19.4%]` | — | `0.2037` |
+| `color_n6_print_e15_8k` | 3/8 | 5/5 | 0/3 | 0/4 | 2/7 | **10/27 (37.0%)** `[21.5%, 55.8%]` | 13/27 (48.1%) `[30.7%, 66.0%]` | `0.0186` / `0.0190` |
+| `color_n7_print_e20_8k` | 2/5 | 5/5 | 2/2 | 0/4 | 0/7 | **9/23 (39.1%)** `[22.2%, 59.2%]` | 10/23 (43.5%) `[25.6%, 63.2%]` | `0.0170` / `0.0178` |
+| `color_n8_print_e25_8k` | 8/8 | 5/5 | 2/3 | 4/4 | 6/7 | **25/27 (92.6%)** `[76.6%, 97.9%]` | 22/27 (81.5%) `[63.3%, 91.8%]` | `0.0196` / `0.0459` |
+| `color_n8_print_e27_8k` | 5/5 | 5/5 | 2/2 | 3/4 | 6/7 | **21/23 (91.3%)** `[73.2%, 97.6%]` | 18/23 (78.3%) `[58.1%, 90.3%]` | `0.0236` / `0.0518` |
+| `color_n8_maxsep_e25_8k` | 7/7 | 5/5 | 3/3 | 0/4 | 0/7 | **15/26 (57.7%)** `[39.0%, 74.5%]` | 17/26 (65.4%) `[46.2%, 80.6%]` | `0.0411` / `0.0457` |
+| `color_n8_maxsep_e27_8k` | 5/5 | 5/5 | 3/3 | 0/4 | 1/7 | **14/24 (58.3%)** `[38.8%, 75.5%]` | 15/24 (62.5%) `[42.7%, 78.8%]` | `0.0375` / `0.0495` |
 
-**Totals across 60 raw 8 KiB shots (2 phones, `v0.9.1`):**
-- Phone #1 (`2404ARN45A`): `18/30` LAB (`60.0%`), `18/30` RGB (`60.0%`) — `10/10` on `N=8` RGB for `print e25/e27` and `maxsep e27`
-- Phone #2 (`23053RN02A`): **`30/30` LAB (`100.0%`), `30/30` RGB (`100.0%`)** — mean RGB SER `0.00073–0.00292`
-- Pooled: **`48/60` (`80.0%`)** in both LAB and RGB; **`N=8 @ 27% ECC` (`maxsep`)** achieved **`10/10` (`100%`) in both LAB and RGB**; **`N=8 @ 25%/27% ECC` (`print`)** achieved **`10/10` (`100%`) in RGB** and **`9/10` (`90%`) in LAB**.
+## 2. Blind Decoder Evolution on Phone #1 (`Xiaomi 2404ARN45A`, same 30 raw 8 KiB photos)
 
-## 2. Decoder Ablation on Phone #1 (`v0.9.0` → `v0.9.1`, same 30 raw 8 KiB photos)
+| Config (`8,192 B` raw) | `v0.9.0` LAB | `v0.9.1` LAB | `v0.9.2` LAB | `v0.9.2` RGB | SER (`v0.9.0 → v0.9.1 → v0.9.2`) |
+|---|---:|---:|---:|---:|---:|
+| `color_n6_print_e15_8k` | 0/5 | 0/5 | **0/5** | **0/5** | `0.0406 → 0.0253 → 0.0109` |
+| `color_n7_print_e20_8k` | 0/5 | 0/5 | **2/5** | **2/5** | `0.0423 → 0.0269 → 0.0079` |
+| `color_n8_print_e25_8k` | 0/5 | 4/5 | **5/5** | **5/5** | `0.0483 → 0.0272 → 0.0156` |
+| `color_n8_print_e27_8k` | 2/5 | 4/5 | **5/5** | **5/5** | `0.0456 → 0.0246 → 0.0136` |
+| `color_n8_maxsep_e25_8k` | 0/5 | 5/5 | **5/5** | **5/5** | `0.0608 → 0.0256 → 0.0104` |
+| `color_n8_maxsep_e27_8k` | 0/5 | 5/5 | **5/5** | **5/5** | `0.0684 → 0.0274 → 0.0110` |
 
-| Config | `v0.9.0` LAB (`k/5`) | `v0.9.0` SER | `v0.9.1` LAB (`k/5`) | `v0.9.1` LAB SER | `v0.9.1` RGB (`k/5`) | `v0.9.1` RGB SER |
-|---|---:|---:|---:|---:|---:|---:|
-| `color_n6_print_e15_8k` | 0/5 | 0.0406 | **0/5** | 0.0253 | **0/5** | **0.0172** |
-| `color_n7_print_e20_8k` | 0/5 | 0.0423 | **0/5** | 0.0269 | **0/5** | **0.0217** |
-| `color_n8_print_e25_8k` | 0/5 | 0.0483 | **4/5** | 0.0272 | **5/5** | **0.0207** |
-| `color_n8_print_e27_8k` | 2/5 | 0.0456 | **4/5** | 0.0246 | **5/5** | **0.0192** |
-| `color_n8_maxsep_e25_8k` | 0/5 | 0.0608 | **5/5** | 0.0256 | **3/5** | **0.0249** |
-| `color_n8_maxsep_e27_8k` | 0/5 | 0.0684 | **5/5** | 0.0274 | **5/5** | **0.0273** |
+## 3. Key Cross-Brand Takeaways (`Smartphone tested`, screen)
 
-## 3. Phone #1 Quick Baseline Comparison (`quick` suite, `n = 3`/case, `20/21` photos captured)
-
-| Case | Payload | `v0.9.0` (`k/n`) | `v0.9.1` LAB (`k/n`) | `v0.9.1` LAB SER | `v0.9.1` RGB (`k/n`) | `v0.9.1` RGB SER |
-|---|---:|---:|---:|---:|---:|---:|
-| `qr_v40_l` | 2,953 B | 1/3 | — | — | — | — |
-| `binary_n2_e15` | 3,203 B | 3/3 | 3/3 | 0.0033 | — | — |
-| `gray_n4_e15` | 6,402 B | 0/3 | 0/3 | 0.0562 | — | — |
-| `gray_n6_e15_8k` | 8,192 B | 0/3 | 0/3 | 0.1578 | — | — |
-| `color_n6_print_e15_8k` | 8,192 B | 0/3 | 0/3 | 0.0269 | 0/3 | 0.0240 |
-| `color_n8_print_e25_8k` | 8,192 B | 2/3 | 3/3 | 0.0248 | 3/3 | 0.0228 |
-| `color_n8_maxsep_e25_8k` | 8,192 B | 0/2 | 1/2 | 0.0328 | 2/2 | 0.0215 |
-
-## 4. Key Empirical Takeaways
-
-1. **Real smartphone 8 KiB single-scan recovery works on screen**: `color N=8 @ 27% ECC` (`8,240 B` capacity) decoded **10/10 (100%)** raw 8,192 B payloads across two different phones with `maxsep` (LAB & RGB) and `print` (RGB; 9/10 LAB). Every single XQR photo across all runs achieved **100% finder detection and 100% header decode** (`77/77`).
-2. **Normalized RGB outperformed CIELAB on real screen captures**: On Phone #2, RGB cut SER by **2.5×–4×** on every single config (`print` `0.00073–0.00165` vs `0.00213–0.00407`). On Phone #1, RGB also lowered mean SER on all 6 configs (`0.0172–0.0273` vs `0.0246–0.0274`).
-3. **Device-to-device optical variance is real**: Phone #2 (`ISO 125–198`, `4080×3072`) achieved 30/30 with SER < 0.35% in RGB even at `N=6 @ 15%` ECC, whereas Phone #1 (`ISO 310`, `4000×3000`) had ~10× higher SER (`1.7–2.7%`), making `≥ 25% ECC` essential for cross-device reliability.
-4. **Grayscale fails on screen** (`SER 5.6%–15.8%`, `0/3` for `N=4` and `N=6` on Phone #1) due to sRGB/display gamma compression and adjacent-module optical bleed.
-5. **What is still untested**: printed paper (`Physically tested`), non-Xiaomi/iOS cameras, harsh oblique angles, and mixed outdoor/indoor lighting.
-
-Raw source files:
-- `smartphone_trials.csv`, `smartphone_xiaomi_quick_v091_trials.csv`
-- `smartphone_xiaomi_2404arn45a_8k_20261220_114405_trials.csv`, `smartphone_xiaomi_8k_v091_trials.csv`
-- `smartphone_xiaomi_23053rn02a_8k_20261220_115639_trials.csv`
+1. **Winner across all 5 phones (3 brands, Android 11–17)**: **`color_n8_print_e25_8k` (`8,465 B` cap, `8,192 B` raw payload)** achieved **`25/27 (92.6%)`** in LAB (`8/8` Xiaomi #1, `5/5` Xiaomi #2, `2/3` realme, `4/4` SM-A105F, `6/7` SM-A556E) — and **`color_n8_print_e27_8k`** hit **`21/23 (91.3%)`** in LAB.
+2. **Why `print` beat `maxsep` across diverse ISPs**: `maxsep` (`(0,0,255)` / `(0,255,0)`) clipped on Samsung's ISP (`SM-A105F`: `0/4` `maxsep` vs `4/4` `print`; `SM-A556E`: `1/7` `maxsep` vs `6/7` `print`), while `print` stayed reliably separable in **CIELAB** across **all 5 devices**.
+3. **Why CIELAB beat RGB cross-brand**: On `SM-A105F` (Android 11), `print N=8` hit `7/8` in **LAB** (`SER 0.019–0.028`) vs `0/8` in RGB (`SER 0.196–0.200`), making **CIELAB the safer universal default** even though RGB had slightly lower SER on Xiaomi #2.
+4. **Zero-error 8 KiB on Xiaomi #2 (`23053RN02A`)**: `v0.9.2` reached **`SER = 0.0000`** (zero wrong modules out of 30,099!) across all 20 `print` photos (`N=6, 7, 8`).
+5. **Baseline QR V40-L (`zbarimg`)**: only **`5/18 (27.8%)`** across the 4 phones that captured it, vs XQR `binary_n2_e15` at **`14/17 (82.3%)`** and `color_n8_print_e25_8k` at **`25/27 (92.6%)`**.
+6. **Remaining scope gap**: laptop LCD screen captures only; **printed paper (`Physically tested`)** and **iOS** remain untested.

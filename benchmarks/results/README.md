@@ -10,26 +10,30 @@ and the combined machine-readable bundle lives in [`all_results.json`](all_resul
 
 ---
 
-## 1. Real Smartphone Screen Captures — Verified [`Smartphone tested`, `screen`]
+## 1. Real Smartphone Screen Captures — Verified (5 Devices, 217 Photos) [`Smartphone tested`, `screen`]
 
-**Decoder**: `v0.9.1` (blind 9-point quadratic residual warp + tight 3×3 centre sampling + 3-iter core-margin colour EM).
-**Verified devices**: Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`, `1/50 s`) & Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`), both Android 15.
-**Finder + header detection**: **`77 / 77 (100.0%)`** across all captured XQR photos.
+**Decoder**: **`v0.9.2`** (blind Sobel edge-energy local lattice snapping + 9-point alignment phase lock + tight 3×3 centre sampling + 3-iter core-margin colour EM).
+**Verified devices (3 brands, Android 11 / 15 / 16 / 17)**: Xiaomi `2404ARN45A`, Xiaomi `23053RN02A`, realme `RMX3990`, Samsung `SM-A105F`, Samsung `SM-A556E`.
+**Finder detection**: **`198 / 199 (99.5%)`** across `217` real photos.
 
-| Config (`8,192 B` raw) | Phone #1 (`2404ARN45A`) LAB / RGB | Phone #2 (`23053RN02A`) LAB / RGB | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | Pooled SER (LAB / RGB) |
-|---|---:|---:|---:|---:|---:|
-| `color_n6_print_e15_8k` | 0/5 / 0/5 | **5/5 / 5/5** | 5/10 `[23.7%, 76.3%]` | **5/10** `[23.7%, 76.3%]` | `0.0137` / **`0.0090`** |
-| `color_n7_print_e20_8k` | 0/5 / 0/5 | **5/5 / 5/5** | 5/10 `[23.7%, 76.3%]` | **5/10** `[23.7%, 76.3%]` | `0.0149` / **`0.0112`** |
-| `color_n8_print_e25_8k` | 4/5 / 5/5 | **5/5 / 5/5** | 9/10 `[59.6%, 98.2%]` | **10/10** `[72.2%, 100.0%]` | `0.0152` / **`0.0110`** |
-| `color_n8_print_e27_8k` | 4/5 / 5/5 | **5/5 / 5/5** | 9/10 `[59.6%, 98.2%]` | **10/10** `[72.2%, 100.0%]` | `0.0143` / **`0.0104`** |
-| `color_n8_maxsep_e25_8k` | 5/5 / 3/5 | **5/5 / 5/5** | 10/10 `[72.2%, 100.0%]` | **8/10** `[49.0%, 94.3%]` | `0.0170` / **`0.0139`** |
-| `color_n8_maxsep_e27_8k` | 5/5 / 5/5 | **5/5 / 5/5** | 10/10 `[72.2%, 100.0%]` | **10/10** `[72.2%, 100.0%]` | `0.0184` / **`0.0151`** |
+| Case | `2404ARN45A` | `23053RN02A` | `RMX3990` | `SM-A105F` | `SM-A556E` | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | SER (LAB / RGB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `qr_v40_l` | 1/3 | — | 0/3 | 1/4 | 3/8 | **5/18 (27.8%)** `[12.5%, 50.9%]` | — | `—` |
+| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.3%)** `[59.0%, 93.8%]` | — | `0.0152` |
+| `gray_n4_e15` | 1/3 | — | 1/2 | 0/4 | 0/7 | **2/16 (12.5%)** `[3.5%, 36.0%]` | — | `0.0865` |
+| `gray_n6_e15_8k` | 0/3 | — | 0/2 | 0/4 | 0/7 | **0/16 (0.0%)** `[0.0%, 19.4%]` | — | `0.2037` |
+| `color_n6_print_e15_8k` | 3/8 | 5/5 | 0/3 | 0/4 | 2/7 | **10/27 (37.0%)** `[21.5%, 55.8%]` | 13/27 (48.1%) `[30.7%, 66.0%]` | `0.0186` / `0.0190` |
+| `color_n7_print_e20_8k` | 2/5 | 5/5 | 2/2 | 0/4 | 0/7 | **9/23 (39.1%)** `[22.2%, 59.2%]` | 10/23 (43.5%) `[25.6%, 63.2%]` | `0.0170` / `0.0178` |
+| `color_n8_print_e25_8k` | 8/8 | 5/5 | 2/3 | 4/4 | 6/7 | **25/27 (92.6%)** `[76.6%, 97.9%]` | 22/27 (81.5%) `[63.3%, 91.8%]` | `0.0196` / `0.0459` |
+| `color_n8_print_e27_8k` | 5/5 | 5/5 | 2/2 | 3/4 | 6/7 | **21/23 (91.3%)** `[73.2%, 97.6%]` | 18/23 (78.3%) `[58.1%, 90.3%]` | `0.0236` / `0.0518` |
+| `color_n8_maxsep_e25_8k` | 7/7 | 5/5 | 3/3 | 0/4 | 0/7 | **15/26 (57.7%)** `[39.0%, 74.5%]` | 17/26 (65.4%) `[46.2%, 80.6%]` | `0.0411` / `0.0457` |
+| `color_n8_maxsep_e27_8k` | 5/5 | 5/5 | 3/3 | 0/4 | 1/7 | **14/24 (58.3%)** `[38.8%, 75.5%]` | 15/24 (62.5%) `[42.7%, 78.8%]` | `0.0375` / `0.0495` |
 
-- **Pooled totals (`60` raw 8 KiB shots)**: Phone #1 `18/30` (`60%`), Phone #2 **`30/30` (`100%`)**, pooled **`48/60` (`80%`)** in both LAB and RGB.
-- **`v0.9.0 → v0.9.1` blind decoder ablation** (same 30 Phone #1 shots): `N=8` LAB jumped from `2/20 (10%)` to **`18/20 (90%)`**; `N=8` RGB hit `18/20 (90%)`.
-- **Phone #1 quick baseline**: `qr_v40_l` (`zbarimg`) `1/3 (33%)`, XQR `binary_n2_e15` **`3/3 (100%)`**, `gray_n4`/`gray_n6` `0/3` (display gamma).
+- **Cross-brand winner (`8,192 B` raw)**: **`color_n8_print_e25_8k`** (`25/27 = 92.6%` LAB) and **`color_n8_print_e27_8k`** (`21/23 = 91.3%` LAB) — **`46/50 (92.0%)` combined across all 5 phones!**
+- **Palette portability insight**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs (`SM-A105F` + `SM-A556E`). The softer **`print` palette + CIELAB** generalised cleanly across all 3 brands.
+- **Blind decoder evolution on Xiaomi #1 (same 30 raw 8 KiB photos)**: `v0.9.0` (`2/20 = 10%` on `N=8`) → `v0.9.1` (`18/20 = 90%`) → **`v0.9.2` (`20/20 = 100%` in both LAB and RGB!)**.
 - Detailed per-device reports: [`raw/smartphone/SMARTPHONE_REPORT.md`](raw/smartphone/SMARTPHONE_REPORT.md).
-- Charts: [`smartphone_two_device_8k.png`](../graphs/smartphone_two_device_8k.png) · [`smartphone_v090_vs_v091.png`](../graphs/smartphone_v090_vs_v091.png).
+- Charts: [`smartphone_five_device_8k.png`](../graphs/smartphone_five_device_8k.png) · [`smartphone_decoder_evolution.png`](../graphs/smartphone_decoder_evolution.png).
 
 ### Pending / Unverified Devices (NOT Included in Metrics)
 

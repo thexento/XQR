@@ -1,0 +1,246 @@
+{
+  "label": "Smartphone tested",
+  "capture_medium": "screen",
+  "run_name": "smartphone_samsung_sm_a556e_all_20261225_221754",
+  "decoded_utc": "2026-12-26T09:36:14.486161+00:00",
+  "decoder_version": "0.9.1",
+  "device": {
+    "manufacturer": "samsung",
+    "model": "SM-A556E",
+    "device": "a55x",
+    "android_version": "17",
+    "sdk": "37",
+    "serial": "192.168.1.4:36321"
+  },
+  "timestamp_utc_start": "2026-12-25T16:32:54.620051+00:00",
+  "n_planned": 40,
+  "n_captured": 32,
+  "n_missing": 8,
+  "xqr_captured": 28,
+  "xqr_finder_contours": 28,
+  "exif_res": [
+    "4080x2296"
+  ],
+  "exif_iso": [
+    "100",
+    "200",
+    "250",
+    "50"
+  ],
+  "exif_exposure": [
+    "0.01",
+    "0.02"
+  ],
+  "summary": [
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "qr_v40_l",
+      "kind": "qr_v40_baseline",
+      "states": 2,
+      "color_family": "none",
+      "ecc_pct": 7,
+      "payload_bytes": 2953,
+      "n_captured": 4,
+      "n_pass_lab": 1,
+      "pass_rate_lab": 0.25,
+      "ci95_lab": [
+        0.0456,
+        0.6994
+      ],
+      "ser_lab_mean": -1.0,
+      "n_pass_rgb": null,
+      "ser_rgb_mean": null,
+      "decode_ms_mean": 852.3
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "binary_n2_e15",
+      "kind": "binary",
+      "states": 2,
+      "color_family": "none",
+      "ecc_pct": 15,
+      "payload_bytes": 3203,
+      "n_captured": 4,
+      "n_pass_lab": 3,
+      "pass_rate_lab": 0.75,
+      "ci95_lab": [
+        0.3006,
+        0.9544
+      ],
+      "ser_lab_mean": 0.031205,
+      "n_pass_rgb": null,
+      "ser_rgb_mean": null,
+      "decode_ms_mean": 1221.9
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "gray_n4_e15",
+      "kind": "grayscale",
+      "states": 4,
+      "color_family": "none",
+      "ecc_pct": 15,
+      "payload_bytes": 6402,
+      "n_captured": 3,
+      "n_pass_lab": 0,
+      "pass_rate_lab": 0.0,
+      "ci95_lab": [
+        0.0,
+        0.5615
+      ],
+      "ser_lab_mean": 0.066095,
+      "n_pass_rgb": null,
+      "ser_rgb_mean": null,
+      "decode_ms_mean": 1414.7
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "gray_n6_e15_8k",
+      "kind": "grayscale",
+      "states": 6,
+      "color_family": "none",
+      "ecc_pct": 15,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 0,
+      "pass_rate_lab": 0.0,
+      "ci95_lab": [
+        0.0,
+        0.5615
+      ],
+      "ser_lab_mean": 0.181422,
+      "n_pass_rgb": null,
+      "ser_rgb_mean": null,
+      "decode_ms_mean": 1330.9
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n6_print_e15_8k",
+      "kind": "color",
+      "states": 6,
+      "color_family": "print",
+      "ecc_pct": 15,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 1,
+      "pass_rate_lab": 0.3333,
+      "ci95_lab": [
+        0.0615,
+        0.7923
+      ],
+      "ser_lab_mean": 0.018131,
+      "n_pass_rgb": 2,
+      "ser_rgb_mean": 0.023344,
+      "decode_ms_mean": 1734.6
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n7_print_e20_8k",
+      "kind": "color",
+      "states": 7,
+      "color_family": "print",
+      "ecc_pct": 20,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 0,
+      "pass_rate_lab": 0.0,
+      "ci95_lab": [
+        0.0,
+        0.5615
+      ],
+      "ser_lab_mean": 0.02624,
+      "n_pass_rgb": 0,
+      "ser_rgb_mean": 0.029805,
+      "decode_ms_mean": 2136.6
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_print_e25_8k",
+      "kind": "color",
+      "states": 8,
+      "color_family": "print",
+      "ecc_pct": 25,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 3,
+      "pass_rate_lab": 1.0,
+      "ci95_lab": [
+        0.4385,
+        1.0
+      ],
+      "ser_lab_mean": 0.037166,
+      "n_pass_rgb": 3,
+      "ser_rgb_mean": 0.038617,
+      "decode_ms_mean": 1626.1
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_print_e27_8k",
+      "kind": "color",
+      "states": 8,
+      "color_family": "print",
+      "ecc_pct": 27,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 3,
+      "pass_rate_lab": 1.0,
+      "ci95_lab": [
+        0.4385,
+        1.0
+      ],
+      "ser_lab_mean": 0.032692,
+      "n_pass_rgb": 3,
+      "ser_rgb_mean": 0.032836,
+      "decode_ms_mean": 1880.7
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_maxsep_e25_8k",
+      "kind": "color",
+      "states": 8,
+      "color_family": "maxsep",
+      "ecc_pct": 25,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 0,
+      "pass_rate_lab": 0.0,
+      "ci95_lab": [
+        0.0,
+        0.5615
+      ],
+      "ser_lab_mean": 0.056757,
+      "n_pass_rgb": 1,
+      "ser_rgb_mean": 0.051962,
+      "decode_ms_mean": 2284.3
+    },
+    {
+      "label": "Smartphone tested",
+      "capture_medium": "screen",
+      "case_id": "color_n8_maxsep_e27_8k",
+      "kind": "color",
+      "states": 8,
+      "color_family": "maxsep",
+      "ecc_pct": 27,
+      "payload_bytes": 8192,
+      "n_captured": 3,
+      "n_pass_lab": 0,
+      "pass_rate_lab": 0.0,
+      "ci95_lab": [
+        0.0,
+        0.5615
+      ],
+      "ser_lab_mean": 0.063391,
+      "n_pass_rgb": 1,
+      "ser_rgb_mean": 0.057156,
+      "decode_ms_mean": 2124.9
+    }
+  ]
+}

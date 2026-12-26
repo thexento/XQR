@@ -1,0 +1,41 @@
+label,capture_medium,device_model,android_version,case_id,kind,states,color_family,ecc_pct,payload_bytes,repeat_idx,photo_file,success,ser,success_rgb,ser_rgb,rs_failed_blocks,rs_corrected_bytes,detect_method,capture_ms,decode_ms,exif_iso,exif_exposure,exif_res,error
+Smartphone tested,screen,realme RMX3990,16,qr_v40_l,qr_v40_baseline,2,none,7,2953,1,001_qr_v40_l_r1.jpg,False,-1.0,,,-1,-1,zbarimg,6443.8,1804.2,320,0.02,3072x4096,zbarimg did not detect QR code
+Smartphone tested,screen,realme RMX3990,16,binary_n2_e15,binary,2,none,15,3203,1,002_binary_n2_e15_r1.jpg,False,-1.0,,,-1,-1,bbox-fallback,4083.1,1362.6,320,0.02,3072x4096,header decode failed: header decode failed for all thresholds: no valid header row or majority copy
+Smartphone tested,screen,realme RMX3990,16,gray_n4_e15,grayscale,4,none,15,6402,1,003_gray_n4_e15_r1.jpg,False,0.049418,,,33,307,finder-contours,3734.4,1237.6,320,0.02,3072x4096,33 RS block(s) could not be corrected
+Smartphone tested,screen,realme RMX3990,16,gray_n6_e15_8k,grayscale,6,none,15,8192,1,004_gray_n6_e15_8k_r1.jpg,False,0.155703,,,37,642,finder-contours,4320.7,2771.2,320,0.02,3072x4096,37 RS block(s) could not be corrected
+Smartphone tested,screen,realme RMX3990,16,color_n6_print_e15_8k,color,6,print,15,8192,1,005_color_n6_print_e15_8k_r1.jpg,False,-1.0,False,-1.0,-1,-1,finder-contours,3529.6,1504.8,320,0.02,3072x4096,header decode failed: header decode failed for all thresholds: no valid header row or majority copy
+Smartphone tested,screen,realme RMX3990,16,color_n7_print_e20_8k,color,7,print,20,8192,1,,False,-1.0,,,-1,-1,,8585.8,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e25_8k,color,8,print,25,8192,1,007_color_n8_print_e25_8k_r1.jpg,False,-1.0,False,-1.0,-1,-1,finder-contours,16508.8,1531.3,400,0.02,3072x4096,header decode failed: header decode failed for all thresholds: no valid header row or majority copy
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e27_8k,color,8,print,27,8192,1,,False,-1.0,,,-1,-1,,9458.9,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e25_8k,color,8,maxsep,25,8192,1,009_color_n8_maxsep_e25_8k_r1.jpg,True,0.024984,True,0.024187,0,418,finder-contours,6558.5,2611.6,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e27_8k,color,8,maxsep,27,8192,1,,False,-1.0,,,-1,-1,,13809.4,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,qr_v40_l,qr_v40_baseline,2,none,7,2953,2,,False,-1.0,,,-1,-1,,12406.9,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,binary_n2_e15,binary,2,none,15,3203,2,,False,-1.0,,,-1,-1,,8710.3,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,gray_n4_e15,grayscale,4,none,15,6402,2,,False,-1.0,,,-1,-1,,9082.6,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,gray_n6_e15_8k,grayscale,6,none,15,8192,2,,False,-1.0,,,-1,-1,,15990.7,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n6_print_e15_8k,color,6,print,15,8192,2,,False,-1.0,,,-1,-1,,13303.6,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n7_print_e20_8k,color,7,print,20,8192,2,,False,-1.0,,,-1,-1,,14922.4,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e25_8k,color,8,print,25,8192,2,,False,-1.0,,,-1,-1,,12864.0,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e27_8k,color,8,print,27,8192,2,,False,-1.0,,,-1,-1,,14152.4,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e25_8k,color,8,maxsep,25,8192,2,,False,-1.0,,,-1,-1,,11904.8,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e27_8k,color,8,maxsep,27,8192,2,020_color_n8_maxsep_e27_8k_r2.jpg,True,0.038041,True,0.038174,0,601,finder-contours,12478.8,2585.1,250,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,qr_v40_l,qr_v40_baseline,2,none,7,2953,3,021_qr_v40_l_r3.jpg,False,-1.0,,,-1,-1,zbarimg,9863.8,2548.3,250,0.02,3072x4096,zbarimg did not detect QR code
+Smartphone tested,screen,realme RMX3990,16,binary_n2_e15,binary,2,none,15,3203,3,,False,-1.0,,,-1,-1,,10763.4,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,gray_n4_e15,grayscale,4,none,15,6402,3,,False,-1.0,,,-1,-1,,12285.6,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,gray_n6_e15_8k,grayscale,6,none,15,8192,3,,False,-1.0,,,-1,-1,,8761.7,-1.0,,,,NO PHOTO received (8s timeout)
+Smartphone tested,screen,realme RMX3990,16,color_n6_print_e15_8k,color,6,print,15,8192,3,025_color_n6_print_e15_8k_r3.jpg,False,0.064951,False,0.064652,38,398,finder-contours,10755.7,1798.9,320,0.02,3072x4096,38 RS block(s) could not be corrected
+Smartphone tested,screen,realme RMX3990,16,color_n7_print_e20_8k,color,7,print,20,8192,3,026_color_n7_print_e20_8k_r3.jpg,True,0.01963,True,0.01953,0,514,finder-contours,11744.8,2366.5,320,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e25_8k,color,8,print,25,8192,3,027_color_n8_print_e25_8k_r3.jpg,True,0.029868,True,0.030067,0,435,finder-contours,10453.6,2794.1,320,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e27_8k,color,8,print,27,8192,3,028_color_n8_print_e27_8k_r3.jpg,True,0.0,True,0.0,0,0,finder-contours,11657.6,2136.6,320,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e25_8k,color,8,maxsep,25,8192,3,029_color_n8_maxsep_e25_8k_r3.jpg,True,0.022326,True,0.022393,0,342,finder-contours,9588.5,1926.1,250,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e27_8k,color,8,maxsep,27,8192,3,030_color_n8_maxsep_e27_8k_r3.jpg,True,0.017077,True,0.016977,0,322,finder-contours,6466.6,1935.9,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,qr_v40_l,qr_v40_baseline,2,none,7,2953,4,031_qr_v40_l_r4.jpg,False,-1.0,,,-1,-1,zbarimg,7673.9,1060.3,125,0.02,3072x4096,zbarimg did not detect QR code
+Smartphone tested,screen,realme RMX3990,16,binary_n2_e15,binary,2,none,15,3203,4,032_binary_n2_e15_r4.jpg,True,0.005705,,,0,79,finder-contours,5909.7,1507.0,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,gray_n4_e15,grayscale,4,none,15,6402,4,033_gray_n4_e15_r4.jpg,True,0.005509,,,0,145,finder-contours,7389.6,1302.9,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,gray_n6_e15_8k,grayscale,6,none,15,8192,4,034_gray_n6_e15_8k_r4.jpg,False,0.134318,,,31,760,finder-contours,5835.2,1810.0,125,0.02,3072x4096,31 RS block(s) could not be corrected
+Smartphone tested,screen,realme RMX3990,16,color_n6_print_e15_8k,color,6,print,15,8192,4,035_color_n6_print_e15_8k_r4.jpg,False,0.064519,False,0.064353,37,426,finder-contours,7187.7,2393.8,125,0.02,3072x4096,37 RS block(s) could not be corrected
+Smartphone tested,screen,realme RMX3990,16,color_n7_print_e20_8k,color,7,print,20,8192,4,036_color_n7_print_e20_8k_r4.jpg,True,6.6e-05,True,0.000199,0,10,finder-contours,6112.3,1788.5,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e25_8k,color,8,print,25,8192,4,037_color_n8_print_e25_8k_r4.jpg,True,0.00618,True,0.006645,0,120,finder-contours,6482.2,1739.1,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_print_e27_8k,color,8,print,27,8192,4,038_color_n8_print_e27_8k_r4.jpg,True,0.021728,True,0.02236,0,348,finder-contours,6888.1,1905.0,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e25_8k,color,8,maxsep,25,8192,4,039_color_n8_maxsep_e25_8k_r4.jpg,True,0.046912,True,0.046414,0,827,finder-contours,6342.9,1729.3,125,0.02,3072x4096,
+Smartphone tested,screen,realme RMX3990,16,color_n8_maxsep_e27_8k,color,8,maxsep,27,8192,4,040_color_n8_maxsep_e27_8k_r4.jpg,True,0.002957,True,0.002525,0,106,finder-contours,6225.9,1724.0,125,0.02,3072x4096,

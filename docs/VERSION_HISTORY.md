@@ -1,5 +1,15 @@
 # Version History
 
+## 0.9.3 — JAB Code 2.0.0 Baseline, 5-Device Ablation & Archived Paper (2026-12-26, branch `research/xqr-feasibility`)
+
+Format version unchanged (`FORMAT_VERSION = 1`). No changes to codec behaviour; adds standardized baseline evaluation, full cross-device ablation, compiled paper, and permanent Zenodo DOIs.
+
+### Added
+- **Official JAB Code 2.0.0 benchmark (`scripts/run_jabcode_benchmark.py`)**: compiled Fraunhofer SIT's reference implementation (ISO/IEC 23634) from source; measured exact 1-symbol capacity ceiling (`4,772 B` at `ECC=1`, `4,245 B` at `ECC=3` in `145×145`) and ran 987 `Simulated` head-to-head trials (`scale=6`, `n=20` seeds/condition).
+- **Full 5-device blind decoder ablation (`scripts/run_5device_ablation.py`)**: evaluated unmodified Git snapshots of `v0.9.0` (`b0a65d1`), `v0.9.1` (`23caa7a`), and `v0.9.2` (`bd1ee19`) across all 199 real XQR photos (`597` CIELAB runs): **`18/199 (9.0%) → 61/199 (30.7%) → 110/199 (55.3%)`** overall; target 8 KiB `color_n8_print` @ 25–27% ECC: **`14/50 (28.0%) → 23/50 (46.0%) → 46/50 (92.0%)`** (unseen Samsung devices: **`0/22 → 0/22 → 19/22 = 86.4%`**).
+- **Research paper & archival DOIs**: published root-level 11-page [`xqr_paper.pdf`](../xqr_paper.pdf) (Zenodo preprint DOI: [`10.5281/zenodo.25656053`](https://doi.org/10.5281/zenodo.25656053); software archive DOI: [`10.5281/zenodo.25655829`](https://doi.org/10.5281/zenodo.25655829)).
+- **Documentation overhaul**: rewrote `README.md` with embedded charts and BibTeX, refreshed `research/*.md`, `docs/*.md`, `benchmarks/results/README.md`, `experiments/README.md`, and `terms.md`, and removed `benchmarks/SMARTPHONE_TEST_GUIDE.md`.
+
 ## 0.9.2 — Cross-Brand Sobel Edge-Energy Local Lattice Snapping (2026-12-26, branch `research/xqr-feasibility`)
 
 Format version unchanged (`FORMAT_VERSION = 1`). All improvements are 100% blind (zero ground truth used).

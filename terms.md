@@ -1,6 +1,6 @@
 # XQR Benchmark & Report Glossary (`terms.md`)
 
-A  guide to every metric, abbreviation, and CSV column used across XQR's reports (e.g., [SMARTPHONE_REPORT.md](benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [MULTISEED_REPORT.md](benchmarks/results/raw/simulation/MULTISEED_REPORT.md), [FEASIBILITY_REPORT.md](research/FEASIBILITY_REPORT.md)) and raw data files under `benchmarks/results/`.
+A concise reference for every metric, abbreviation, and CSV column used across XQR's reports ([`SMARTPHONE_REPORT.md`](benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [`MULTISEED_REPORT.md`](benchmarks/results/raw/simulation/MULTISEED_REPORT.md), [`FEASIBILITY_REPORT.md`](research/FEASIBILITY_REPORT.md)) and machine-readable datasets under [`benchmarks/results/`](benchmarks/results/README.md).
 
 ---
 
@@ -8,15 +8,15 @@ A  guide to every metric, abbreviation, and CSV column used across XQR's reports
 
 | Term | Meaning |
 |---|---|
-| **`Pooled`** | Combined results from multiple devices into one larger sample. With 5 shots per phone across 2 phones, `Pooled` = `5 + 5 = 10` shots per configuration. |
-| **`LAB` (CIELAB)** | A perceptual color space (`L*` = lightness, `a*` = green↔red, `b*` = blue↔yellow). The decoder measures color distance in `LAB` to decide which palette state each square belongs to. |
-| **`RGB`** | Red, Green, Blue brightness channels (normalized so black = `0`, white = `1`). In real phone screen captures, normalized `RGB` often beat `LAB` because `LAB`'s nonlinear math amplifies sensor noise in dark colors. |
-| **`Wilson 95% CI`** | **Wilson score 95% Confidence Interval.** For small pass/fail counts (e.g., `10/10`), it gives the realistic range of the true long-term success rate. `10/10 [72.2%, 100.0%]` means *"we got 100% on 10 shots; with 95% confidence the true rate lies between 72.2% and 100%."* More shots narrow the range. |
-| **`SER`** | **Symbol Error Rate** — the fraction of the ~30,100 data modules guessed wrong **before** Reed–Solomon error correction repairs them. `0.01` = `1%` (~301 wrong squares); `0.00073` = `0.073%` (~22 wrong squares). **Lower is better.** A shot with `SER = 0.02` can still **PASS 100%** if ECC fixes all errors. |
-| **`print` vs. `maxsep`** | The two hardcoded color palette families. `print` uses softer hues easier for printers; `maxsep` pushes colors (e.g., pure blue `(0,0,255)`, pure green `(0,255,0)`) as far apart as mathematically possible in sRGB. |
-| **`ECC` (`e15`, `e20`, `e25`, `e27`)** | **Error Correction Code percentage** — the share of the symbol's byte capacity reserved for Reed–Solomon parity/backup bytes instead of payload. Higher ECC repairs more errors, leaving slightly less room for data (`N=8 @ 25%` holds `8,465 B`; `N=8 @ 27%` holds `8,240 B`). |
-| **`N` (`states`)** | Number of distinct colors, grayscale levels, or shapes each module can take. `N=8` stores `3` bits per module (`log2(8) = 3`). |
-| **`v0.9.0` vs. `v0.9.1`** | Decoder versions. `v0.9.0` uses basic perspective warp + 8-cell calibration strip. `v0.9.1` adds 100% blind **9-point quadratic residual warp** (lens barrel distortion), **tight 3×3 center sampling** (reduces neighbor color bleed), and **3-iteration core-margin colour EM** (fixes calibration-strip drift). |
+| **`Pooled`** | Combined results across multiple devices into one larger sample (e.g., across all 5 Android smartphones, `color_n8_print_e25_8k` pools `n = 27` real photos). |
+| **`LAB` (CIELAB)** | Perceptual colour space (`L*` lightness, `a*` green↔red, `b*` blue↔yellow). Default classifier space because it generalizes better across camera brands (e.g., Samsung `SM-A105F` `print N=8`: `7/8` LAB vs. `0/8` RGB). |
+| **`RGB`** | Normalized red, green, blue channels (`black = 0`, `white = 1`). Can yield slightly lower SER on specific sensors (e.g., Xiaomi), but is less portable across ISPs than CIELAB. |
+| **`Wilson 95% CI`** | **Wilson score 95% Confidence Interval.** For small binomial counts (e.g., `46/50`), bounds the plausible true success rate (`[81.2%, 96.9%]`). Larger sample sizes narrow the interval. |
+| **`SER`** | **Symbol Error Rate** — fraction of the ~30,100 data modules misclassified **before** Reed–Solomon error correction repairs them. `0.01` = `1%` (~301 modules). **Lower is better.** A shot with `SER = 0.02` can still pass byte-for-byte if ECC corrects every block. |
+| **`print` vs. `maxsep`** | The two hardcoded colour palette families. `print` uses softer hues safer for tone-mapping/gamut boundaries; `maxsep` pushes colours to sRGB primaries/secondaries (higher theoretical `ΔE`, but clips severely on Samsung ISPs). |
+| **`ECC` (`e15`, `e20`, `e25`, `e27`)** | **Error Correction Code percentage** — share of total byte capacity reserved for Reed–Solomon parity bytes. Higher ECC repairs more errors at the cost of payload room (`N=8 @ 25%` holds `8,465 B`; `N=8 @ 27%` holds `8,240 B`). |
+| **`N` (`states`)** | Number of distinct colours, grayscale levels, or shapes per module (`N=8` stores `3` bits/module). |
+| **`v0.9.0` / `v0.9.1` / `v0.9.2`** | Blind decoder versions. `v0.9.0`: fixed box sampling + 8-cell calibration strip medians. `v0.9.1`: **9-point quadratic residual warp** + tight `3×3` centre sampling + 3-iter **core-margin colour EM**. `v0.9.2`: **blind Sobel edge-energy local lattice snapping** (`11×11` tiles, parabolic sub-pixel refinement, phase-locked to the 9-pt alignment prior). |
 
 ### Evidence Labels
 

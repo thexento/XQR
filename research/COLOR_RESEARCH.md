@@ -1,12 +1,12 @@
 # Colour Multi-State Research (Experiment C)
 
-> Labels: Palette distances are **`Theoretical`**; clean round-trips are **`Digitally tested`**; JPEG/cast/desaturation/blur/camera sweeps are **`Simulated`**. No physical printer or smartphone tests were performed.
+> **Evidence tiers**: Palette distances are **`Theoretical`**; clean round-trips are **`Digitally tested`**; software sweeps are **`Simulated`**; 5-device LCD captures are **`Smartphone tested` (`screen`)**. **No `Physically tested` (printed paper) tests were performed.**
 
 ## 1. Palette Families & CIELAB Separation [`Theoretical`]
 
-Two hardcoded sRGB palette families were evaluated ([color_palettes.json](../benchmarks/results/raw/simulation/color_palettes.json)):
-- **`print`** (default): conservative hues chosen to stay closer to ink/toner gamuts.
-- **`maxsep`**: extreme saturated sRGB primaries/secondaries maximizing digital CIELAB `ΔE` distance.
+Two hardcoded sRGB palette families were evaluated ([`color_palettes.json`](../benchmarks/results/raw/simulation/color_palettes.json)):
+- **`print`** (default): conservative hues designed to stay away from extreme gamut clipping boundaries.
+- **`maxsep`**: saturated sRGB primaries/secondaries maximizing theoretical CIELAB `ΔE` distance.
 
 | `N` | `print` min `ΔE` (CIELAB) | `maxsep` min `ΔE` (CIELAB) |
 |---:|---:|---:|
@@ -18,40 +18,33 @@ Two hardcoded sRGB palette families were evaluated ([color_palettes.json](../ben
 | 7 | 60.01 | 77.13 |
 | 8 | 47.91 | 74.27 |
 
-Note: At `N=8`, `maxsep` retains `min ΔE = 74.27` vs. `47.91` for `print` — a substantial digital margin advantage, **at the cost of using extreme sRGB colours like pure `(0, 255, 0)` that cannot be faithfully reproduced in CMYK ink**.
+## 2. Simulated Degradation Results [`Simulated`]
 
-## 2. Simulated Degradation Results (`print` vs `maxsep`, `lab` vs `rgb`) [`Simulated`]
-
-Test setup: 2,048 B incompressible payload, `ECC 15%`, `scale=6`, sweeps over JPEG 4:2:0 (`q=90, 75, 55, 35`), white-balance colour cast (`0.3, 0.6, 0.9`), desaturation (`0.25, 0.50, 0.75`), plus Gaussian blur and composite camera presets for `lab` ([color.csv](../benchmarks/results/raw/simulation/color.csv), [color_palettes_degradation.png](../benchmarks/graphs/color_palettes_degradation.png)).
+Test setup: 2,048 B incompressible payload, `ECC 15%`, `scale=6`, sweeping JPEG 4:2:0 (`q=90..35`), colour cast (`0.3..0.9`), desaturation (`0.25..0.75`), Gaussian blur, and composite camera presets ([`color.csv`](../benchmarks/results/raw/simulation/color.csv), [`color_palettes_degradation.png`](../benchmarks/graphs/color_palettes_degradation.png)).
 
 | Family | `N` | Classifier | Passed / Total | Failed conditions |
 |---|---:|---|---:|---|
-| `print` | 4 | `lab` / `rgb` | 17/17 · 11/11 | None |
-| `print` | 6 | `lab` / `rgb` | 17/17 · 11/11 | None |
-| `print` | 8 | `lab` | 16/17 | `camera_severe` |
-| `print` | 8 | `rgb` | 11/11 | None (note: blur/camera presets tested under `lab`) |
-| `maxsep` | 4 | `lab` / `rgb` | 17/17 · 11/11 | None |
-| `maxsep` | 6 | `lab` / `rgb` | 17/17 · 11/11 | None |
-| `maxsep` | 8 | `lab` / `rgb` | 17/17 · 11/11 | None |
+| `print` | 4, 6 | `lab` / `rgb` | 17/17 · 11/11 | None |
+| `print` | 8 | `lab` | 16/17 | `camera_severe` (`v0.9.0`) |
+| `print` | 8 | `rgb` | 11/11 | None (blur/camera presets evaluated under `lab`) |
+| `maxsep` | 4, 6, 8 | `lab` / `rgb` | 17/17 · 11/11 | None |
 
-## 3. 8 KiB Incompressible Colour Stress Test [`Digitally tested` / `Simulated`]
+In multi-seed `v0.9.0` benchmarks (`n=20`/cell, [`MULTISEED_REPORT.md`](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md)), `color_n6_print_e15_8k` hit **`20/20`** on all 7 conditions, `color_n8_maxsep_e25_8k` hit **`19/20`** on `camera_severe`, and `color_n8_print_e25_8k` hit **`14/20`** (`18/20` for both under `v0.9.2` in the JAB Code comparison benchmark).
 
-From [stress_8kb.csv](../benchmarks/results/raw/simulation/stress_8kb.csv) (default `print` palette, 8,192 B random payload, `compression="none"`, `scale=6`):
+## 3. Real Smartphone Cross-Brand Findings [`Smartphone tested`, `screen`]
 
-- **`color N=6 @ 15% ECC`** (`99.13%` full): **6 / 6** passed (including `camera_severe`).
-- **`color N=8 @ 15% ECC`** (`85.39%` full): **5 / 6** passed; failed `camera_severe` (`SER = 0.0148`, 1 RS block failed).
-- **`color N=8 @ 25% ECC`** (`96.77%` full): **6 / 6** passed (including `camera_severe`).
+Across **5 Android devices (3 brands, Android 11–17, `v0.9.2` blind decoder)** ([`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)):
 
-This is the single strongest configuration tested in simulation for incompressible 8 KiB data: **colour `N=8` with `25%` ECC**.
+| Config (8,192 B raw) | Xiaomi `2404` | Xiaomi `23053` | realme `RMX3990` | Samsung `SM-A105F` | Samsung `SM-A556E` | Pooled LAB [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|
+| `color_n6_print_e15_8k` | 3/8 | 5/5 | 0/3 | 0/4 | 2/7 | `10/27 (37.0%)` `[21.5, 55.8]` |
+| `color_n7_print_e20_8k` | 2/5 | 5/5 | 2/2 | 0/4 | 0/7 | `9/23 (39.1%)` `[22.2, 59.2]` |
+| **`color_n8_print_e25_8k`** | **8/8** | **5/5** | 2/3 | **4/4** | **6/7** | **`25/27 (92.6%)` `[76.6, 97.9]`** |
+| **`color_n8_print_e27_8k`** | **5/5** | **5/5** | **2/2** | 3/4 | **6/7** | **`21/23 (91.3%)` `[73.2, 97.6]`** |
+| `color_n8_maxsep_e25_8k` | 7/7 | 5/5 | 3/3 | 0/4 | 0/7 | `15/26 (57.7%)` `[39.0, 74.5]` |
+| `color_n8_maxsep_e27_8k` | 5/5 | 5/5 | 3/3 | 0/4 | 1/7 | `14/24 (58.3%)` `[38.8, 75.5]` |
 
-## 4. Real-World Findings & Caveats
-
-### 4.1 Real Smartphone Screen Captures [`Smartphone tested`, `capture_medium = screen`]
-Across **60 raw 8,192 B captures** on Xiaomi `2404ARN45A` and Xiaomi `23053RN02A` (`v0.9.1`, [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)):
-- **Normalized RGB beat CIELAB on real screen captures**: On Phone #2, RGB lowered mean SER by **2.5×–4×** on every single config (`print`: `0.00073–0.00165` vs `0.00213–0.00407` in LAB). On Phone #1, RGB also lowered mean SER on all 6 configs (`0.0172–0.0273` vs `0.0246–0.0274`).
-- **`print` had lower SER than `maxsep`** on both phones (e.g., pooled `N=8 @ 27%` RGB: `0.01045` vs `0.01507`), even though `maxsep` had higher theoretical CIELAB `ΔE` (`74.27` vs `47.91`). On the Xiaomi sensors, `maxsep`'s pure blue `(0,0,255)` and cyan `(0,128,255)` sat closer after camera colour matrices and white balance.
-- **ECC margin matters more than peak `N=6` simulation pass rate**: `N=6 @ 15%` passed `5/5` on Phone #2 (`SER 0.0008` RGB) but `0/5` on Phone #1 (`SER 0.0172` RGB), whereas `N=8 @ 27%` achieved **`10/10` (`100%`)** in RGB for both palettes.
-
-### 4.2 Unvalidated Printed-Paper Caveats (`Physically tested` = None)
-- Surface normalization from black/white modules removes multiplicative tint and linear offset, but **cannot** invert cross-channel spectral crosstalk, metamerism, CMYK ink gamut compression, or mixed-illuminant white balance (e.g. warm tungsten + cool window light).
-- JPEG 4:2:0 subsampling (`2×2` chroma blocks) had limited impact at `scale=6` in simulation and `~10–15` px/module on full-frame phone screen captures. At farther capture distances where modules shrink to `2–3` px, chroma bleeding between adjacent colours will be dramatically worse.
+Key conclusions:
+- **Samsung ISP primary clipping (`maxsep` vs. `print`)**: Despite higher theoretical `ΔE` (`74.27` vs. `47.91`), `maxsep` collapsed from **`23/23 (100%)`** on Xiaomi + realme to **`1/22 (4.5%)`** on Samsung ISPs (Galaxy A10 and A55), where aggressive tone mapping compresses saturated blues, cyans, and greens. **`print`** stayed reliable across all three brands (**`46/50 = 92.0%`** combined at 25–27% ECC).
+- **CIELAB over RGB for portability**: While normalized RGB produced slightly lower SER on Xiaomi sensors, on Samsung `SM-A105F` `print N=8` recovered **`7/8`** in CIELAB (`SER = 0.019–0.028`) vs. **`0/8`** in RGB (`SER = 0.196–0.200`). CIELAB is the recommended default.
+- **Unresolved printed-paper risk**: Quadratic black/white normalization cannot invert CMYK gamut clipping, metamerism, spectral crosstalk, or mixed-illuminant white balance on ink/paper.

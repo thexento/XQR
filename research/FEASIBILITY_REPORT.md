@@ -1,69 +1,56 @@
-# XQR Feasibility Report: Can ~8 KB Fit in a Single 177×177 Scan?
+# XQR Feasibility Report
 
-> **Date**: 2026-12-26 | **Branch**: `research/xqr-feasibility` | **Decoder**: `v0.9.2`
-> **Evidence labels used**: `Theoretical`, `Digitally tested`, `Simulated`, `Smartphone tested` (`capture_medium = screen`).
-> **NOT performed**: `Physically tested` (printed paper), iOS captures.
+> **Version**: `v0.9.3` | **Date**: 2026-12-26 | **Paper**: [`xqr_paper.pdf`](../xqr_paper.pdf) (DOI: [`10.5281/zenodo.25656053`](https://doi.org/10.5281/zenodo.25656053))
+> **Evidence tiers used**: `Theoretical` · `Digitally tested` · `Simulated` · `Smartphone tested` (`capture_medium=screen`).
+> **Not performed**: `Physically tested` (printed paper), iOS captures, real-smartphone JAB Code captures.
 
-## Executive Answer
+## Executive Summary
 
-**YES for real smartphone screen captures across 5 phones / 3 brands / Android 11–17 (`v0.9.2` blind decoder) — NOT YET PROVEN for printed paper.**
+**Yes for Android smartphone screen-to-camera capture — unproven for printed paper.**
 
-1. **Real smartphone screen capture (`Smartphone tested`, `capture_medium = screen`, 217 photos)**:
-   - Across **5 smartphones** (Xiaomi `2404ARN45A` A15, Xiaomi `23053RN02A` A15, realme `RMX3990` A16, Samsung `SM-A105F` A11, Samsung `SM-A556E` A17; [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)), **`v0.9.2`** achieved **`198/199 (99.5%)`** XQR finder detection (vs baseline `qr_v40_l` via `zbarimg`: `5/18 = 27.8%`).
-   - **`color_n8_print_e25_8k` (`8,192 B` raw, `8,465 B` cap)**: **`25/27 (92.6%)`** LAB (`8/8`, `5/5`, `2/3`, `4/4`, `6/7`).
-   - **`color_n8_print_e27_8k` (`8,192 B` raw, `8,240 B` cap)**: **`21/23 (91.3%)`** LAB (`5/5`, `5/5`, `2/2`, `3/4`, `6/7`).
-   - **Combined `N=8 print` @ 25–27% ECC**: **`46/50 (92.0%)`** across all 5 devices!
-   - **Palette portability discovery**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs (`SM-A105F` + `SM-A556E`). The softer **`print` palette + CIELAB** generalised cleanly across every brand and Android version.
-   - **Blind decoder evolution (Xiaomi #1, same 30 raw 8 KiB shots)**: `v0.9.0` (`2/20 = 10%` on `N=8`) → `v0.9.1` (`18/20 = 90%`) → **`v0.9.2` (`20/20 = 100%` in both LAB and RGB)**. Xiaomi #2 achieved **`SER = 0.0000`** on all 20 `print` photos (`N=6, 7, 8`).
-   - **Grayscale (`N=4, 6`) failed on real screen** (`2/16` and `0/16`) due to display gamma compression and optical bleed.
-2. **Incompressible ~8 KiB (8,192 B) raw payload** [`Theoretical` / `Digitally tested` / `Simulated`]:
-   - **Impossible** with `N ≤ 4` states even at **0% ECC** (`N=4` ceiling is `7,532 B`).
-   - **Not reliable** with `N = 5` without cutting ECC below 6.2%.
-   - **Achievable** starting at **`N = 6` @ 15% ECC** (`8,264 B` usable, `99.13%` occupied), though real smartphone variance across phones shows **`N = 8` @ 25–27% ECC** is strongly preferable to `N = 6 @ 15%`.
-3. **Compressible ~8 KiB payload** (JSON, source code, prose, PDF) [`Digitally tested`]:
-   - Explicitly **separate** from raw capacity: `brotli` compresses `sample_json.json` (`8,192 B → 476 B`, `5.8%`). Even **binary `N=2 @ 15% ECC`** (`3,203 B` capacity) carries it at `14.9%` occupancy and passes every simulated degradation.
-4. **Printed paper (`Physically tested`)**: **UNPROVEN**.
-   - Real ink/toner CMYK gamut clipping, dot gain, matte/glossy glare, and non-Xiaomi/iOS cameras have not been tested yet.
+A single fixed `177 × 177` QR-sized symbol can reliably carry **8 KiB (8,192 B) of incompressible binary payload** from a single laptop-screen photograph on modern and budget Android smartphones using **`color`, `N=8`, `print` palette, 25–27% RS ECC**, classified in **CIELAB** with blind **Sobel edge-energy local lattice snapping (`v0.9.2`)**.
 
-## Evidence Summary by Modality
+| Headline Result | Evidence Tier | Measured Value |
+|---|---|---|
+| Raw 8 KiB alphabet minimum | `Theoretical` | **`N ≥ 6`** required (`N=4` caps at `7,532 B` at 0% ECC; `N=8 @ 25%` holds `8,465 B`, `@ 27%` holds `8,240 B`) |
+| Single-symbol JAB Code 2.0.0 ceiling | `Digitally tested` | `145 × 145` caps at **`4,772 B`** (`ECC=1`) / **`4,245 B`** (`ECC=3`); 8 KiB requires 2 docked symbols |
+| JAB Code 2.0.0 vs. XQR `v0.9.2` (`scale=6`) | `Simulated` | XQR `N=8` (8 KiB): **20/20** across 6 conditions, **18/20 (90%)** `camera_severe` vs. **0/20** JAB Code 1-sym & 2-sym |
+| Finder detection (5 phones, 217 photos) | `Smartphone tested` | **`198/199 (99.5%)`** XQR vs. **`5/18 (27.8%)`** QR V40-L (`zbarimg`); `binary_n2_e15`: **`14/17 (82.4%)`** |
+| Target 8 KiB (`color_n8_print`, 25–27% ECC) | `Smartphone tested` | **`46/50 (92.0%)`**, Wilson 95% CI `[81.2%, 96.9%]` (`e25`: `25/27`, `e27`: `21/23`) |
+| Blind ablation (`v0.9.0 → v0.9.1 → v0.9.2`) | `Smartphone tested` | All 199 XQR photos: **`18/199 (9.0%) → 61/199 (30.7%) → 110/199 (55.3%)`**; target 8 KiB: **`28.0% → 46.0% → 92.0%`** |
+| Cross-brand palette (`maxsep` vs. `print`) | `Smartphone tested` | `maxsep`: **`23/23 (100%)`** on Xiaomi + realme, **`1/22 (4.5%)`** on Samsung ISPs |
+| Grayscale on LCD screen (`N=4, 6`) | `Smartphone tested` | `gray_n4_e15`: **`2/16 (12.5%)`**; `gray_n6_e15_8k`: **`0/16 (0.0%)`** (display gamma compression) |
+| Compressible 8 KiB (`sample_json.json`) | `Digitally tested` | `brotli` compresses to **`476 B (5.8%)`**, fitting binary `N=2 @ 15% ECC` |
 
-> **Single-seed vs. Multi-seed note**: In the initial 1-seed stress test (`stress_8kb.csv`), `gray_n6 @15%`, `color_n6 print @15%`, and `color_n8 print @25%` each passed 6/6. Follow-up multi-seed testing (`n = 20` seeds/condition, [`MULTISEED_REPORT.md`](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md)) exposed substantial variance under `camera_severe`:
-> - **`color N=6 (print) @ 15% ECC`**: **20/20 (100.0%, Wilson 95% CI [83.9%, 100.0%])** on all 7 conditions including `camera_severe`, `bayer_jpeg_q75`, `cmyk_cam_mild`, and `motion_blur_5`.
-> - **`color N=8 (maxsep) @ 25% ECC`**: **19/20 (95.0%, CI [76.4%, 99.1%])** on `camera_severe`, **20/20** on all other 6 conditions.
-> - **`color N=8 (print) @ 25% ECC`**: **14/20 (70.0%, CI [48.1%, 85.5%])** on `camera_severe`, **20/20** on all other 6 conditions.
-> - **`grayscale N=6 @ 15% ECC`**: **11/20 (55.0%, CI [34.2%, 74.2%])** on `camera_severe`, **20/20** on all other 6 conditions.
-> - **Sharp `scale` cliff (`camera_moderate`, 6,000 B, `n = 10`/cell)**: `scale = 3 px` failed **0/10** for all configs; `scale = 4 px` succeeded only for `color N=6 (print)` (`5/10` @15%, `10/10` @25%); **`scale ≥ 6 px`** achieved **10/10** for every tested config.
+## Modality Comparison
 
-| Modality | Raw @15% ECC | Fits 8 KiB raw? | Min clean scale | Multi-seed `camera_severe` (`n=20`) | Honest verdict |
+| Modality | Usable @15% ECC | Fits 8 KiB raw? | Min clean scale | Multi-seed `camera_severe` (`n=20`, `v0.9.0`) | Real screen verdict (`v0.9.2`) |
 |---|---:|:---:|---:|---:|---|
-| QR V40-L baseline | 2,953 B | No | — | N/A | Industry baseline; proven on real phones |
-| XQR `binary` (`N=2`) | 3,203 B | No (compressible only) | ≤ 4 px | — (`json` + brotli 6/6 @ 1-seed) | Strongest physical prospect, +8.5% over QR V40-L |
-| XQR `grayscale` (`N=4`) | 6,402 B | No (compressible only) | ≤ 4 px | **20/20** (6,000 B ref) | Robust in sim, below raw 8 KiB |
-| XQR `grayscale` (`N=6`) | 8,264 B | **Yes** | ≤ 4 px | 11/20 (55.0%) | Fragile at severe deg; 20/20 on mild/mod/Bayer/CMYK/blur |
-| XQR `color` (`N=6`, `print`) | 8,264 B | **Yes** | ≤ 4 px | **20/20 (100.0%)** | **Strongest all-around simulated 8 KiB config** |
-| XQR `color` (`N=8`, `print`, 25% ECC) | 8,465 B | **Yes** | ≤ 4 px | 14/20 (70.0%) | Solid mild/mod; narrower CIELAB spacing hurts severe |
-| XQR `color` (`N=8`, `maxsep`, 25% ECC) | 8,465 B | **Yes** | ≤ 4 px | **19/20 (95.0%)** | Best severe-deg `N=8`; print gamut untested physically |
-| XQR `shape` (`N=4`) | 6,402 B | No | 8–12 px | N/A | Too fragile under blur; needs huge px/module |
-| XQR `hybrid` (`N=8`, shape×2-tone) | 9,594 B | **Yes** | 12 px | 4/6 (1-seed; failed mod/sev) | High capacity, poor robustness vs colour |
+| QR V40-L baseline | 2,953 B | No | — | N/A | `5/18 (27.8%)` via `zbarimg` |
+| XQR `binary` (`N=2`) | 3,203 B | No (compressible only) | ≤ 4 px | — | `14/17 (82.4%)` |
+| XQR `grayscale` (`N=4`) | 6,402 B | No (compressible only) | ≤ 4 px | `20/20` (6,000 B ref) | `2/16 (12.5%)` — display gamma squeeze |
+| XQR `grayscale` (`N=6`) | 8,264 B | Yes | ≤ 4 px | `11/20 (55.0%)` | `0/16 (0.0%)` — fails on LCD screens |
+| XQR `color` (`N=6`, `print`) | 8,264 B | Yes | ≤ 4 px | `20/20 (100.0%)` | `10/27 (37.0%)` — ECC too thin |
+| XQR `color` (`N=8`, `print`, 25–27%) | 8,465 / 8,240 B | Yes | ≤ 4 px | `14/20` (`v0.9.0`), `18/20` (`v0.9.2`) | **`46/50 (92.0%)` — recommended** |
+| XQR `color` (`N=8`, `maxsep`, 25–27%) | 8,465 / 8,240 B | Yes | ≤ 4 px | `19/20` (`v0.9.0`), `18/20` (`v0.9.2`) | `29/50 (58.0%)` — fails on Samsung ISPs |
+| XQR `shape` (`N=4`) | 6,402 B | No | 10–12 px | N/A | Not tested on phone (needs ~2,000 px) |
+| XQR `hybrid` (`N=8`, shape × 2-tone) | 9,594 B | Yes | 12 px | `4/6` (1-seed) | Not tested on phone (fragile to blur) |
 
-## Best Recommended Configuration for Physical Follow-Up
+## Key Engineering Lessons
 
-1. **Primary raw 8 KiB candidates**: `color`, `N=6` (`print`, `ECC 15%`, `8,264 B` capacity — **20/20** across all 7 multi-seed conditions) and `color`, `N=8` (`ECC 25%`, `8,465 B` capacity — test **both** `print` and `maxsep` palettes across laser/inkjet prints and OLED/LCD screens).
-2. **Backup monochrome candidate**: `grayscale`, `N=6`, `ECC 15%` (`8,264 B` capacity) — avoids chroma subsampling and colour-gamut issues, though sensitive to tonal compression on paper.
-3. **High-reliability fallback (compressible data)**: `binary` `N=2` or `grayscale` `N=4` with `brotli`/`zstd` auto-compression.
+1. **Simulation over-optimism on `N=6 @ 15%`**: Multi-seed simulation ranked `color_n6_print_e15_8k` highest (`20/20`), yet real smartphone variance dropped it to `10/27 (37.0%)`. Extra RS parity headroom (`N=8 @ 25–27%`) beat minimal-state efficiency across all five devices.
+2. **ISP clipping breaks `maxsep` on Samsung**: Although `maxsep` has higher theoretical CIELAB separation (`74.27` vs. `47.91`), Samsung's tone mapping clipped saturated blues/greens/cyans (`1/22 = 4.5%` vs. `23/23 = 100%` on Xiaomi + realme). `print` + CIELAB remained portable across every brand.
+3. **Blind geometric recovery generalizes zero-shot**: Adding `v0.9.2` Sobel edge-energy lattice snapping (tuned only on Xiaomi #1) raised target 8 KiB `color_n8_print` recovery on unseen Samsung devices from **`0/22` (`v0.9.0`/`v0.9.1`) to `19/22 (86.4%)`**.
+4. **Compression vs. raw capacity**: Compression lets even `binary N=2` carry 8 KiB of structured text/JSON/code (`brotli` ratios `0.007–0.248`). Pre-compressed/random data (`ZIP`, `JPEG`, `PNG`, random bytes) still requires `N ≥ 6`.
 
-## Open Risks & What Was NOT Proven
+## Open Risks & Untested Scope
 
-- **Printed paper (`Physically tested`)**: zero ink/paper tests performed — only laptop LCD screen captures (`Smartphone tested`, `capture_medium = screen`).
-- **Device diversity**: both tested smartphones are Xiaomi Android 15 devices; iOS and other Android camera ISPs remain untested.
-- **Simulated vs. real gap**: simulation ranked `color N=6 @ 15%` highest (`20/20`), whereas real smartphone screen captures proved `15–20%` ECC too thin on Phone #1 (`0/5` vs `5/5` on Phone #2), making `color N=8 @ 25–27% ECC` the clear empirical winner (`10/10` pooled).
-- `print` vs `maxsep` palette trade-off is unresolved for printed CMYK ink (on LCD screen captures, `print` had lower mean SER while both hit `10/10` at `N=8 @ 27%` in RGB).
-- Header `uint16` length fields cap payloads at `65,535 B`.
-- No rotation-invariant alignment search for severe 90°/180°/270° camera skew (current finder ordering handles upright/tilted orientation).
+- **Printed paper (`Physically tested`)**: zero ink/paper tests performed (CMYK gamut compression, dot gain, glare, curl).
+- **Device & display coverage**: five Android phones (Xiaomi, realme, Samsung) photographing a single laptop LCD indoors; iOS cameras, OLED PWM-dimmed displays, outdoor glare, and oblique angles >30° remain untested.
+- **JAB Code real-device baseline**: official JAB Code 2.0.0 was evaluated under `Digitally tested` and `Simulated` conditions only.
+- **Header & latency limits**: `uint16` length fields cap payloads at `65,535 B`; decoding runs off-device in Python (~0.5–1.0 s/image).
 
-## Supporting Artifacts
+## Related Documents
 
-- Real smartphone report & charts: [SMARTPHONE_REPORT.md](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [smartphone_two_device_8k.png](../benchmarks/graphs/smartphone_two_device_8k.png), [smartphone_v090_vs_v091.png](../benchmarks/graphs/smartphone_v090_vs_v091.png)
-- Simulation results: [benchmarks/results/raw/simulation/summary.json](../benchmarks/results/raw/simulation/summary.json), [MULTISEED_REPORT.md](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md), [REPORT.md](../benchmarks/results/raw/simulation/REPORT.md)
-- Charts: [capacity_vs_states.png](../benchmarks/graphs/capacity_vs_states.png), [xqr_vs_qr_capacity.png](../benchmarks/graphs/xqr_vs_qr_capacity.png), [stress_8kb_comparison.png](../benchmarks/graphs/stress_8kb_comparison.png)
-- Detailed reports: [CAPACITY_ANALYSIS.md](CAPACITY_ANALYSIS.md), [GRAYSCALE_RESEARCH.md](GRAYSCALE_RESEARCH.md), [COLOR_RESEARCH.md](COLOR_RESEARCH.md), [SHAPE_RESEARCH.md](SHAPE_RESEARCH.md), [CAMERA_COMPATIBILITY.md](CAMERA_COMPATIBILITY.md), [TRADITIONAL_QR.md](TRADITIONAL_QR.md)
+- Paper & data: [`xqr_paper.pdf`](../xqr_paper.pdf) · [`benchmarks/results/README.md`](../benchmarks/results/README.md) · [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md) · [`MULTISEED_REPORT.md`](../benchmarks/results/raw/simulation/MULTISEED_REPORT.md)
+- Domain reports: [`CAPACITY_ANALYSIS.md`](CAPACITY_ANALYSIS.md) · [`GRAYSCALE_RESEARCH.md`](GRAYSCALE_RESEARCH.md) · [`COLOR_RESEARCH.md`](COLOR_RESEARCH.md) · [`SHAPE_RESEARCH.md`](SHAPE_RESEARCH.md) · [`CAMERA_COMPATIBILITY.md`](CAMERA_COMPATIBILITY.md) · [`TRADITIONAL_QR.md`](TRADITIONAL_QR.md) · [`REFERENCES.md`](REFERENCES.md)

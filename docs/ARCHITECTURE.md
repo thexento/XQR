@@ -26,10 +26,10 @@ src/xqr/
 │   └── surface.py            # Robust quadratic RGB white/black illumination surfaces
 ├── decoder/
 │   ├── detect.py             # Finder-contour detection + alignment-pattern homography refinement
-│   ├── rectify.py            # Perspective warp & cell sampling + quiet-zone ring
+│   ├── rectify.py            # Perspective warp, 9-pt polywarp & blind Sobel edge-snap lattice sampling
 │   ├── header.py             # Multi-threshold 4-row header extraction
 │   ├── classify.py           # LAB/RGB/gray nearest-centroid & margin confidence
-│   └── pipeline.py           # decode_image() -> DecodeResult
+│   └── pipeline.py           # decode_image() + unsupervised core-margin colour EM -> DecodeResult
 └── simulation/
     └── degrade.py            # Seeded camera degradation transforms (always 'Simulated')
 ```
@@ -81,9 +81,11 @@ DECODING
      │
      ▼
   calibration & classification
-     ├── binary/grayscale/color: fit quadratic white/black surfaces from
-     │   known function + header + quiet-zone modules -> normalise ->
-     │   median centroids from calibration strip -> nearest centroid (LAB/RGB/gray)
+     ├── binary/grayscale/color: blind Sobel edge-energy local lattice snapping
+     │   (anchored to 9-pt alignment prior; falls back to polywarp) ->
+     │   tight 3x3 centre sample -> quadratic white/black surface normalisation ->
+     │   calibration-strip median centroids -> nearest centroid (LAB/RGB/gray) ->
+     │   (colour N>=3) 3-iteration unsupervised core-margin median EM
      ├── shape: vectorized 18-D translation-invariant geometric features ->
      │   median centroids scaled by within-state std
      └── hybrid: decoupled shape centroids (pooled across tones) +

@@ -1,11 +1,10 @@
 # Camera Compatibility Analysis
 
-> **UPDATE (2026-12-20) — HONESTY DISCLOSURE**
-> Software simulations below are strictly **`Simulated`**. In addition, real **`Smartphone tested` (`capture_medium = screen`)** captures have now been collected via USB+ADB (`scripts/run_smartphone_bench.py`) on two Xiaomi Android 15 devices photographing a laptop LCD screen. **NO `Physically tested` (printed paper) results exist yet.** See [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md) and Section 5 below.
+> **Evidence tiers**: Software simulations are strictly **`Simulated`**. Real **`Smartphone tested` (`capture_medium=screen`)** captures span **5 Android devices across 3 brands (Android 11–17, 217 real photos)**. **No `Physically tested` (printed paper), iOS, or real-smartphone JAB Code results exist.**
 
 ## 1. Simulated Camera Pipeline Model [`Simulated`]
 
-Our composite presets apply operations in capture order:
+Composite presets in [`src/xqr/simulation/degrade.py`](../src/xqr/simulation/degrade.py) apply transformations in capture order:
 
 | Preset | Perspective | Illum. gradient | Colour cast | Desaturation | Blur `σ` (px) | Noise `σ` | JPEG 4:2:0 Q |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -14,62 +13,50 @@ Our composite presets apply operations in capture order:
 | `moderate` | 0.35 | 0.28 | 0.45 | 0.20 | 0.75 | 6.0 | 72 |
 | `severe` | 0.50 | 0.40 | 0.65 | 0.35 | 1.10 | 10.0 | 55 |
 
-### What this simulator does NOT model
-Real smartphone optical and ISP pipelines introduce phenomena absent from our synthetic tests:
-- Lens distortion (barrel/pincushion), field curvature, chromatic aberration.
-- Bayer CFA demosaicing & sharpening halos (affects sharp colour edges and tiny glyphs).
-- Auto-exposure, local HDR tone mapping, flash glare, mixed-illuminant white balance.
-- Printer CMYK gamut clipping, ink bleed / dot gain, toner banding, paper texture/curl.
-- Motion blur from hand tremor, rolling shutter skew, autofocus hunting.
+Additional single-axis transforms used in multi-seed and JAB Code benchmarks: RGGB Bayer CFA demosaicing (`apply_bayer_demosaic`), approximate CMYK gamut attenuation (`apply_cmyk_gamut`), and directional motion blur (`apply_motion_blur`, lengths 3 and 5 px).
 
-## 2. Traditional QR Version 40 Baseline (`zbarimg`) [`Digitally tested` / `Simulated`]
+**Not modelled by software simulation:** radial lens barrel/pincushion distortion, field curvature, chromatic aberration, vendor ISP tone curves/sharpening halos, auto-exposure/HDR, display PWM flicker, real ink dot gain/paper texture, and rolling shutter skew.
 
-Using `segno` (`boost_error=False`) at `scale=6` (1,110×1,110 px) decoded by `zbarimg 0.23.93` ([qr_baseline.csv](../benchmarks/results/raw/simulation/qr_baseline.csv)):
+## 2. Standard Baselines [`Digitally tested` / `Simulated`]
 
-| Condition | Label | V40-L (2,953 B) | V40-M (2,331 B) | V40-Q (1,663 B) | V40-H (1,273 B) |
-|---|---|---:|---:|---:|---:|
-| `clean` | `Digitally tested` | PASS | PASS | PASS | PASS |
-| `jpeg_q75` | `Simulated` | PASS | PASS | PASS | PASS |
-| `blur_0.7` | `Simulated` | PASS | PASS | PASS | PASS |
-| `noise_8` | `Simulated` | PASS | PASS | PASS | PASS |
-| `camera_mild` (seed 66) | `Simulated` | FAIL | FAIL | FAIL | FAIL |
-| `camera_moderate` (seed 77) | `Simulated` | FAIL | FAIL | FAIL | FAIL |
-| `camera_severe` (seed 88) | `Simulated` | PASS | PASS | PASS | PASS |
+### 2.1 Traditional QR Version 40 (`segno` + `zbarimg 0.23.93`)
 
-Note: `zbarimg` failed `camera_mild` and `camera_moderate` across all 4 EC levels while passing `camera_severe` — consistent with perspective-warp geometry sensitivity in `zbarimg`'s finder locator for specific corner jitters rather than EC capacity exhaustion (note XQR's 6-point alignment-pattern homography refinement recovered all three seeds on `color N=8 @25%` and `grayscale N=6 @15%`).
+At `scale=6` (`1,110 × 1,110` px, [`qr_baseline.csv`](../benchmarks/results/raw/simulation/qr_baseline.csv)), all four EC levels (L/M/Q/H) passed `clean`, `jpeg_q75`, `blur_0.7`, `noise_8`, and `camera_severe` (seed 88), but failed `camera_mild` (seed 66) and `camera_moderate` (seed 77) — `16/24 (66.7%)` simulated — pointing to perspective-jitter sensitivity in `zbarimg`'s finder locator rather than EC exhaustion.
 
-## 3. Resolution & Physical Print Requirements [`Theoretical`]
+### 2.2 JAB Code 2.0.0 (`ISO/IEC 23634`, Fraunhofer SIT Reference)
 
-A 177 × 177 symbol plus 4-module quiet zone spans **185 modules** per side:
+Tested across **987 `Simulated` trials** (`scale=6`, `n=20` seeds/condition, [`jabcode_vs_xqr_summary.json`](../benchmarks/results/raw/simulation/jabcode_vs_xqr_summary.json)):
 
-| Modality | Est. minimum px/module | Symbol pixels across | Typical print width @ 0.4 mm/module | Typical print width @ 0.6 mm/module |
+- **1-symbol (`145 × 145`, 4,000 B)**: `20/20` on `camera_mild` and `bayer_jpeg_q75`, `19/20` on `cmyk_cam_mild`, `11–13/20` on `camera_moderate`, and **`0/20`** on `camera_severe`.
+- **2-symbol docked (`290 × 145`, 8,192 B)**: `4–6/20 (20–30%)` on `camera_mild`, `1–2/20` on `camera_moderate`, **`0/20`** on `camera_severe` — docked secondary symbols lack outer corner finders.
+- **XQR `v0.9.2` `N=8` (8,192 B)**: **`20/20`** across six conditions and **`18/20 (90%)`** on `camera_severe`.
+
+## 3. Resolution & Print Sizing [`Theoretical`]
+
+A `177 × 177` grid plus 4-module quiet zone spans **185 modules** per side:
+
+| Modality | Est. min px/module | Symbol width (px) | Width @ 0.4 mm/mod | Width @ 0.6 mm/mod |
 |---|---:|---:|---:|---:|
-| Binary (`N=2`) | 2–3 px (Nyquist) | ~370–555 px | ~7.4 cm | ~11.1 cm |
+| Binary (`N=2`) | 2–3 px | ~370–555 px | ~7.4 cm | ~11.1 cm |
 | Grayscale / Colour (`N=4..8`) | 4–6 px (simulated) | ~740–1,110 px | ~7.4 cm | ~11.1 cm |
-| Shape / Hybrid (`N=3..8`) | 10–12 px (measured digital) | ~1,850–2,220 px | ~7.4 cm | ~11.1 cm |
+| Shape / Hybrid (`N=3..8`) | 10–12 px (digital) | ~1,850–2,220 px | ~7.4 cm | ~11.1 cm |
 
-A 12 MP smartphone camera (4000 × 3000 px) framing a symbol to fill 60% of the short axis captures `~1,800 px` across the symbol — giving **~9.7 px/module** under ideal framing, which is comfortable for binary/grayscale/colour in theory, but marginal for shapes/hybrid once defocus, Bayer demosaicing, and motion blur are included.
+A 12 MP phone (`4000 × 3000` px) filling 60% of the short axis yields `~9.7 px/module`, sufficient for binary/colour but tight for shapes/hybrid once defocus, Bayer CFA, and hand tremor enter.
 
-## 4. Protocol Needed for Printed-Paper Validation (Future Work)
+## 4. Real Smartphone Screen-Capture Findings [`Smartphone tested`, `screen`]
 
-Before claiming printed-paper compatibility, test on physical media:
-1. Print XQR `color N=6/8` (`print` and `maxsep`), `grayscale N=4/6`, and `QR V40` side-by-side at 5 cm, 7.5 cm, and 10 cm on matte paper (laser + inkjet).
-2. Capture with ≥ 3 real smartphones (iOS/Android, budget + flagship) across daylight, warm indoor LED, fluorescent, oblique angles (0°/15°/30°), and handheld distances.
-3. Measure decode rate, symbol error rate, calibration drift, and header recovery, then label those results `Physically tested`.
+Full dataset: [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md) · [`ablation_5devices_summary.json`](../benchmarks/results/raw/smartphone/ablation_5devices_summary.json).
 
-## 5. Real Smartphone Screen-Capture Findings [`Smartphone tested`, `capture_medium = screen`]
+- **Cohort (217 photos, 199 XQR + 18 QR V40-L)**: Xiaomi `2404ARN45A` (A15), Xiaomi `23053RN02A` (A15), realme `RMX3990` (A16), Samsung `SM-A105F` (A11), Samsung `SM-A556E` (A17).
+- **Finder detection**: **`198/199 (99.5%)`** XQR (single miss on `RMX3990`) vs. **`5/18 (27.8%)`** QR V40-L (`zbarimg`).
+- **Unmodelled optics encountered in reality**: ~0.3–0.7 module radial barrel distortion, LCD/Bayer neighbour bleed, and 12–18 `ΔE` calibration-strip drift.
+- **5-device blind decoder ablation (`v0.9.0 → v0.9.1 → v0.9.2`, CIELAB)**:
+  - All 199 XQR photos: **`18/199 (9.0%) → 61/199 (30.7%) → 110/199 (55.3%)`**.
+  - Target 8 KiB (`color_n8_print`, 25–27% ECC): **`14/50 (28.0%) → 23/50 (46.0%) → 46/50 (92.0%)`** (unseen Samsung devices: **`0/22 → 0/22 → 19/22 = 86.4%`**).
+- **Color-space portability**: on Samsung `SM-A105F`, `print N=8` recovered `7/8` in CIELAB (`SER = 0.019–0.028`) vs. **`0/8`** in normalized RGB (`SER = 0.196–0.200`), making CIELAB the safer cross-brand default despite RGB edging ahead on Xiaomi sensors.
 
-Full data: [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md), [`smartphone_two_device_8k.png`](../benchmarks/graphs/smartphone_two_device_8k.png).
+## 5. Protocol Needed for Printed-Paper Validation (Future Work)
 
-- **Devices**: Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`, `1/50 s`) and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`, `1/50 s`), both Android 15 (SDK 35).
-- **Discovery of unmodelled real-world distortions (`v0.9.0 → v0.9.1`)**:
-  - Real phone photos revealed ~0.3-module **barrel distortion**, **LCD/Bayer neighbour bleed** (causing 10–20× higher errors in the centre than near finders), and **12–18 ΔE calibration-strip drift** relative to data modules.
-  - Implementing a blind **9-point quadratic residual warp + tight 3×3 centre sampling + 3-iteration core-margin colour EM** (`v0.9.1`) raised Phone #1 `N=8` raw 8 KiB recovery from `2/20 (10%)` to `18/20 (90%)` in both LAB and RGB (`print e25/e27` and `maxsep e27` all `5/5` in RGB).
-- **Pooled raw 8,192 B results (`v0.9.1`, `n = 10`/config across 2 phones)**:
-  - `color_n8_maxsep_e27_8k`: **10/10 (100%)** LAB & RGB (SER `0.0184` / `0.0151`)
-  - `color_n8_print_e27_8k`: **10/10 (100%)** RGB, `9/10` LAB (SER `0.0105` / `0.0143`)
-  - `color_n8_print_e25_8k`: **10/10 (100%)** RGB, `9/10` LAB (SER `0.0110` / `0.0152`)
-  - `color_n8_maxsep_e25_8k`: **10/10 (100%)** LAB, `8/10` RGB
-  - `color_n6_print_e15_8k` / `color_n7_print_e20_8k`: `5/10` (`5/5` on Phone #2, `0/5` on Phone #1)
-- **QR V40-L baseline (Phone #1 quick run)**: `zbarimg` recovered `1/3 (33.3%)` while XQR `binary N=2 @ 15%` (`3,203 B`) recovered `3/3 (100%)` and `color N=8 @ 25%` (`8,192 B`, `v0.9.1`) recovered `3/3 (100%)`.
-- **Total XQR finder + header detection rate**: `77/77 (100.0%)` across all real captures.
+1. Print XQR `color N=6/8` (`print` and `maxsep`), `grayscale N=4/6`, and QR V40 side-by-side at 5, 7.5, and 10 cm on matte paper (laser + inkjet).
+2. Capture with ≥ 3 smartphones (including iOS) across daylight, warm indoor LED, fluorescent, oblique angles (0°/15°/30°), and handheld distances.
+3. Evaluate decode rate, SER, calibration drift, and header recovery; publish strictly as `Physically tested`.

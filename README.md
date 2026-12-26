@@ -19,7 +19,7 @@ Traditional QR Code Version 40 (`177 × 177` modules) holds at most **2,953 B** 
 
 | Finding | Evidence Tier | Result |
 |---|---|---|
-| Minimum states for 8 KiB raw payload | `Theoretical` | **N ≥ 6** required (`N=8 @ 25% ECC`: **8,465 B**; `@ 27%`: **8,239 B**) |
+| Minimum states for 8 KiB raw payload | `Theoretical` | **N ≥ 6** required (`N=8 @ 25% ECC`: **8,465 B**; `@ 27%`: **8,240 B**) |
 | Single-symbol JAB Code 2.0.0 ceiling | `Digitally tested` | `145 × 145` caps at **4,772 B** (`ECC=1`) / **4,245 B** (`ECC=3`); 8 KiB needs 2 docked symbols |
 | JAB Code 2.0.0 vs. XQR `v0.9.2` (`scale=6`) | `Simulated` | XQR `N=8` (8 KiB): **20/20** across 6 conditions, **18/20 (90%)** `camera_severe` vs. **0/20** JAB Code 1-sym & 2-sym |
 | Finder detection (5 Android phones, 217 photos) | `Smartphone tested` | XQR: **198/199 (99.5%)** vs. QR V40-L (`zbarimg`): **5/18 (27.8%)** (`binary_n2_e15`: **14/17 = 82.4%**) |

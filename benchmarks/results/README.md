@@ -19,7 +19,7 @@ and the combined machine-readable bundle lives in [`all_results.json`](all_resul
 | Case | `2404ARN45A` | `23053RN02A` | `RMX3990` | `SM-A105F` | `SM-A556E` | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | SER (LAB / RGB) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `qr_v40_l` | 1/3 | — | 0/3 | 1/4 | 3/8 | **5/18 (27.8%)** `[12.5%, 50.9%]` | — | `—` |
-| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.3%)** `[59.0%, 93.8%]` | — | `0.0152` |
+| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.4%)** `[59.0%, 93.8%]` | — | `0.0152` |
 | `gray_n4_e15` | 1/3 | — | 1/2 | 0/4 | 0/7 | **2/16 (12.5%)** `[3.5%, 36.0%]` | — | `0.0865` |
 | `gray_n6_e15_8k` | 0/3 | — | 0/2 | 0/4 | 0/7 | **0/16 (0.0%)** `[0.0%, 19.4%]` | — | `0.2037` |
 | `color_n6_print_e15_8k` | 3/8 | 5/5 | 0/3 | 0/4 | 2/7 | **10/27 (37.0%)** `[21.5%, 55.8%]` | 13/27 (48.1%) `[30.7%, 66.0%]` | `0.0186` / `0.0190` |
@@ -31,9 +31,11 @@ and the combined machine-readable bundle lives in [`all_results.json`](all_resul
 
 - **Cross-brand winner (`8,192 B` raw)**: **`color_n8_print_e25_8k`** (`25/27 = 92.6%` LAB) and **`color_n8_print_e27_8k`** (`21/23 = 91.3%` LAB) — **`46/50 (92.0%)` combined across all 5 phones!**
 - **Palette portability insight**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs (`SM-A105F` + `SM-A556E`). The softer **`print` palette + CIELAB** generalised cleanly across all 3 brands.
-- **Blind decoder evolution on Xiaomi #1 (same 30 raw 8 KiB photos)**: `v0.9.0` (`2/20 = 10%` on `N=8`) → `v0.9.1` (`18/20 = 90%`) → **`v0.9.2` (`20/20 = 100%` in both LAB and RGB!)**.
+- **Full 5-device blind decoder ablation (`v0.9.0 → v0.9.1 → v0.9.2`, all 199 real XQR photos, [`ablation_5devices_summary.json`](raw/smartphone/ablation_5devices_summary.json))**:
+  - All XQR captures (CIELAB): **`18/199 (9.0%) → 61/199 (30.7%) → 110/199 (55.3%)`**.
+  - Target 8 KiB (`color_n8_print` @ 25–27% ECC): **`14/50 (28.0%) → 23/50 (46.0%) → 46/50 (92.0%)`** (unseen Samsung devices: **`0/22 → 0/22 → 19/22 = 86.4%`**).
 - Detailed per-device reports: [`raw/smartphone/SMARTPHONE_REPORT.md`](raw/smartphone/SMARTPHONE_REPORT.md).
-- Charts: [`smartphone_five_device_8k.png`](../graphs/smartphone_five_device_8k.png) · [`smartphone_decoder_evolution.png`](../graphs/smartphone_decoder_evolution.png).
+- Charts: [`smartphone_five_device_8k.png`](../graphs/smartphone_five_device_8k.png) · [`ablation_5devices.png`](../graphs/ablation_5devices.png) · [`smartphone_decoder_evolution.png`](../graphs/smartphone_decoder_evolution.png).
 
 ### Pending / Unverified Devices (NOT Included in Metrics)
 
@@ -64,7 +66,21 @@ Charts: [`capacity_vs_states.png`](../graphs/capacity_vs_states.png) · [`xqr_vs
 
 ---
 
-## 3. Multi-Seed Simulation Summary (`n = 20` seeds/condition, Wilson 95% CI) [`Simulated`]
+## 3. Multi-Seed Simulation & JAB Code 2.0.0 Baseline [`Simulated`]
+
+### 3.1 JAB Code 2.0.0 vs. XQR `v0.9.2` (`ISO/IEC 23634`, 987 Trials, `scale=6`, `n=20`/cell)
+
+Single-symbol JAB Code (`145 × 145`) caps at **`4,772 B`** (`ECC=1`) / **`4,245 B`** (`ECC=3`) and cannot store 8 KiB in one symbol ([`jabcode_capacity.csv`](raw/simulation/jabcode_capacity.csv)). Full trial data: [`jabcode_vs_xqr_summary.json`](raw/simulation/jabcode_vs_xqr_summary.json) · chart: [`jabcode_vs_xqr.png`](../graphs/jabcode_vs_xqr.png).
+
+| Config | `clean` | `camera_mild` | `camera_mod` | `camera_severe` | `bayer+JPEG75` | `cmyk+cam_m` | `motion_3` | `motion_5` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| JAB 1-sym `E1` (4 KB, 37% LDPC) | 1/1 | 20/20 | 11/20 (55%) | 0/20 (0%) | 20/20 | 19/20 | 15/20 | 13/20 |
+| JAB 1-sym `E3` (4 KB, 45% LDPC) | 1/1 | 20/20 | 13/20 (65%) | 0/20 (0%) | 20/20 | 19/20 | 20/20 | 12/20 |
+| JAB 2-sym `E1` (8 KiB, 37% LDPC) | 1/1 | 6/20 (30%) | 2/20 (10%) | 0/20 (0%) | 9/20 | 6/20 | 16/20 | 12/20 |
+| JAB 2-sym `E3` (8 KiB, 45% LDPC) | 1/1 | 4/20 (20%) | 1/20 (5%) | 0/20 (0%) | 9/20 | 7/20 | 17/20 | 8/20 |
+| **XQR `N=8 print E25/E27` (8 KiB)** | 1/1 | **20/20** | **20/20** | **18/20 (90%)** | **20/20** | **20/20** | **20/20** | **20/20** |
+
+### 3.2 Multi-Seed XQR `v0.9.0` Summary (`n = 20` seeds/condition, Wilson 95% CI)
 
 | Config | Payload | `camera_mild` | `camera_moderate` | `camera_severe` | `bayer_jpeg_q75` | `cmyk_cam_mild` | `motion_blur_5` |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -98,11 +114,11 @@ Charts: [`capacity_vs_states.png`](../graphs/capacity_vs_states.png) · [`xqr_vs
 
 ## 5. Folder Layout
 
-```
+```text
 benchmarks/results/
-├── README.md              <- This single combined report
-├── all_results.json       <- Single combined JSON of verified summaries
+├── README.md              Consolidated summary report
+├── all_results.json       Combined machine-readable JSON of verified summaries
 └── raw/
-    ├── simulation/        <- Raw CSV/JSON/MD from run_benchmarks.py & run_multiseed_benchmarks.py
-    └── smartphone/        <- Raw per-phone CSV/JSON/MD from run_smartphone_bench.py & rescore_smartphone.py
+    ├── simulation/        CSV/JSON/MD from run_benchmarks.py, run_multiseed_benchmarks.py, run_jabcode_benchmark.py
+    └── smartphone/        Per-phone CSV/JSON/MD from run_smartphone_bench.py, decode_capture_runs.py, run_5device_ablation.py
 ```

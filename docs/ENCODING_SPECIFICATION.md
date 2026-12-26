@@ -1,6 +1,6 @@
 # XQR Encoding Specification (Format Version 1)
 
-> Status: Experimental research specification (`FORMAT_VERSION = 1`, package `0.9.0`).
+> Status: Experimental research specification (`FORMAT_VERSION = 1`, release `v0.9.3`).
 
 ## 1. Grid Geometry
 

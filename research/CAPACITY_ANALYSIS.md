@@ -37,22 +37,25 @@ Rather than claiming unattainable fractional bits per symbol, XQR packs `b = flo
 - **`N = 2, 3, 4` cannot hold 8,192 B of incompressible data even with 0% ECC** (`N=4` ceiling is `7,532 B`).
 - **`N = 5` at 15% ECC yields `7,424 B`**; hitting 8,192 B would require cutting ECC to ~6.2%, which sacrifices reliability.
 - **`N = 6` at 15% ECC yields `8,264 B`** (minimum viable alphabet for incompressible 8 KiB at 15% ECC, `99.13%` full).
-- **`N = 8` at 25% ECC yields `8,465 B`** (`96.77%` full), providing substantially stronger burst/symbol error tolerance while still exceeding 8 KiB raw.
+- **`N = 8` at 25% ECC yields `8,465 B`** (`96.77%` full), and at **27% ECC yields `8,240 B`** (`99.42%` full) — both tested on real Android smartphones with **46/50 (92.0%)** recovery.
 
-## 3. Comparison Against Traditional QR Version 40 [`Theoretical`]
+## 3. Comparison Against QR Version 40 & JAB Code 2.0.0 [`Theoretical` / `Digitally tested`]
 
-| Format | Error Correction | Max byte payload | Relative to QR V40-L |
+| Format | Error Correction | Max 1-sym raw payload | Relative to QR V40-L |
 |---|---|---:|---:|
-| QR Version 40-H | ~30% | 1,273 B | 0.43× |
-| QR Version 40-Q | ~25% | 1,663 B | 0.56× |
-| QR Version 40-M | ~15% | 2,331 B | 0.79× |
-| QR Version 40-L | ~7% | 2,953 B | 1.00× |
-| XQR `N=2` (binary) | 15% | 3,203 B | 1.08× |
-| XQR `N=4` | 15% | 6,402 B | 2.17× |
-| XQR `N=6` | 15% | 8,264 B | 2.80× |
-| XQR `N=8` | 15% | 9,594 B | 3.25× |
-| XQR `N=8` | 25% | 8,465 B | 2.87× |
-| XQR `N=16` | 15% | 12,764 B | 4.32× |
+| QR Version 40-H (`177×177`) | ~30% RS | 1,273 B | 0.43× |
+| QR Version 40-Q (`177×177`) | ~25% RS | 1,663 B | 0.56× |
+| QR Version 40-M (`177×177`) | ~15% RS | 2,331 B | 0.79× |
+| QR Version 40-L (`177×177`) | ~7% RS | 2,953 B | 1.00× |
+| JAB Code 2.0.0 `ECC=3` (`145×145`) | ~45% LDPC | 4,245 B | 1.44× |
+| JAB Code 2.0.0 `ECC=1` (`145×145`) | ~37% LDPC | 4,772 B | 1.62× |
+| XQR `N=2` (binary, `177×177`) | 15% RS | 3,203 B | 1.08× |
+| XQR `N=4` (`177×177`) | 15% RS | 6,402 B | 2.17× |
+| XQR `N=6` (`177×177`) | 15% RS | 8,264 B | 2.80× |
+| XQR `N=8` (`177×177`) | 27% RS | 8,240 B | 2.79× |
+| XQR `N=8` (`177×177`) | 25% RS | 8,465 B | 2.87× |
+| XQR `N=8` (`177×177`) | 15% RS | 9,594 B | 3.25× |
+| XQR `N=16` (`177×177`) | 15% RS | 12,764 B | 4.32× |
 
 Note: QR Version 40 reserves substantially more overhead for 40 alignment patterns (vs. XQR's 6), format/version info, and byte-mode headers. XQR's binary `N=2` gain at 15% ECC (`3,203 B` vs QR V40-M `2,331 B`) comes from reduced function-pattern overhead and tighter header framing, **not** magic density.
 

@@ -1,6 +1,6 @@
 # XQR Decoding Specification (Format Version 1)
 
-> Status: Experimental research specification (`FORMAT_VERSION = 1`, package `0.9.0`).
+> Status: Experimental research specification (`FORMAT_VERSION = 1`, release `v0.9.3`).
 
 ## 1. Grid Detection & Alignment Refinement (`decoder/detect.py`)
 
@@ -17,7 +17,7 @@
 
 - Warp outer grid corners to a canonical canvas of `(177 + 2 * 4) * module_px` pixels using bilinear interpolation (`INTER_LINEAR`) and `BORDER_REPLICATE`.
 - Default `module_px = 10`; for `shape` and `hybrid` kinds, re-rectify at `shape_module_px = 12`.
-- Cell RGB values (`module_rgb`) are the mean over the central `[0.25, 0.75]` box of each cell.
+- **Blind Sobel edge-energy local lattice snapping (`v0.9.2`, `sample_with_edge_snap`)**: for non-shape modes, computes separable Sobel gradient magnitudes `|Ix|`, `|Iy|`, searches local periodic minima across an `11 × 11` tile lattice with parabolic sub-pixel refinement, unwraps integer-module phase per tile against the 9-point finder+alignment quadratic prior, bilinearly upsamples `(dx, dy)` to `177 × 177`, and samples a tight `3 × 3` centre patch (falling back to `sample_with_polywarp` when edge contrast confidence `< 0.08`).
 - Quiet-zone white samples are collected from a sparse ring at offsets `-1, -2, -3` modules outside the grid.
 
 ## 3. Header Extraction (`decoder/header.py`)
@@ -44,7 +44,8 @@ For each threshold attempt, run `decode_header_rows()`:
    - `binary` / `grayscale`: mean luminance (`1-D`).
    - `color`: CIELAB (`color_space="lab"`, default) or normalised RGB (`"rgb"`).
 5. Compute per-state **median** centroid from the 8 calibration cells per state (2 rows × 4 repeats).
-6. Nearest-centroid classification returns `(state, margin = d2 - d1, confidence = margin / state_spacing)`.
+6. **Unsupervised core-margin colour EM (`v0.9.1+`, `color` with `N ≥ 3`)**: runs 3 iterations updating each state centroid to the median of high-margin core data modules (`d2 - d1 > 8.0` in LAB or `0.08` in RGB, requiring `≥ 100` samples/state) without using any ground truth.
+7. Nearest-centroid classification returns `(state, margin = d2 - d1, confidence = margin / state_spacing)`.
 
 ### 4.2 Shape (`symbols/shapes.py`, `decoder/pipeline.py`)
 

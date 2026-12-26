@@ -5,7 +5,8 @@ Only verified real standards, papers, and documentation are listed below.
 ## Standards & Specifications
 
 1. **ISO/IEC 18004:2024** — *Information technology — Automatic identification and data capture techniques — QR Code bar code symbology specification*. Defines Version 1–40 grids (21×21 to 177×177), finder/alignment/timing geometry, error correction levels L/M/Q/H, masking, and GF(256) Reed–Solomon encoding (`0x11D`).
-2. **ITU-T T.81 / ISO/IEC 10918-1 (1992)** — *Information technology — Digital compression and coding of continuous-tone still images (JPEG)*. Defines DCT block quantization and YCbCr chroma subsampling (including 4:2:0) relevant to colour-symbol degradation.
+2. **ISO/IEC 23634:2022** — *Information technology — Automatic identification and data capture techniques — JAB Code polychrome bar code symbology specification*. Benchmarked via Fraunhofer SIT's official reference implementation (`jabcode` v2.0.0, `https://github.com/jabcode/jabcode`).
+3. **ITU-T T.81 / ISO/IEC 10918-1 (1992)** — *Information technology — Digital compression and coding of continuous-tone still images (JPEG)*. Defines DCT block quantization and YCbCr chroma subsampling (including 4:2:0) relevant to colour-symbol degradation.
 3. **ISO/IEC 11664-4:2019 (CIE S 014-4)** — *Colorimetry — Part 4: CIE 1976 L\*a\*b\* Colour Space*. Perceptually uniform colour space used for palette spacing and nearest-centroid classification.
 4. **IEC 61966-2-1:1999** — *Multimedia systems and equipment — Colour measurement and management — Part 2-1: Default RGB colour space — sRGB*. Transfer function and gamut defining the RGB coordinates used in digital rendering.
 5. **ISO/IEC 20802 / RFC 1951 (DEFLATE)** — Deutsch, P. (1996). *DEFLATE Compressed Data Format Specification version 1.3*. IETF RFC 1951. Used via Python `zlib` (`level=9`).

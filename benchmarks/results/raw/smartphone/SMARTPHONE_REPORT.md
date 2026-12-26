@@ -10,14 +10,14 @@
 > - **Samsung `SM-A556E`** (Android 17, `4080×2296`, ISO `50–250`) — 72 photos (2 × `all`)
 > **Total XQR finder detection**: **`198/199` (`99.5%`)** across 217 total real photos.
 
-Charts: [`smartphone_five_device_8k.png`](../../../graphs/smartphone_five_device_8k.png) · [`smartphone_decoder_evolution.png`](../../../graphs/smartphone_decoder_evolution.png).
+Charts: [`smartphone_five_device_8k.png`](../../../graphs/smartphone_five_device_8k.png) · [`ablation_5devices.png`](../../../graphs/ablation_5devices.png) · [`smartphone_decoder_evolution.png`](../../../graphs/smartphone_decoder_evolution.png).
 
 ## 1. Pooled Results Across All 5 Smartphones (`v0.9.2`)
 
 | Case | `2404ARN45A` (LAB) | `23053RN02A` (LAB) | `RMX3990` (LAB) | `SM-A105F` (LAB) | `SM-A556E` (LAB) | Pooled LAB (Wilson 95% CI) | Pooled RGB (Wilson 95% CI) | SER (LAB / RGB) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `qr_v40_l` | 1/3 | — | 0/3 | 1/4 | 3/8 | **5/18 (27.8%)** `[12.5%, 50.9%]` | — | `—` |
-| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.3%)** `[59.0%, 93.8%]` | — | `0.0152` |
+| `binary_n2_e15` | 3/3 | — | 1/2 | 4/4 | 6/8 | **14/17 (82.4%)** `[59.0%, 93.8%]` | — | `0.0152` |
 | `gray_n4_e15` | 1/3 | — | 1/2 | 0/4 | 0/7 | **2/16 (12.5%)** `[3.5%, 36.0%]` | — | `0.0865` |
 | `gray_n6_e15_8k` | 0/3 | — | 0/2 | 0/4 | 0/7 | **0/16 (0.0%)** `[0.0%, 19.4%]` | — | `0.2037` |
 | `color_n6_print_e15_8k` | 3/8 | 5/5 | 0/3 | 0/4 | 2/7 | **10/27 (37.0%)** `[21.5%, 55.8%]` | 13/27 (48.1%) `[30.7%, 66.0%]` | `0.0186` / `0.0190` |
@@ -44,5 +44,5 @@ Charts: [`smartphone_five_device_8k.png`](../../../graphs/smartphone_five_device
 2. **Why `print` beat `maxsep` across diverse ISPs**: `maxsep` (`(0,0,255)` / `(0,255,0)`) clipped on Samsung's ISP (`SM-A105F`: `0/4` `maxsep` vs `4/4` `print`; `SM-A556E`: `1/7` `maxsep` vs `6/7` `print`), while `print` stayed reliably separable in **CIELAB** across **all 5 devices**.
 3. **Why CIELAB beat RGB cross-brand**: On `SM-A105F` (Android 11), `print N=8` hit `7/8` in **LAB** (`SER 0.019–0.028`) vs `0/8` in RGB (`SER 0.196–0.200`), making **CIELAB the safer universal default** even though RGB had slightly lower SER on Xiaomi #2.
 4. **Zero-error 8 KiB on Xiaomi #2 (`23053RN02A`)**: `v0.9.2` reached **`SER = 0.0000`** (zero wrong modules out of 30,099!) across all 20 `print` photos (`N=6, 7, 8`).
-5. **Baseline QR V40-L (`zbarimg`)**: only **`5/18 (27.8%)`** across the 4 phones that captured it, vs XQR `binary_n2_e15` at **`14/17 (82.3%)`** and `color_n8_print_e25_8k` at **`25/27 (92.6%)`**.
+5. **Baseline QR V40-L (`zbarimg`)**: only **`5/18 (27.8%)`** across the 4 phones that captured it, vs XQR `binary_n2_e15` at **`14/17 (82.4%)`** and `color_n8_print_e25_8k` at **`25/27 (92.6%)`**.
 6. **Remaining scope gap**: laptop LCD screen captures only; **printed paper (`Physically tested`)** and **iOS** remain untested.

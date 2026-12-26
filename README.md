@@ -22,8 +22,8 @@ compatible with ordinary QR scanners. Every result is labelled as one of:
 | `Physically tested` | Printed on paper and captured with a real camera *(none performed yet)* |
 | `Smartphone tested` | Captured with real smartphone cameras — laptop screen target (`capture_medium = screen`) |
 
-> **Scope note:** Real `Smartphone tested` results (`v0.9.1`, **2 Xiaomi Android 15 devices, 80 total captures**
-> photographing a laptop LCD screen) are now included. **Printed-paper (`Physically tested`) tests and non-Xiaomi/iOS
+> **Scope note:** Real `Smartphone tested` results (`v0.9.2`, **5 smartphones across 3 brands — Xiaomi, realme, Samsung — Android 11/15/16/17, 217 real photos**
+> photographing a laptop LCD screen) are included. **Printed-paper (`Physically tested`) tests and iOS
 > camera tests have not been performed yet.** See [`benchmarks/results/README.md`](benchmarks/results/README.md).
 
 ## Quick start
@@ -76,17 +76,18 @@ data modules packed strictly with exact block coding `b = floor(log2(N^k))`:
 
 ## Feasibility Verdict
 
-**YES on real smartphone screen captures (`v0.9.1`, 2 Android 15 devices) — NOT YET PROVEN on printed paper.**
+**YES on real smartphone screen captures (`v0.9.2`, 5 smartphones, 3 brands, Android 11–17) — NOT YET PROVEN on printed paper.**
 
-- **Real smartphone screen captures (`Smartphone tested`, `capture_medium = screen`, `v0.9.1` blind decoder)**:
-  Across **60 raw incompressible 8,192 B captures** on Xiaomi `2404ARN45A` (`4000×3000`, ISO `204–310`)
-  and Xiaomi `23053RN02A` (`4080×3072`, ISO `125–198`) ([`benchmarks/results/README.md`](benchmarks/results/README.md)):
-  - **`color N=8 @ 27% ECC` (`maxsep`, `8,240 B` cap)**: **`10/10` (`100%`, Wilson 95% CI `[72.2%, 100.0%]`)** in both LAB and RGB.
-  - **`color N=8 @ 25%` & `@ 27% ECC` (`print`)**: **`10/10` (`100%`)** in RGB (`9/10` in LAB) with lower mean SER (`0.0105–0.0110` RGB).
-  - **Phone #2**: **`30/30` (`100%`)** across all 6 configs including `N=6 @ 15%` (RGB SER `0.00073–0.00292`).
-  - **Phone #1**: `18/30` (`60%`) — `v0.9.1` blind 9-point polywarp + tight sampling + core-margin EM boosted `N=8` from `2/20` (`v0.9.0`) to `18/20` (`90%`).
-  - **Finder + header detection**: `77/77` (`100%`) across all real XQR photos.
-  - **Grayscale (`N=4, 6`) failed on screen** (`0/3` each, SER `5.6%–15.8%`) due to display gamma and optical bleed.
+- **Real smartphone screen captures (`Smartphone tested`, `capture_medium = screen`, `v0.9.2` blind decoder)**:
+  Across **217 real photos** on **Xiaomi `2404ARN45A`** (A15), **Xiaomi `23053RN02A`** (A15), **realme `RMX3990`** (A16),
+  **Samsung `SM-A105F`** (A11), and **Samsung `SM-A556E`** (A17) ([`benchmarks/results/README.md`](benchmarks/results/README.md)):
+  - **`color_n8_print_e25_8k` (`8,192 B` raw)**: **`25/27 (92.6%)`** LAB (`8/8`, `5/5`, `2/3`, `4/4`, `6/7`).
+  - **`color_n8_print_e27_8k` (`8,192 B` raw)**: **`21/23 (91.3%)`** LAB (`5/5`, `5/5`, `2/2`, `3/4`, `6/7`).
+  - **Combined `N=8 print` @ 25–27% ECC**: **`46/50 (92.0%)`** across all 5 phones!
+  - **`maxsep` vs `print` cross-brand finding**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs; **`print` + CIELAB** stayed robust across every brand.
+  - **Blind decoder evolution (Xiaomi #1, same 30 raw 8 KiB shots)**: `v0.9.0` (`2/20` on `N=8`) → `v0.9.1` (`18/20`) → **`v0.9.2` (`20/20 = 100%` LAB & RGB)**.
+  - **Finder detection**: **`198/199 (99.5%)`** XQR (vs baseline `qr_v40_l` via `zbarimg`: `5/18 = 27.8%`; XQR `binary_n2_e15`: **`14/17 = 82.4%`**).
+  - **Grayscale (`N=4, 6`) failed on screen** (`2/16` and `0/16`) due to display gamma and optical bleed.
 - **Simulated benchmarks (`Simulated`, `n = 20` seeds/cell)**:
   [`MULTISEED_REPORT.md`](benchmarks/results/raw/simulation/MULTISEED_REPORT.md) — `color N=6 (print) @ 15%` hit **20/20**
   across all 7 simulated conditions (`color N=8 maxsep @ 25%`: **19/20** severe; `scale ≥ 6 px`: **10/10**

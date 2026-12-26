@@ -1,20 +1,21 @@
 # XQR Feasibility Report: Can ~8 KB Fit in a Single 177×177 Scan?
 
-> **Date**: 2026-12-20 | **Branch**: `research/xqr-feasibility` | **Decoder**: `v0.9.1`
+> **Date**: 2026-12-26 | **Branch**: `research/xqr-feasibility` | **Decoder**: `v0.9.2`
 > **Evidence labels used**: `Theoretical`, `Digitally tested`, `Simulated`, `Smartphone tested` (`capture_medium = screen`).
-> **NOT performed**: `Physically tested` (printed paper).
+> **NOT performed**: `Physically tested` (printed paper), iOS captures.
 
 ## Executive Answer
 
-**YES for real smartphone screen captures (two Android 15 devices, `v0.9.1` blind decoder) — NOT YET PROVEN for printed paper.**
+**YES for real smartphone screen captures across 5 phones / 3 brands / Android 11–17 (`v0.9.2` blind decoder) — NOT YET PROVEN for printed paper.**
 
-1. **Real smartphone screen capture (`Smartphone tested`, `capture_medium = screen`)**:
-   - Across **60 raw incompressible 8,192 B captures** on two distinct smartphones (Xiaomi `2404ARN45A` & Xiaomi `23053RN02A`, Android 15, laptop LCD target; [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)), **`v0.9.1`** achieved **100% finder detection and header decode (`77/77` total XQR photos including the quick suite)**.
-   - **`color N=8 @ 27% ECC` (`maxsep`, `8,240 B` cap)**: **`10/10` (`100.0%`, Wilson 95% CI `[72.2%, 100.0%]`)** in both LAB and RGB.
-   - **`color N=8 @ 25% ECC` and `@ 27% ECC` (`print`)**: **`10/10` (`100.0%`, CI `[72.2%, 100.0%]`)** in RGB (`9/10` in LAB).
-   - **Phone #2 (`23053RN02A`, `4080×3072`, ISO `125–198`)**: **`30/30` (`100.0%`)** across every config including `N=6 @ 15% ECC` (mean RGB SER `0.00073–0.00292`).
-   - **Phone #1 (`2404ARN45A`, `4000×3000`, ISO `204–310`)**: `18/30` (`60.0%`) — `v0.9.1` blind 9-point polywarp + tight sampling + core-margin colour EM jumped `N=8` LAB recovery from `2/20 (10%)` to `18/20 (90%)` and RGB to `18/20 (90%)` (`print e25/e27` and `maxsep e27` all `5/5`).
-   - **Grayscale (`N=4, 6`) failed on real screen** (`0/3` each, SER `5.6%–15.8%`) due to display gamma compression and optical bleed.
+1. **Real smartphone screen capture (`Smartphone tested`, `capture_medium = screen`, 217 photos)**:
+   - Across **5 smartphones** (Xiaomi `2404ARN45A` A15, Xiaomi `23053RN02A` A15, realme `RMX3990` A16, Samsung `SM-A105F` A11, Samsung `SM-A556E` A17; [`SMARTPHONE_REPORT.md`](../benchmarks/results/raw/smartphone/SMARTPHONE_REPORT.md)), **`v0.9.2`** achieved **`198/199 (99.5%)`** XQR finder detection (vs baseline `qr_v40_l` via `zbarimg`: `5/18 = 27.8%`).
+   - **`color_n8_print_e25_8k` (`8,192 B` raw, `8,465 B` cap)**: **`25/27 (92.6%)`** LAB (`8/8`, `5/5`, `2/3`, `4/4`, `6/7`).
+   - **`color_n8_print_e27_8k` (`8,192 B` raw, `8,240 B` cap)**: **`21/23 (91.3%)`** LAB (`5/5`, `5/5`, `2/2`, `3/4`, `6/7`).
+   - **Combined `N=8 print` @ 25–27% ECC**: **`46/50 (92.0%)`** across all 5 devices!
+   - **Palette portability discovery**: `maxsep` hit **`23/23 (100%)`** on Xiaomi + realme, yet collapsed to **`1/22 (4.5%)`** on Samsung ISPs (`SM-A105F` + `SM-A556E`). The softer **`print` palette + CIELAB** generalised cleanly across every brand and Android version.
+   - **Blind decoder evolution (Xiaomi #1, same 30 raw 8 KiB shots)**: `v0.9.0` (`2/20 = 10%` on `N=8`) → `v0.9.1` (`18/20 = 90%`) → **`v0.9.2` (`20/20 = 100%` in both LAB and RGB)**. Xiaomi #2 achieved **`SER = 0.0000`** on all 20 `print` photos (`N=6, 7, 8`).
+   - **Grayscale (`N=4, 6`) failed on real screen** (`2/16` and `0/16`) due to display gamma compression and optical bleed.
 2. **Incompressible ~8 KiB (8,192 B) raw payload** [`Theoretical` / `Digitally tested` / `Simulated`]:
    - **Impossible** with `N ≤ 4` states even at **0% ECC** (`N=4` ceiling is `7,532 B`).
    - **Not reliable** with `N = 5` without cutting ECC below 6.2%.
